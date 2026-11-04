@@ -49,18 +49,21 @@ func MakeImportData(start_link_ar : Array[ExportLink]) -> Array[DataContainer]: 
 	
 	var free_link : Array[ExportLink] = start_link_ar
 	var occupied_link : Array[ExportLink]
+	
+	var scene_prework_data : Dictionary ## Данные Для Быстрой Обработки Создания СОедениния
+	
 	while ! free_link.is_empty():
 		
 		var curent_link = free_link.pop_back()
 		occupied_link.append(curent_link)
 		
 		var curent_baker : BakerRule = FromDataKeyToBakerRule(curent_link.data_key)
-		var obj : LeSceneFile = curent_save.GetObjectFromId(curent_link.data_key,curent_link.id_obj)
-		if ! obj:
+		var file_scene : LeSceneFile = curent_save.GetObjectFromId(curent_link.data_key,curent_link.id_obj)
+		if ! file_scene:
 			push_error("obj Is Null: ",curent_link.data_key," ",curent_link.id_obj)
 			return data_container_ar
 		
-		var full_link := obj.full_link
+		var full_link := file_scene.full_link
 		var start_graph_node_data : GraphNodeData
 		
 		for graph_node_data in full_link.keys():
@@ -70,8 +73,17 @@ func MakeImportData(start_link_ar : Array[ExportLink]) -> Array[DataContainer]: 
 						start_graph_node_data = graph_node_data
 						break
 		
+		var curent_scene_prework_data : Dictionary
+		var data_obj_key : String = curent_link.GetDataObjKey()
+		if scene_prework_data.has(data_obj_key):
+			curent_scene_prework_data = scene_prework_data[data_obj_key]
+		else:
+			curent_scene_prework_data = GetScenePreworkData(full_link, curent_baker)
+			scene_prework_data[data_obj_key] = curent_scene_prework_data
+		
 		var new_bake_data_container = BakeFullLink(
-			start_graph_node_data, full_link, curent_baker 
+			start_graph_node_data, full_link, 
+			curent_baker, curent_scene_prework_data
 			)
 		
 		for link in new_bake_data_container.new_link_ar:
@@ -79,7 +91,6 @@ func MakeImportData(start_link_ar : Array[ExportLink]) -> Array[DataContainer]: 
 				## А ТАКЖЕ ПРОВЕРКА ПО UI
 				free_link.append(link) 
 		
-		print(new_bake_data_container.data_container.step_ar)
 		data_container_ar.append(new_bake_data_container.data_container)
 		
 	return data_container_ar
@@ -93,7 +104,8 @@ func IsLinkUnic( link_ar : Array[ExportLink], unic_link : ExportLink ) -> bool:
 	return true
 
 func BakeFullLink( 
-		start_graph_data : GraphNodeData, full_link : Dictionary, baker_rule : BakerRule
+		start_graph_data : GraphNodeData, full_link : Dictionary, 
+		baker_rule : BakerRule, graph_data_to_step : Dictionary
 		) -> BakeDataContainer:
 	
 	var data_container := DataContainer.new()
@@ -108,13 +120,66 @@ func BakeFullLink(
 		var curent_graph_node_data = free_graph_node_data.pop_back()
 		occupied_graph_node_data.append(curent_graph_node_data)
 		
-		print(full_link[curent_graph_node_data])
+		#for i in graph_data_to_step.keys():
+			#print(i," ",curent_graph_node_data)
+		
+		var curent_step_data
+		if ! graph_data_to_step.has(curent_graph_node_data):
+			push_warning("graph_data_to_step ERROR")
+			continue
+		curent_step_data = graph_data_to_step[curent_graph_node_data]
+		if ! curent_step_data is DataStep:
+			push_warning("curent_step_data Is Not DataStep")
+			continue
+		
+		var curent_line_group = full_link[curent_graph_node_data]
+		if curent_line_group is LineGroup:
+			
+			for ind in curent_line_group.link_forward.size():
+				print(ind, curent_step_data.next_step_ar.size())
+				if ind == curent_step_data.next_step_ar.size():
+					print(curent_step_data.next_step_ar.size())
+					break
+		else:
+			push_warning("full_link[curent_graph_node_data]) Is Not LineGroup") 
+		
+		#print(prework_graph)
+		
 		
 	
 	var bake_data_container := BakeDataContainer.new()
 	bake_data_container.data_container = data_container
 	
 	return bake_data_container
+
+func GetScenePreworkData(full_link : Dictionary, baker_rule : BakerRule) -> Dictionary:
+	var graph_node_data_to_step : Dictionary
+	
+	if ! ui_node_manager:
+		push_error("GetScenePreworkData ERROR")
+		return graph_node_data_to_step
+	
+	for graph_node_data in full_link:
+		if graph_node_data is GraphNodeData:
+			var graph_node_main_instr = ui_node_manager.FromInstructionKeyToGraphNodeMainInstr(
+				graph_node_data.instruction_key
+				)
+			for make_step_rule in baker_rule.make_step_ar:
+				if make_step_rule.graph_node_type == graph_node_main_instr.type:
+					
+					var new_step := DataStep.new()
+					new_step.step_type = make_step_rule.step_type
+					
+					new_step.step_data = graph_node_data.data
+					
+					new_step.next_step_ar.resize(make_step_rule.max_next_step)
+					
+					if graph_node_data_to_step.has(graph_node_data):
+						push_warning("graph_node_data ERROR")
+					
+					graph_node_data_to_step[graph_node_data] = new_step
+	
+	return graph_node_data_to_step
 
 func FromDataKeyToBakerRule( data_key : String ) -> BakerRule:
 	for layer in layer_ar:
