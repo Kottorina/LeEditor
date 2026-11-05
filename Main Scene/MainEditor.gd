@@ -18,6 +18,7 @@ var editor_data : LeFileSystem
 @export var direction_graph_node_instr : GraphNodeMainInstr
 
 signal UpdateEditorSave
+signal LoadEditorSave
 
 const f_set_setting_value : String = "SetSettingValue"
 const f_get_setting_value : String = "GetSettingValue"
@@ -37,8 +38,15 @@ func _ready() -> void:
 		push_error("LOAD editor_setting ERROR")
 		return
 	
+	LoadSystem()
+	
 	FileNameLab.text = UiEditorConst.Empty
-	LoadEditorData(editor_setting.path_to_editor_data)
+	LoadEditorData(editor_setting.path_to_editor_data) 
+	
+
+func LoadSystem() -> void:
+	
+	await LoadEditorSave
 	
 	for system : Node in system_ar:
 		var cal := Callable(system,StartBake)
@@ -46,7 +54,13 @@ func _ready() -> void:
 			cal.call()
 		else:
 			print(system.name," Dont Have Func",StartBake)
-	
+
+
+func GetActulaSavePath() -> String:
+	if ! editor_setting.path_to_editor_data:
+		push_error("editor_setting.path_to_editor_data Is Null")
+	return editor_setting.path_to_editor_data
+
 func GetArrayFromScriptAndDir( path : String, find_script : Script ) -> Array:
 	var return_ar : Array = []
 	var file_ar : Array[Resource] = GetFilesFromPathRecurs(path)
@@ -90,6 +104,8 @@ func LoadEditorData( path : String ) -> void:
 			editor_data = load_node
 			editor_setting.path_to_editor_data = path
 			SaveEditorSetting() 
+			
+			LoadEditorSave.emit()
 			
 			return
 	push_warning("Load LeFileSystem ERROR")

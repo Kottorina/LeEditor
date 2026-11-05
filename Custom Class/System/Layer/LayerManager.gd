@@ -41,10 +41,10 @@ func StartBake() -> void:
 		push_warning("Id In LayerManager Load Setting Is Too Big")
 		return
 	
-
 	layer_option.select(current_id)
 	
 	StartLoadLayer( item_ar[current_id], GetCurentSceneId(item_ar[current_id].resource_name) )
+
 
 const ArrayMetadataGoodSize : int = 1
 

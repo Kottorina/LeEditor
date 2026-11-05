@@ -161,10 +161,11 @@ func GetSaveContainer() -> SaveContainer:
 		push_error("save_scene ERROR")
 		return
 	elif from_file_metadata is LeScenesMetadataFile:
-		from_file_metadata.scene_import[from_file_scene.id_] = scene_saver.GetValidLinkNameArray(
-			curent_layer.baker_rule, actual_scene.graph_node_data_ar
-			)
-		from_file_metadata.curent_scene_id = select_id
+		if from_file_scene:
+			from_file_metadata.scene_import[from_file_scene.id_] = scene_saver.GetValidLinkNameArray(
+				curent_layer.baker_rule, actual_scene.graph_node_data_ar
+				)
+			from_file_metadata.curent_scene_id = select_id
 		
 	var save_container := SaveContainer.new()
 	save_container.data_key = LocalDataKey
