@@ -31,54 +31,51 @@ func Export() -> void:
 	else:
 		pass## Логика Для UI
 	
-	var import_data_container : Array[DataContainer] = MakeImportData(start_link_ar)
-	SaveImportData(import_data_container)
+	var export_le_file_system : LeFileSystem = MakeImportData(start_link_ar)
+	SaveExportData(export_le_file_system)
 
-func SaveImportData( import_data_container : Array[DataContainer] ) -> void:
+func SaveExportData( export_le_file_system : LeFileSystem ) -> void:
 	
 	if ! main_editor:
 		push_error("Export ERROR")
 		return 
 	
-	var save_file := LeFile.new()
-	save_file.data = import_data_container
-	save_file.resource_name 
-	
 	var save_path = main_editor.GetActulaSavePath()
 	if ! save_path:
 		push_error("save_path Is Null")
+		return
 	
 	var save_name := UiEditorConst.Export + save_path.get_file()
 	save_path = save_path.get_base_dir() + UiEditorConst.UiSplitChar + save_name
 	
-	if save_path != main_editor.GetActulaSavePath():
+	export_le_file_system.resource_name = save_name
 	
-		var error := ResourceSaver.save(save_file, save_path)
+	if save_path != main_editor.GetActulaSavePath():
+		
+		var error := ResourceSaver.save(export_le_file_system, save_path)
 		match error:
 			Error.OK:
 				print("_Export Data Save")
 			_:
 				push_error("Export Save ERROR: ",error, "Save path: ", save_path)
 
-func MakeImportData(start_link_ar : Array[ExportLink]) -> Array[DataContainer]: # Пока вопрос о выводе
+func MakeImportData(start_link_ar : Array[ExportLink]) -> LeFileSystem: # Пока вопрос о выводе
 	
-	var data_container_ar : Array[DataContainer]
+	var export_file_system := LeFileSystem.new()
 	
 	if ! main_editor:
 		push_error("Export ERROR")
-		return data_container_ar
+		return export_file_system
 
 	var curent_save = main_editor.GetActualEditorSave()
 	if ! curent_save:
 		push_error("curent_save Is Null")
-		return data_container_ar
+		return export_file_system
 	
 	var free_link : Array[ExportLink] = start_link_ar
 	var occupied_link : Array[ExportLink]
 	
 	while ! free_link.is_empty():
-		
-		print("!")
 		
 		var curent_link = free_link.pop_back()
 		occupied_link.append(curent_link)
@@ -87,7 +84,7 @@ func MakeImportData(start_link_ar : Array[ExportLink]) -> Array[DataContainer]: 
 		var file_scene : LeSceneFile = curent_save.GetObjectFromId(curent_link.data_key,curent_link.id_obj)
 		if ! file_scene:
 			push_error("obj Is Null: ",curent_link.data_key," ",curent_link.id_obj)
-			return data_container_ar
+			return export_file_system
 		
 		var full_link := file_scene.full_link
 		var start_graph_node_data : GraphNodeData
@@ -109,9 +106,25 @@ func MakeImportData(start_link_ar : Array[ExportLink]) -> Array[DataContainer]: 
 				## А ТАКЖЕ ПРОВЕРКА ПО UI
 				free_link.append(link) 
 		
-		data_container_ar.append(new_bake_data_container.data_container)
+		var le_file_ar = export_file_system.FindFile(LeFile,curent_link.data_key)
+		var le_file : LeFile
+		for file in le_file_ar:
+			if file.id_ == curent_link.id_obj:
+				le_file = file
 		
-	return data_container_ar
+		if le_file:
+			if le_file.data.is_empty():
+				le_file.data = [new_bake_data_container.data_container]
+			else:
+				le_file.data.append(new_bake_data_container.data_container)
+		
+		else:
+			le_file = LeFile.new()
+			le_file.data = [new_bake_data_container.data_container]
+
+		export_file_system.AddObjInArray(curent_link.data_key,le_file,curent_link.id_obj,true)
+		
+	return export_file_system
 
 func IsLinkUnic( link_ar : Array[ExportLink], unic_link : ExportLink ) -> bool:
 	for link in link_ar:
@@ -171,7 +184,7 @@ func BakeFullLink(
 						push_warning("to_step_data Is Null")
 						continue
 					
-					curent_step_data.next_step_ar[curent_link.from_key] = to_step_data
+					curent_step_data.next_step_dict[curent_link.from_key] = to_step_data
 					
 					if ! occupied_graph_node_data.has( curent_link.to_data ):
 						if ! free_graph_node_data.has( curent_link.to_data ):
@@ -179,10 +192,11 @@ func BakeFullLink(
 				
 		else:
 			push_warning("full_link[curent_graph_node_data]) Is Not LineGroup") 
-		
-		#print(prework_graph)
 	
 	var bake_data_container := BakeDataContainer.new()
+	
+	data_container.data_name = start_graph_data.GetData(EditorConst.DataKey.FirstData)
+	
 	bake_data_container.data_container = data_container
 	bake_data_container.new_link_ar = new_link_ar
 	
@@ -224,8 +238,6 @@ func GetGraphDataToStep(full_link : Dictionary, baker_rule : BakerRule) -> Dicti
 						new_step.step_data = graph_node_data.data
 					
 					new_step.max_conection = make_step_rule.max_next_step
-					
-					new_step.next_step_ar.resize(DataStepConst.ResizeNextStepAr)
 					
 					if graph_node_data_to_step.has(graph_node_data):
 						push_warning("graph_node_data ERROR")

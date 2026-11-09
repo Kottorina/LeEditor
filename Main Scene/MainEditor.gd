@@ -51,7 +51,7 @@ func LoadSystem() -> void:
 	for system : Node in system_ar:
 		var cal := Callable(system,StartBake)
 		if cal.is_valid():
-			cal.call()
+			cal.call() ## is_valid() Has A Bug
 		else:
 			print(system.name," Dont Have Func",StartBake)
 

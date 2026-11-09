@@ -259,5 +259,8 @@ func LoadSceneFromInd(ind : int) -> void:
 		push_error("ItemSelected: scene_file Is ObjectIdNotFind Or ERROR")
 	elif scene_file is LeSceneFile:
 		scene_loader.LoadScene(scene_file)
+		rename_text_edit.text = scene_file.scene_name
 	else:
 		push_error("ItemSelected: scene_file Is Not LeSceneFile")
+	
+	

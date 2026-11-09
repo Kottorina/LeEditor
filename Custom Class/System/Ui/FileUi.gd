@@ -3,6 +3,7 @@ extends MenuButton
 @export_group("System")
 @export var main_editor : MainEditor
 @export var export_data_system : ExportDataSystem
+@export var import_data_system : ImportDataSystem
 
 var item_dict : Dictionary
 var item_bool_dict : Dictionary
@@ -14,7 +15,7 @@ func GetFreeId() -> int:
 
 var main_popup : PopupMenu
 func StartBake() -> void:
-	if ! main_editor or ! export_data_system:
+	if ! main_editor or ! export_data_system or ! import_data_system:
 		push_warning("Main Editor Is Null")
 		return
 	
@@ -54,6 +55,10 @@ func StartBake() -> void:
 		Callable(export_data_system, export_data_system.F_Export)
 		)
 	
+	AddNewFuncItem(
+		UiEditorConst.Import,
+		Callable(import_data_system, import_data_system.F_Import)
+		)
 	
 	
 func AddNewFuncItem(text_item : String, calable : Callable) -> void:

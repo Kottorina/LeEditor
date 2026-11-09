@@ -10,6 +10,10 @@ class_name EditorSetting
 @export var curent_layer : int
 @export var is_quick_export : bool 
 
+@export var main_split_offset : int 
+
+const MainSplitOffest : String = "main_split_offset"
+
 const name_is_auto_export : String = "is_auto_export"
 const name_is_quick_export : String = "is_quick_export"
 

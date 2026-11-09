@@ -9,6 +9,7 @@ const Open : String = "Open"
 const File : String = "File"
 
 const Export : String = "Export"
+const Import : String = "Import"
 const StartExport : String = "Start Export"
 const ExportIsRecursiveLink : String = "Is Recursive Link"
 
