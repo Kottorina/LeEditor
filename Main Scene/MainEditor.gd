@@ -10,6 +10,7 @@ var editor_data : LeFileSystem
 
 @export_group("System")
 @export var export_data_system : ExportDataSystem
+@export var import_data_system : ImportDataSystem
 @export var system_ar : Array[Node] # Определяет Порядок Загрузки, В Случае Изменения - Дебажить!
 
 @export_group("ui")
@@ -23,9 +24,6 @@ signal LoadEditorSave
 const f_set_setting_value : String = "SetSettingValue"
 const f_get_setting_value : String = "GetSettingValue"
 
-const StartBake : String = "StartBake"
-const GetSaveContainer : String = "GetSaveContainer"
-
 const F_SaveCurentData : String = "SaveCurrentEditorData"
 const F_NewPath : String =  "NewPath"
 
@@ -38,24 +36,29 @@ func _ready() -> void:
 		push_error("LOAD editor_setting ERROR")
 		return
 	
-	LoadSystem()
+	BakeSystem()
 	
 	FileNameLab.text = UiEditorConst.Empty
 	LoadEditorData(editor_setting.path_to_editor_data) 
 	
 
-func LoadSystem() -> void:
-	
-	await LoadEditorSave
-	
+func BakeSystem() -> void:
 	for system : Node in system_ar:
-		var cal := Callable(system,StartBake)
+		if system: 
+			var cal := Callable(system,EditorSystem.StartBake_F)
+			if cal.is_valid():
+				cal.call() ## is_valid() Has A Bug
+			else:
+				print(system.name," Dont Have Func",EditorSystem.StartBake_F)
+
+func OnLoadSaveLoadSystem() -> void:
+	for system : Node in system_ar:
+		var cal := Callable(system,EditorSystem.StartLoadSave_F)
 		if cal.is_valid():
 			cal.call() ## is_valid() Has A Bug
-		else:
-			print(system.name," Dont Have Func",StartBake)
-
-
+		#else:
+			
+	
 func GetActulaSavePath() -> String:
 	if ! editor_setting.path_to_editor_data:
 		push_error("editor_setting.path_to_editor_data Is Null")
@@ -103,9 +106,11 @@ func LoadEditorData( path : String ) -> void:
 			FileNameLab.text = path.get_file()
 			editor_data = load_node
 			editor_setting.path_to_editor_data = path
-			SaveEditorSetting() 
 			
 			LoadEditorSave.emit()
+			
+			SaveEditorSetting() 
+			OnLoadSaveLoadSystem()
 			
 			return
 	push_warning("Load LeFileSystem ERROR")
@@ -144,7 +149,7 @@ func SaveCurrentEditorData() -> void:
 		return
 	
 	for system : Node in system_ar:
-		var cal := Callable(system,GetSaveContainer)
+		var cal := Callable(system,EditorSystem.GetSaveContainer_F)
 		if cal.is_valid():
 			var save_cont : SaveContainer = cal.call()
 			if ! save_cont:
@@ -166,6 +171,7 @@ func SaveCurrentEditorData() -> void:
 	
 	if GetSettingValue(EditorSetting.name_is_auto_export):
 		export_data_system.Export()
+	import_data_system.Save()
 
 ## СОХРАНЯЕТ ФАЙЛ НАСТРОЕК
 func SaveEditorSetting() -> void:

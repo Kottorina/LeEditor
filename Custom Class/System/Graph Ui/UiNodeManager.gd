@@ -36,14 +36,17 @@ func StartBake() -> void:
 	var empty_instr : GraphNodeMainInstr = main_editor.empty_graph_node_instr
 	empty_instruction_key = empty_instr.resource_path.get_file().get_basename()
 	
+
+func StartLoadSave() -> void:
 	if ! main_editor.UpdateEditorSave.is_connected(
 			UpdateLayerGraphNodeMainInstrDict
 			):
 		main_editor.UpdateEditorSave.connect(
 			UpdateLayerGraphNodeMainInstrDict
 			)
-	UpdateLayerGraphNodeMainInstrDict()
 	
+	UpdateLayerGraphNodeMainInstrDict()
+
 func UpdateLayerGraphNodeMainInstrDict() -> void:
 	
 	layer_graph_node_main_inst_dict.clear()

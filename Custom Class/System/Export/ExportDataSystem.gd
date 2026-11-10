@@ -45,7 +45,7 @@ func SaveExportData( export_le_file_system : LeFileSystem ) -> void:
 		push_error("save_path Is Null")
 		return
 	
-	var save_name := UiEditorConst.Export + save_path.get_file()
+	var save_name := UiEditorConst.FileExport + save_path.get_file()
 	save_path = save_path.get_base_dir() + UiEditorConst.UiSplitChar + save_name
 	
 	export_le_file_system.resource_name = save_name

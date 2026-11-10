@@ -4,15 +4,19 @@ class_name ImportDataSystem
 @export_group("System")
 @export var main_editor : MainEditor
 @export var import_ui_system : ImportUiSystem
+@export var import_data_baker : ImportDataBaker
 
 const F_Import : String = "Import"
 
-var link_import_ar : Array[ImportLink]
+var import_link_ar : Array[ImportLink]
+var change_flag : bool 
 
-func StartBake() -> void:
+func StartLoadSave() -> void:
 	if  ! main_editor:
 		push_error("StartBake ERROR") 
 		return
+	
+	change_flag = false
 	
 	LoadLinkAr()
 	if ! main_editor.LoadEditorSave.is_connected(LoadLinkAr):
@@ -41,7 +45,7 @@ func LoadLinkAr() -> void:
 	if import_link_file is LeImportFile:
 		for import_link in import_link_file.import_link_ar:
 			
-			link_import_ar.append(import_link)
+			import_link_ar.append(import_link)
 			
 			import_ui_system.NewImportLink(import_link)
 	
@@ -50,31 +54,46 @@ func LoadLinkAr() -> void:
 
 func LoadFiles( files_path_ar : Array[String]) -> void:
 	
-	if ! import_ui_system:
+	if ! import_ui_system or ! import_data_baker:
 		push_error("LoadFiles ERROR") 
 		return
 	
+	if ! files_path_ar.is_empty():
+		change_flag = true
+	
 	for path in files_path_ar:
-		if IsValidLink(path) == true:
+		if import_data_baker.IsValidLink(path) == true:
 			var import_link := ImportLink.new()
 			
 			import_link.real_system_path = path
 			import_link.name_obj = path.get_file()
 			
-			link_import_ar.append(import_link)
+			import_link_ar.append(import_link)
 			
 			import_ui_system.NewImportLink(import_link)
 
-func IsValidLink( path : String ) -> bool:
-	return true
+func DelImportLink(import_link : ImportLink) -> void:
+	if import_link_ar.has(import_link):
+		import_link_ar.erase(import_link)
+		change_flag = true
 
-	#var save_path := main_editor.GetActulaSavePath()
-	#var save_name := UiEditorConst.Import + save_path.get_file()
-	#var load_path = save_path.get_base_dir() + UiEditorConst.UiSplitChar + save_name
+func Save() -> void:
 	
-	#var load_data := ResourceLoader.load(load_path,"",ResourceLoader.CACHE_MODE_IGNORE_DEEP)
-	#if load_data is LeFileSystem:
-		#import_data = load_data
-		#UpdateImportTree()
-	#else:
-		#import_data = LeFileSystem.new()
+	var save_path = main_editor.GetActulaSavePath()
+	if ! save_path:
+		push_error("save_path Is Null")
+		return
+	
+	var save_name := UiEditorConst.FileImport + save_path.get_file()
+	save_path = save_path.get_base_dir() + UiEditorConst.UiSplitChar + save_name
+	
+	var load_data = load(save_path)
+	if ! load_data:
+		load_data = LeFileSystem.new()
+		load_data.resource_name = save_name
+	
+	#export_le_file_system.resource_name = save_name
+	
+	print(save_name)
+	
+	#if save_path != main_editor.GetActulaSavePath():

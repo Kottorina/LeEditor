@@ -14,11 +14,20 @@ class_name LayerManager
 var item_ar : Array[EditorLayer]
 
 func StartBake() -> void:
-	if ! main_editor or ! layer_lab or ! layer_option:
+	if ! main_editor or ! layer_lab:
 		push_error("LayerManager StartBake ERROR")
 		return
 	
 	layer_lab.text = UiEditorConst.CurentLayer
+	
+	if ! layer_option.item_selected.is_connected(ItemSelected):
+		layer_option.item_selected.connect(ItemSelected)
+
+func StartLoadSave() -> void:
+	
+	if ! main_editor or ! layer_option:
+		push_error("StartLoadSave ERROR")
+		return
 	
 	item_ar.clear()
 	layer_option.clear()
@@ -27,13 +36,6 @@ func StartBake() -> void:
 	for layer : EditorLayer in layer_ar:
 		layer_option.add_item(layer.resource_name,item_ar.size())
 		item_ar.append(layer)
-	
-	if ! layer_option.item_selected.is_connected(ItemSelected):
-		layer_option.item_selected.connect(ItemSelected)
-	
-	if ! scene_manager:
-		push_error("scene_manager ERROR")
-		return
 	
 	var current_id = main_editor.GetSettingValue(EditorSetting.Layer)
 	
@@ -44,7 +46,6 @@ func StartBake() -> void:
 	layer_option.select(current_id)
 	
 	StartLoadLayer( item_ar[current_id], GetCurentSceneId(item_ar[current_id].resource_name) )
-
 
 const ArrayMetadataGoodSize : int = 1
 
