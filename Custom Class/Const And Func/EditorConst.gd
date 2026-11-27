@@ -4,7 +4,6 @@ class_name EditorConst
 const scene_metadata_file_id : int = 0
 
 const TechCategoryInEditorSaveData : String = "_Tech"
-
 const ImportLinkArrayLeFileId : int = 0
 
 const ui_graph_node_direction_data_key := DataKey.FirstData ## Место Хранение Данных О Направлении
@@ -79,6 +78,12 @@ Label_,SpinBox_,TextEdit_,CheckBox_,OptionButton_
 enum Direction {
 omnidir,forward, backward
 }
+
+enum EnumImportFileGroup {
+Nothing,
+Art, Audio
+}
+
 
 #enum GraphNodeType {
 #MAKE_ROOM, ENTER_LOCATION,

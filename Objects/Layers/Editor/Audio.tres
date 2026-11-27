@@ -7,7 +7,7 @@
 
 [resource]
 script = ExtResource("1_n8swu")
-data_key = "Audio"
 baker_rule = ExtResource("1_qbvee")
 import_editor_layer_start_data = Array[ExtResource("1_n8swu")]([ExtResource("4_tetao")])
+import_file_group = Array[int]([2])
 metadata/_custom_type_script = "uid://dyh1823n402rk"

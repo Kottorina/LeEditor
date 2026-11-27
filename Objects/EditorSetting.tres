@@ -5,7 +5,6 @@
 [resource]
 script = ExtResource("1_nitep")
 path_to_editor_data = "C:/dew/game_project/_Godo (Git, Not Update)/library_expedition/Test Resource/SUKBLAYT.tres"
-curent_layer = 2
 is_quick_export = true
-main_split_offset = -179
+main_split_offset = -227
 metadata/_custom_type_script = "uid://d4nkvqoglldsg"

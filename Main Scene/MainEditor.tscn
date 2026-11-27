@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cv7jwmmq5cb4p"]
 
 [ext_resource type="Script" uid="uid://ct3vea5bq5x5v" path="res://addons/LeEditor/Main Scene/MainEditor.gd" id="1_t6pu0"]
-[ext_resource type="Resource" uid="uid://be2fr0kr3b3k0" path="res://addons/LeEditor/Objects/EditorSetting.tres" id="2_bqliu"]
+[ext_resource type="Resource" uid="uid://doiumr3dlki53" path="res://addons/LeEditor/Objects/EditorSetting.tres" id="2_bqliu"]
 [ext_resource type="Theme" uid="uid://bwsyptdvotogc" path="res://addons/LeEditor/Objects/Theme/EditorTheme.tres" id="2_cw4tc"]
 [ext_resource type="Script" uid="uid://b17u2anbshfxq" path="res://addons/LeEditor/Custom Class/System/Ui/FileUi.gd" id="3_bs28w"]
 [ext_resource type="Resource" uid="uid://cko48jkmhoksf" path="res://addons/LeEditor/Objects/Ui Node Instr/Empty/EmptyGraphNode.tres" id="3_m4bvh"]
@@ -20,9 +20,11 @@
 [ext_resource type="PackedScene" uid="uid://de8sewxa1s4k" path="res://addons/LeEditor/Main Scene/Ui/ExportWindow.tscn" id="16_q2y4y"]
 [ext_resource type="Script" uid="uid://dfg821pwqs447" path="res://addons/LeEditor/Main Scene/controller.gd" id="16_v853t"]
 [ext_resource type="Script" uid="uid://dc1dclecfjwgy" path="res://addons/LeEditor/Custom Class/System/Scene/SceneSaver.gd" id="17_e73lv"]
+[ext_resource type="Script" uid="uid://dwu10lh7cqk0o" path="res://addons/LeEditor/Custom Class/System/Import/Import Path Baker/ImportPathBakerAudio.gd" id="18_t6pu0"]
 [ext_resource type="Script" uid="uid://21jxmcwtjhm1" path="res://addons/LeEditor/Custom Class/System/Layer/LayerManager.gd" id="19_0w74o"]
 [ext_resource type="Script" uid="uid://db0ils4qccpsj" path="res://addons/LeEditor/Custom Class/System/Graph Ui/UiNodeMaker.gd" id="19_tey8d"]
 [ext_resource type="Script" uid="uid://bqqulvs8445lk" path="res://addons/LeEditor/Custom Class/System/Ui/AddNodePopupManager.gd" id="22_m4bvh"]
+[ext_resource type="Script" uid="uid://bprgnmiqgb2vg" path="res://addons/LeEditor/Custom Class/System/Import/Import Path Baker/ImportPathBakerArt.gd" id="24_e73lv"]
 
 [node name="MainEditor" type="Node" unique_id=169194402 node_paths=PackedStringArray("export_data_system", "import_data_system", "system_ar", "FileNameLab")]
 script = ExtResource("1_t6pu0")
@@ -139,7 +141,17 @@ layout_mode = 2
 [node name="ImportBut" type="Button" parent="CanvasLayer/VBoxContainer/HSplitContainer/ImportDataUi/MarginContainer/VBoxContainer" unique_id=1140582958]
 layout_mode = 2
 
-[node name="ImportTree" type="Tree" parent="CanvasLayer/VBoxContainer/HSplitContainer/ImportDataUi/MarginContainer/VBoxContainer" unique_id=352871432]
+[node name="ScrollContainer" type="ScrollContainer" parent="CanvasLayer/VBoxContainer/HSplitContainer/ImportDataUi/MarginContainer/VBoxContainer" unique_id=2133956737]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/VBoxContainer/HSplitContainer/ImportDataUi/MarginContainer/VBoxContainer/ScrollContainer" unique_id=826291124]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="ImportTree" type="Tree" parent="CanvasLayer/VBoxContainer/HSplitContainer/ImportDataUi/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=352871432]
 layout_mode = 2
 hide_root = true
 scroll_vertical_enabled = false
@@ -175,13 +187,22 @@ offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("12_bqliu")
 import_button = NodePath("../../../CanvasLayer/VBoxContainer/HSplitContainer/ImportDataUi/MarginContainer/VBoxContainer/ImportBut")
-import_tree = NodePath("../../../CanvasLayer/VBoxContainer/HSplitContainer/ImportDataUi/MarginContainer/VBoxContainer/ImportTree")
+import_tree = NodePath("../../../CanvasLayer/VBoxContainer/HSplitContainer/ImportDataUi/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/ImportTree")
 import_data_system = NodePath("..")
 metadata/_custom_type_script = "uid://dnx008pjjebdy"
 
-[node name="ImportDataBaker" type="Node" parent="All System/ImportDataSystem" unique_id=1462229339]
+[node name="ImportDataBaker" type="Node" parent="All System/ImportDataSystem" unique_id=1462229339 node_paths=PackedStringArray("ImportPathBakers_ar")]
 script = ExtResource("16_e73lv")
+ImportPathBakers_ar = [NodePath("ImportArt"), NodePath("ImportAudio")]
 metadata/_custom_type_script = "uid://b6l56sm2mpceq"
+
+[node name="ImportArt" type="Node" parent="All System/ImportDataSystem/ImportDataBaker" unique_id=565076948]
+script = ExtResource("24_e73lv")
+metadata/_custom_type_script = "uid://bprgnmiqgb2vg"
+
+[node name="ImportAudio" type="Node" parent="All System/ImportDataSystem/ImportDataBaker" unique_id=118605229]
+script = ExtResource("18_t6pu0")
+metadata/_custom_type_script = "uid://dwu10lh7cqk0o"
 
 [node name="LayerManager" type="Node" parent="All System" unique_id=1472008421 node_paths=PackedStringArray("main_editor", "scene_manager", "ui_manager", "layer_lab", "layer_option")]
 script = ExtResource("19_0w74o")

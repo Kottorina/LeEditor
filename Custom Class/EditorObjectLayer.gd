@@ -12,6 +12,7 @@ class_name EditorLayer
 @export var graph_node_instr_ar : Array[GraphNodeMainInstr]
 @export var self_import_editor_layer_start_data : bool = false
 @export var import_editor_layer_start_data : Array[EditorLayer]
+@export var import_file_group : Array[EditorConst.EnumImportFileGroup]
 
 func GetUiGraphNodeInstrKeys() -> Array[String]:
 	var ui_instr_key_ar: Array[String] = []
