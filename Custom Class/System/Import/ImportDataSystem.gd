@@ -19,8 +19,6 @@ func StartLoadSave() -> void:
 		return
 	change_flag = false
 	LoadLinkAr()
-	if ! main_editor.LoadEditorSave.is_connected(LoadLinkAr):
-		main_editor.LoadEditorSave.connect(LoadLinkAr)
 	
 
 func Import() -> void:

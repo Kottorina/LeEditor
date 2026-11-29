@@ -49,7 +49,7 @@ func BakeSystem() -> void:
 			if cal.is_valid():
 				cal.call() ## is_valid() Has A Bug
 			else:
-				print(system.name," Dont Have Func",EditorSystem.StartBake_F)
+				print(system.name," Dont Have Func ",EditorSystem.StartBake_F)
 
 func OnLoadSaveLoadSystem() -> void:
 	for system : Node in system_ar:

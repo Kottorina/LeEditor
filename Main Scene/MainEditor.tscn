@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cv7jwmmq5cb4p"]
 
 [ext_resource type="Script" uid="uid://ct3vea5bq5x5v" path="res://addons/LeEditor/Main Scene/MainEditor.gd" id="1_t6pu0"]
-[ext_resource type="Resource" uid="uid://doiumr3dlki53" path="res://addons/LeEditor/Objects/EditorSetting.tres" id="2_bqliu"]
+[ext_resource type="Resource" uid="uid://dvmonf1dbq0o4" path="res://addons/LeEditor/Objects/EditorSetting.tres" id="2_bqliu"]
 [ext_resource type="Theme" uid="uid://bwsyptdvotogc" path="res://addons/LeEditor/Objects/Theme/EditorTheme.tres" id="2_cw4tc"]
 [ext_resource type="Script" uid="uid://b17u2anbshfxq" path="res://addons/LeEditor/Custom Class/System/Ui/FileUi.gd" id="3_bs28w"]
 [ext_resource type="Resource" uid="uid://cko48jkmhoksf" path="res://addons/LeEditor/Objects/Ui Node Instr/Empty/EmptyGraphNode.tres" id="3_m4bvh"]
@@ -31,7 +31,7 @@ script = ExtResource("1_t6pu0")
 editor_setting = ExtResource("2_bqliu")
 export_data_system = NodePath("All System/ExportDataSystem")
 import_data_system = NodePath("All System/ImportDataSystem")
-system_ar = [NodePath("CanvasLayer/VBoxContainer/UpPanel/UpPanel/UpPanel/FileUi"), NodePath("CanvasLayer/VBoxContainer/HSplitContainer/GraphManager"), NodePath("All System/ExportDataSystem/ExportWindow"), NodePath("All System/UiNodeManager/AddNodePopupManager"), NodePath("All System/UiNodeManager/UiNodeMaker"), NodePath("All System/UiNodeManager"), NodePath("All System/SceneManager"), NodePath("All System/LayerManager"), NodePath("All System/SceneManager/SceneSaver"), NodePath("All System/ExportDataSystem"), NodePath("All System/ImportDataSystem/ImportUiSystem"), NodePath("All System/ImportDataSystem"), NodePath("CanvasLayer/VBoxContainer/HSplitContainer")]
+system_ar = [NodePath("All System/ImportDataSystem/ImportUiSystem"), NodePath("All System/ImportDataSystem"), NodePath("CanvasLayer/VBoxContainer/UpPanel/UpPanel/UpPanel/FileUi"), NodePath("CanvasLayer/VBoxContainer/HSplitContainer/GraphManager"), NodePath("All System/ExportDataSystem/ExportWindow"), NodePath("All System/UiNodeManager/AddNodePopupManager"), NodePath("All System/UiNodeManager/UiNodeMaker"), NodePath("All System/UiNodeManager"), NodePath("All System/SceneManager"), NodePath("All System/LayerManager"), NodePath("All System/SceneManager/SceneSaver"), NodePath("All System/ExportDataSystem"), NodePath("CanvasLayer/VBoxContainer/HSplitContainer")]
 FileNameLab = NodePath("CanvasLayer/VBoxContainer/UpPanel/UpPanel/UpPanel/FileName")
 empty_graph_node_instr = ExtResource("3_m4bvh")
 direction_graph_node_instr = ExtResource("4_m4bvh")
