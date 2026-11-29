@@ -121,11 +121,11 @@ const ItemCountItemCountMinus : int = 1
 
 
 func GetSaveContainer() -> SaveContainer:
+	if ! scene_saver or ! curent_layer:
+		push_error("Scene Saver ERRROR")
+		return
 	if ! curent_layer.baker_rule:
 		push_error("curent_layer.baker_rule Is Null")
-		return
-	if ! scene_saver:
-		push_error("Scene Saver ERRROR")
 		return
 	
 	var actual_scene : LeSceneFile = scene_saver.GetActualScene()

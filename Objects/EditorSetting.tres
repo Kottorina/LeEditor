@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EditorSetting" format=3 uid="uid://dvmonf1dbq0o4"]
+[gd_resource type="Resource" script_class="EditorSetting" format=3 uid="uid://c5snkf6tieq3u"]
 
 [ext_resource type="Script" uid="uid://d4nkvqoglldsg" path="res://addons/LeEditor/Custom Class/EditorSetting.gd" id="1_nitep"]
 
@@ -6,5 +6,5 @@
 script = ExtResource("1_nitep")
 path_to_editor_data = "C:/dew/game_project/_Godo (Git, Not Update)/library_expedition/Test Resource/SUKBLAYT.tres"
 is_quick_export = true
-main_split_offset = -227
+main_split_offset = -223
 metadata/_custom_type_script = "uid://d4nkvqoglldsg"

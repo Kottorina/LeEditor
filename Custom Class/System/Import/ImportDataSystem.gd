@@ -13,10 +13,22 @@ var change_flag : bool
 
 const ImportDir := "import"
 
+func StartBake() -> void:
+	if  ! main_editor:
+		push_error("StartBake ERROR") 
+		return
+	if ! main_editor.main_router.LoadEditorSave.is_connected(StartLoadSave):
+		main_editor.main_router.LoadEditorSave.connect(StartLoadSave)
+
 func StartLoadSave() -> void:
 	if  ! main_editor:
 		push_error("StartBake ERROR") 
 		return
+	
+	import_ui_system.ClearImportLink()
+	import_link_ar.clear()
+	main_editor.main_router.ClearImportLink.emit()
+	
 	change_flag = false
 	LoadLinkAr()
 	
@@ -34,7 +46,6 @@ func LoadLinkAr() -> void:
 	if ! main_editor or ! import_ui_system:
 		push_error("LoadLinkAr ERROR") 
 		return
-
 	
 	var save_data = main_editor.GetActualEditorSave()
 	var import_link_file = save_data.GetObjectFromId(
@@ -43,9 +54,13 @@ func LoadLinkAr() -> void:
 	
 	if import_link_file is LeFile:
 		if import_link_file.data != null:
+			
 			for import_link in import_link_file.data:
 				import_link_ar.append(import_link)
 				import_ui_system.NewImportLink(import_link)
+		
+				main_editor.main_router.AppendImportLink.emit(import_link)
+		
 	else:
 		push_warning("link_file_ar Is Null")
 
@@ -77,11 +92,15 @@ func LoadFiles( files_path_ar : Array[String]) -> void:
 			import_link_ar.append(import_link)
 			
 			import_ui_system.NewImportLink(import_link)
+	
+			main_editor.main_router.AppendImportLink.emit(import_link)
 
 func DelImportLink(import_link : ImportLink) -> void:
 	if import_link_ar.has(import_link):
 		import_link_ar.erase(import_link)
 		change_flag = true
+	
+	main_editor.main_router.EraseImportLink.emit(import_link)
 
 func Save() -> void:
 	

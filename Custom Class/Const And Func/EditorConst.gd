@@ -29,7 +29,6 @@ enum GraphNodeType {
 Empty, # Служебные, для отстувия нода при загрузке
 
 Direction,
-
 StartBakeEmpty,
 
 DialogueStart,
@@ -48,6 +47,7 @@ Dialogue4,
 Dialogue5,
 
 MakeMetadataLink,
+MakeImportLink,
 
 }
 

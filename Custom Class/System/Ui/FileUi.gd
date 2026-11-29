@@ -97,13 +97,3 @@ func ItemSelected( id : int ) -> void:
 	if item_dict.has(id):
 		item_dict[id].call()
 		return
-	
-	#if item_ar.size() < id:
-		#push_error("id more item_ar.size")
-		#return
-	
-	#var cal = item_ar[id]
-	#if cal.is_valid():
-		#cal.call()
-	#else:
-		#push_error("cal Is Not Valid") 

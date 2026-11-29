@@ -36,16 +36,70 @@ func StartBake() -> void:
 	var empty_instr : GraphNodeMainInstr = main_editor.empty_graph_node_instr
 	empty_instruction_key = empty_instr.resource_path.get_file().get_basename()
 	
-
-func StartLoadSave() -> void:
-	if ! main_editor.UpdateEditorSave.is_connected(
-			UpdateLayerGraphNodeMainInstrDict
-			):
-		main_editor.UpdateEditorSave.connect(
+	if ! main_editor.main_router.SaveEditorSave.is_connected(
+		UpdateLayerGraphNodeMainInstrDict
+		):
+		main_editor.main_router.SaveEditorSave.connect(
 			UpdateLayerGraphNodeMainInstrDict
 			)
 	
-	UpdateLayerGraphNodeMainInstrDict()
+	if ! main_editor.main_router.AppendImportLink.is_connected(
+		AppendImportLink
+		):
+		main_editor.main_router.AppendImportLink.connect(
+			AppendImportLink
+			)
+	if ! main_editor.main_router.EraseImportLink.is_connected(
+		EraseImportLink
+		):
+		main_editor.main_router.EraseImportLink.connect(
+			EraseImportLink
+			)
+	if ! main_editor.main_router.ClearImportLink.is_connected(
+		ClearImportLink
+		):
+		main_editor.main_router.ClearImportLink.connect(
+			ClearImportLink
+			)
+
+var import_link_ar : Array[ImportLink]
+func AppendImportLink( link : ImportLink) -> void:
+	if import_link_ar.has(link):
+		push_error("Link Is Already Has")
+		return
+	import_link_ar.append(link)
+	
+	var unic_instruction_key : String = link.real_system_path
+	var new_graph_node_main_instr := GraphNodeMainInstr.new()
+	new_graph_node_main_instr.type = EditorConst.GraphNodeType.MakeImportLink
+	new_graph_node_main_instr.instruction_key = unic_instruction_key
+	new_graph_node_main_instr.ui_category = UiEditorConst.EnumAddNodeCategory.Tool
+				
+	new_graph_node_main_instr.is_custom_title = IsConstLayerTrue
+	new_graph_node_main_instr.custom_title = link.name_obj
+				
+	var new_graph_node_layer_instr := GraphNodeLayerInstr.new()
+				
+	new_graph_node_layer_instr.body_data_key = EditorConst.DataKey.FirstData
+	new_graph_node_layer_instr.body_node = EditorConst.BodyNode.Label_
+				
+	new_graph_node_layer_instr.is_left = OpenConnector
+	new_graph_node_layer_instr.is_right = OpenConnector
+				
+	new_graph_node_main_instr.layer_instr_ar.append(
+		new_graph_node_layer_instr
+		)
+	graph_node_main_inst_dict[
+		new_graph_node_main_instr.instruction_key
+		] = new_graph_node_main_instr
+	
+func EraseImportLink( link : ImportLink) -> void:
+	import_link_ar.erase(link)
+	graph_node_main_inst_dict.erase(link.resource_path)
+func ClearImportLink() -> void:
+	for link in import_link_ar:
+		graph_node_main_inst_dict.erase(link.resource_path)
+	import_link_ar.clear()
 
 func UpdateLayerGraphNodeMainInstrDict() -> void:
 	
@@ -103,6 +157,11 @@ const OpenConnector : bool = true
 ## И УЖЕ ОТДАЕТ В РЕДАКТОР
 var curent_layer : EditorLayer
 func LoadLayerUI( layer : EditorLayer ) -> void:
+	
+	if ! curent_layer:
+		curent_layer = layer
+		UpdateLayerGraphNodeMainInstrDict()
+	
 	print("_Load Ui Layer For: ",layer.resource_name)
 	
 	if ! add_node_popup_manager:
@@ -118,6 +177,13 @@ func LoadLayerUI( layer : EditorLayer ) -> void:
 		instruction_key_ar.append_array(
 			FromLayerDataKeyToInstructionKeyAr(ui_layer_key)
 			)
+	
+	for link in import_link_ar:
+		#print(link.group)
+		for group in layer.import_file_group:
+			if link.group == group:
+				instruction_key_ar.append(link.real_system_path)
+				continue
 	
 	for instruction_key in instruction_key_ar:
 		

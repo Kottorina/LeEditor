@@ -31,6 +31,10 @@ func Export() -> void:
 	else:
 		pass## Логика Для UI
 	
+	if start_link_ar.is_empty():
+		push_error("Export Error: start_link_ar Is Empty")
+		return
+	
 	var export_le_file_system : LeFileSystem = MakeImportData(start_link_ar)
 	SaveExportData(export_le_file_system)
 

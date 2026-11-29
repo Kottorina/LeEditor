@@ -1,26 +1,20 @@
-extends Control
+extends EditorSystem
 class_name ImportUiSystem
 ## Загружаеть строго перед ImportDataSystem
 
 @export_group("Ui")
+@export var import_container : Container
 @export var import_button : Button
 @export var import_tree : Tree
 
 @export_group("System")
 @export var import_data_system : ImportDataSystem
 
-var free_id : int = 0
-func GetFreeId() -> int:
-	free_id += 1
-	return free_id
-
-
 var main_popup_menu : PopupMenu
 var popup_is_to_calable : Dictionary
 
 func StartBake() -> void:
-	hide()
-	if ! import_data_system or ! import_button:
+	if ! import_data_system or ! import_button or ! import_tree:
 		push_error("StartBake ERROR")
 		return
 
@@ -60,19 +54,32 @@ func NewImportLink( new_import_link : ImportLink ) -> void:
 		push_error("NewImportLink ERROR") 
 		return
 	
-	# Четние И Тд путь
-	
 	var new_item = import_tree.create_item()
 	new_item.set_text(BaseColums,new_import_link.name_obj)
 	
 	tree_item_to_import_link[new_item] = new_import_link
 
+func ClearImportLink() -> void:
+	if ! import_tree:
+		push_error("ClearImportLink ERROR")
+		return
+	tree_item_to_import_link.clear()
+	ResetFreeId()
+	import_tree.clear()
+	import_tree.create_item() ## root item
+	
+
 const BaseColums : int = 0 
 
 func TreePreesed( event : InputEvent ) -> void:
+	
+	if ! import_container:
+		push_error("TreePreesed: ERROR")
+		return
+	
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_RIGHT and event.pressed:
-			main_popup_menu.position = Vector2i(get_global_mouse_position())
+			main_popup_menu.position = Vector2i(import_container.get_global_mouse_position())
 			main_popup_menu.popup()
 
 func DelSelectedId() -> void:

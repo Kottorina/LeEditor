@@ -22,6 +22,8 @@ func StartBake() -> void:
 	
 	if ! layer_option.item_selected.is_connected(ItemSelected):
 		layer_option.item_selected.connect(ItemSelected)
+	if ! main_editor.main_router.LoadEditorSave.is_connected(StartLoadSave):
+		main_editor.main_router.LoadEditorSave.connect(StartLoadSave)
 
 func StartLoadSave() -> void:
 	

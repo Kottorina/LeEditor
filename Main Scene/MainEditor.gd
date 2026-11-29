@@ -8,6 +8,8 @@ var editor_data : LeFileSystem
 @export var graph_node_main_instr_path : String = "res://addons/LeEditor/Objects/Ui Node Instr/"
 @export var link_layer_dir_path : String = "res://addons/LeEditor/Objects/Layers/Link"
 
+@export var main_router : MainRouter
+
 @export_group("System")
 @export var export_data_system : ExportDataSystem
 @export var import_data_system : ImportDataSystem
@@ -17,9 +19,6 @@ var editor_data : LeFileSystem
 @export var FileNameLab : Label
 @export var empty_graph_node_instr : GraphNodeMainInstr
 @export var direction_graph_node_instr : GraphNodeMainInstr
-
-signal UpdateEditorSave
-signal LoadEditorSave
 
 const f_set_setting_value : String = "SetSettingValue"
 const f_get_setting_value : String = "GetSettingValue"
@@ -40,7 +39,6 @@ func _ready() -> void:
 	
 	FileNameLab.text = UiEditorConst.Empty
 	LoadEditorData(editor_setting.path_to_editor_data) 
-	
 
 func BakeSystem() -> void:
 	for system : Node in system_ar:
@@ -51,14 +49,6 @@ func BakeSystem() -> void:
 			else:
 				print(system.name," Dont Have Func ",EditorSystem.StartBake_F)
 
-func OnLoadSaveLoadSystem() -> void:
-	for system : Node in system_ar:
-		var cal := Callable(system,EditorSystem.StartLoadSave_F)
-		if cal.is_valid():
-			cal.call() ## is_valid() Has A Bug
-		#else:
-			
-	
 func GetActulaSavePath() -> String:
 	if ! editor_setting.path_to_editor_data:
 		push_error("editor_setting.path_to_editor_data Is Null")
@@ -107,11 +97,8 @@ func LoadEditorData( path : String ) -> void:
 			editor_data = load_node
 			editor_setting.path_to_editor_data = path
 			
-			LoadEditorSave.emit()
-			
+			main_router.LoadEditorSave.emit()
 			SaveEditorSetting() 
-			OnLoadSaveLoadSystem()
-			
 			return
 	push_warning("Load LeFileSystem ERROR")
 
@@ -172,7 +159,7 @@ func SaveCurrentEditorData() -> void:
 	else:
 		push_error("_Save ERROR")
 	
-	UpdateEditorSave.emit()
+	main_router.SaveEditorSave.emit()
 
 ## СОХРАНЯЕТ ФАЙЛ НАСТРОЕК
 func SaveEditorSetting() -> void:
@@ -181,14 +168,3 @@ func SaveEditorSetting() -> void:
 		return 
 	ResourceSaver.save(editor_setting)
 	print("_Save EditorSetting")
-
-#Array[EditorObjectLayer] ## Для обработки разных данных 
-#: Array[PathNode] ## Для обработки зависимостей
-#@export_group("Managers")
-#@export var file_save_load : Node
-#@export var path_manager : Node
-#
-### БАЗОВЫЕ НАСТРОЙКИ
-#func _ready() -> void:
-	#file_save_load.edditor_save_data = editor_save_data
-	#path_manager.UpdateBaseUi(path_obj_layer)

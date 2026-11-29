@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cv7jwmmq5cb4p"]
 
 [ext_resource type="Script" uid="uid://ct3vea5bq5x5v" path="res://addons/LeEditor/Main Scene/MainEditor.gd" id="1_t6pu0"]
-[ext_resource type="Resource" uid="uid://dvmonf1dbq0o4" path="res://addons/LeEditor/Objects/EditorSetting.tres" id="2_bqliu"]
+[ext_resource type="Resource" path="res://addons/LeEditor/Objects/EditorSetting.tres" id="2_bqliu"]
 [ext_resource type="Theme" uid="uid://bwsyptdvotogc" path="res://addons/LeEditor/Objects/Theme/EditorTheme.tres" id="2_cw4tc"]
 [ext_resource type="Script" uid="uid://b17u2anbshfxq" path="res://addons/LeEditor/Custom Class/System/Ui/FileUi.gd" id="3_bs28w"]
 [ext_resource type="Resource" uid="uid://cko48jkmhoksf" path="res://addons/LeEditor/Objects/Ui Node Instr/Empty/EmptyGraphNode.tres" id="3_m4bvh"]
@@ -25,13 +25,15 @@
 [ext_resource type="Script" uid="uid://db0ils4qccpsj" path="res://addons/LeEditor/Custom Class/System/Graph Ui/UiNodeMaker.gd" id="19_tey8d"]
 [ext_resource type="Script" uid="uid://bqqulvs8445lk" path="res://addons/LeEditor/Custom Class/System/Ui/AddNodePopupManager.gd" id="22_m4bvh"]
 [ext_resource type="Script" uid="uid://bprgnmiqgb2vg" path="res://addons/LeEditor/Custom Class/System/Import/Import Path Baker/ImportPathBakerArt.gd" id="24_e73lv"]
+[ext_resource type="Script" uid="uid://cwpdpksqkb83k" path="res://addons/LeEditor/Custom Class/Router.gd" id="26_tey8d"]
 
-[node name="MainEditor" type="Node" unique_id=169194402 node_paths=PackedStringArray("export_data_system", "import_data_system", "system_ar", "FileNameLab")]
+[node name="MainEditor" type="Node" unique_id=169194402 node_paths=PackedStringArray("main_router", "export_data_system", "import_data_system", "system_ar", "FileNameLab")]
 script = ExtResource("1_t6pu0")
 editor_setting = ExtResource("2_bqliu")
+main_router = NodePath("MainRouter")
 export_data_system = NodePath("All System/ExportDataSystem")
 import_data_system = NodePath("All System/ImportDataSystem")
-system_ar = [NodePath("All System/ImportDataSystem/ImportUiSystem"), NodePath("All System/ImportDataSystem"), NodePath("CanvasLayer/VBoxContainer/UpPanel/UpPanel/UpPanel/FileUi"), NodePath("CanvasLayer/VBoxContainer/HSplitContainer/GraphManager"), NodePath("All System/ExportDataSystem/ExportWindow"), NodePath("All System/UiNodeManager/AddNodePopupManager"), NodePath("All System/UiNodeManager/UiNodeMaker"), NodePath("All System/UiNodeManager"), NodePath("All System/SceneManager"), NodePath("All System/LayerManager"), NodePath("All System/SceneManager/SceneSaver"), NodePath("All System/ExportDataSystem"), NodePath("CanvasLayer/VBoxContainer/HSplitContainer")]
+system_ar = [NodePath("All System/ImportDataSystem/ImportUiSystem"), NodePath("All System/ImportDataSystem"), NodePath("CanvasLayer/VBoxContainer/UpPanel/UpPanel/UpPanel/FileUi"), NodePath("CanvasLayer/VBoxContainer/HSplitContainer/GraphManager"), NodePath("All System/ExportDataSystem/ExportWindow"), NodePath("All System/UiNodeManager/AddNodePopupManager"), NodePath("All System/SceneManager"), NodePath("All System/LayerManager"), NodePath("All System/UiNodeManager/UiNodeMaker"), NodePath("All System/UiNodeManager"), NodePath("All System/SceneManager/SceneSaver"), NodePath("All System/ExportDataSystem"), NodePath("CanvasLayer/VBoxContainer/HSplitContainer")]
 FileNameLab = NodePath("CanvasLayer/VBoxContainer/UpPanel/UpPanel/UpPanel/FileName")
 empty_graph_node_instr = ExtResource("3_m4bvh")
 direction_graph_node_instr = ExtResource("4_m4bvh")
@@ -180,12 +182,9 @@ import_ui_system = NodePath("ImportUiSystem")
 import_data_baker = NodePath("ImportDataBaker")
 metadata/_custom_type_script = "uid://b5hups81rqhta"
 
-[node name="ImportUiSystem" type="Control" parent="All System/ImportDataSystem" unique_id=414177716 node_paths=PackedStringArray("import_button", "import_tree", "import_data_system")]
-layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="ImportUiSystem" type="Node" parent="All System/ImportDataSystem" unique_id=779051217 node_paths=PackedStringArray("import_container", "import_button", "import_tree", "import_data_system")]
 script = ExtResource("12_bqliu")
+import_container = NodePath("../../../CanvasLayer/VBoxContainer/HSplitContainer/ImportDataUi")
 import_button = NodePath("../../../CanvasLayer/VBoxContainer/HSplitContainer/ImportDataUi/MarginContainer/VBoxContainer/ImportBut")
 import_tree = NodePath("../../../CanvasLayer/VBoxContainer/HSplitContainer/ImportDataUi/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/ImportTree")
 import_data_system = NodePath("..")
@@ -251,3 +250,7 @@ main_editor = NodePath("../../..")
 script = ExtResource("22_m4bvh")
 graph_manager = NodePath("../../../CanvasLayer/VBoxContainer/HSplitContainer/GraphManager")
 ui_node_manager = NodePath("..")
+
+[node name="MainRouter" type="Node" parent="." unique_id=1882580857]
+script = ExtResource("26_tey8d")
+metadata/_custom_type_script = "uid://cwpdpksqkb83k"
