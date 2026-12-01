@@ -131,8 +131,6 @@ func GetActualEditorSave() -> LeFileSystem:
 ##СОХРАНЯЕТ ФАЙЛ ДАННЫХ LeFileSystem
 func SaveCurrentEditorData() -> void:
 	
-	if GetSettingValue(EditorSetting.name_is_auto_export):
-		export_data_system.Export()
 	import_data_system.Save()
 	
 	var editor_data = GetActualEditorSave()
@@ -158,6 +156,10 @@ func SaveCurrentEditorData() -> void:
 		print("_Save CurrentEditorData")
 	else:
 		push_error("_Save ERROR")
+		
+	# Он в конце, так и надо!!!
+	if GetSettingValue(EditorSetting.name_is_auto_export):
+		export_data_system.Export()
 	
 	main_router.SaveEditorSave.emit()
 

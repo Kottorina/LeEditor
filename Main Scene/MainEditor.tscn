@@ -166,11 +166,12 @@ import_data_system = NodePath("../All System/ImportDataSystem")
 
 [node name="All System" type="Node" parent="." unique_id=892103455]
 
-[node name="ExportDataSystem" type="Node" parent="All System" unique_id=1352881635 node_paths=PackedStringArray("main_editor", "scene_manager", "ui_node_manager")]
+[node name="ExportDataSystem" type="Node" parent="All System" unique_id=1352881635 node_paths=PackedStringArray("main_editor", "scene_manager", "ui_node_manager", "export_window")]
 script = ExtResource("15_mfmn2")
 main_editor = NodePath("../..")
 scene_manager = NodePath("../SceneManager")
 ui_node_manager = NodePath("../UiNodeManager")
+export_window = NodePath("ExportWindow")
 
 [node name="ExportWindow" parent="All System/ExportDataSystem" unique_id=46949498 instance=ExtResource("16_q2y4y")]
 visible = false

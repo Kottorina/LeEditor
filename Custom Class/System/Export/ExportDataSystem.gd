@@ -6,6 +6,9 @@ class_name ExportDataSystem
 @export var scene_manager : SceneManager
 @export var ui_node_manager : UiNodeManager
 
+@export_group("Ui")
+@export var export_window : ExportWindow
+
 const F_Export : String = "Export"
 
 var layer_ar : Array # EditorLayer
@@ -18,7 +21,7 @@ func StartBake() -> void:
 		
 
 func Export() -> void:
-	if ! scene_manager or ! main_editor:
+	if ! scene_manager or ! main_editor or ! export_window:
 		push_error("Export ERROR")
 		return 
 	
@@ -29,7 +32,27 @@ func Export() -> void:
 	if main_editor.GetSettingValue(EditorSetting.name_is_quick_export):
 		start_link_ar.append_array(scene_manager.GetCurentExportLink())
 	else:
-		pass## Логика Для UI
+		export_window.Clear()
+		var curent_save = main_editor.GetActualEditorSave()
+		var scene_metadata_ar = curent_save.FindFile(LeScenesMetadataFile)
+		
+		for scene_metadata in scene_metadata_ar:
+			if scene_metadata is LeScenesMetadataFile:
+				
+				for id_obj in scene_metadata.scene_import.keys():
+					
+					for link_name in scene_metadata.scene_import[id_obj]:
+						
+						var export_link := ExportLink.new()
+						export_link.data_key = scene_metadata.layer_data_key
+						export_link.id_obj = id_obj
+						export_link.link_name = link_name
+						
+						export_window.MakeUi(export_link)
+		export_window.show()
+		start_link_ar = await export_window.ExportPressed
+		export_window.hide()
+		
 	
 	if start_link_ar.is_empty():
 		push_error("Export Error: start_link_ar Is Empty")
@@ -152,7 +175,6 @@ func BakeFullLink(
 	free_graph_node_data.append(start_graph_data)
 	
 	var occupied_graph_node_data : Array[GraphNodeData]
-	
 	
 	while ! free_graph_node_data.is_empty():
 		
