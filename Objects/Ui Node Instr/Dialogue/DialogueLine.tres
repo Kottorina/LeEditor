@@ -34,8 +34,8 @@ ui_category = 1
 layer_instr_ar = Array[ExtResource("1_7rk8m")]([SubResource("Resource_pqsuj"), SubResource("Resource_m4bvh"), SubResource("Resource_50jcm")])
 save_data = {
 0: ["DialogueConnector", "Label_", "Nothing"],
-1: ["DialogueCharacter", "TextEdit_", "Nothing"],
-2: ["DialogueLine", "TextEdit_", "Nothing"],
+1: ["DialogueCharacter", "TextEdit_", "FirstData"],
+2: ["DialogueLine", "TextEdit_", "SecondData"],
 "type": "DialogueLine",
 "ui_category": "Dialogue"
 }

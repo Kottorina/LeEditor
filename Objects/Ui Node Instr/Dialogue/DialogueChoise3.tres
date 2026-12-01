@@ -6,7 +6,6 @@
 [sub_resource type="Resource" id="Resource_pqsuj"]
 script = ExtResource("1_van6o")
 title = 2
-body_data_key = 100
 is_left = true
 left_connector_type = 2
 is_right = true
@@ -68,11 +67,11 @@ ui_category = 1
 layer_instr_ar = Array[ExtResource("1_van6o")]([SubResource("Resource_pqsuj"), SubResource("Resource_m4bvh"), SubResource("Resource_50jcm"), SubResource("Resource_uaxxm"), SubResource("Resource_vmxa6"), SubResource("Resource_pu4p1")])
 save_data = {
 0: ["DialogueConnector", "Label_", "Nothing"],
-1: ["DialogueCharacter", "TextEdit_", "Nothing"],
-2: ["DialogueLine", "TextEdit_", "Nothing"],
-3: ["DialogueChoiseLine", "TextEdit_", "Nothing"],
-4: ["DialogueChoiseLine", "TextEdit_", "Nothing"],
-5: ["DialogueChoiseLine", "TextEdit_", "Nothing"],
+1: ["DialogueCharacter", "TextEdit_", "FirstData"],
+2: ["DialogueLine", "TextEdit_", "SecondData"],
+3: ["DialogueChoiseLine", "TextEdit_", "ThirdData"],
+4: ["DialogueChoiseLine", "TextEdit_", "FourthData"],
+5: ["DialogueChoiseLine", "TextEdit_", "FifthData"],
 "type": "DialogueChoise3",
 "ui_category": "Dialogue"
 }

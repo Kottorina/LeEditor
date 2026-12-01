@@ -1,7 +1,9 @@
 [gd_resource type="Resource" script_class="BakerRule" format=3 uid="uid://do2bj3ftvlolx"]
 
+[ext_resource type="Script" uid="uid://drl3b8lwuwb1d" path="res://addons/LeEditor/Custom Class/Export/Bakers/MakeStepRule.gd" id="1_5k2gj"]
 [ext_resource type="Script" uid="uid://bqes3c4ktelue" path="res://addons/LeEditor/Custom Class/Export/Bakers/BakerRule.gd" id="1_8akqn"]
 
 [resource]
+resource_name = "AudioBaker"
 script = ExtResource("1_8akqn")
 metadata/_custom_type_script = "uid://bqes3c4ktelue"

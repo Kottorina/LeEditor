@@ -21,7 +21,7 @@ type = 3
 ui_category = 1
 layer_instr_ar = Array[ExtResource("1_ruifh")]([SubResource("Resource_tey8d")])
 save_data = {
-0: ["DialogueConnector", "TextEdit_", "Nothing"],
+0: ["DialogueConnector", "TextEdit_", "FirstData"],
 "type": "DialogueStart",
 "ui_category": "Dialogue"
 }

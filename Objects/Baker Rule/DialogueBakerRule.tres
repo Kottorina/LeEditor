@@ -43,6 +43,7 @@ max_next_step = 10
 metadata/_custom_type_script = "uid://drl3b8lwuwb1d"
 
 [resource]
+resource_name = "DialogueBakerRule"
 script = ExtResource("1_k0dvp")
 start_node_preset = ExtResource("2_1m0av")
 make_step_ar = Array[ExtResource("1_kbp35")]([SubResource("Resource_28lud"), SubResource("Resource_kbp35"), SubResource("Resource_k5rw2"), SubResource("Resource_hmcbd"), SubResource("Resource_53ja8"), SubResource("Resource_xsihv")])

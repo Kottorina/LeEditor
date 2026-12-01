@@ -21,7 +21,7 @@ script = ExtResource("2_tsrd3")
 type = 1
 layer_instr_ar = Array[ExtResource("1_s2hob")]([SubResource("Resource_ic4go")])
 save_data = {
-0: ["DialogueDirection", "OptionButton_", "Nothing"],
+0: ["DialogueDirection", "OptionButton_", "FirstData"],
 "type": "Direction",
 "ui_category": "Tool"
 }

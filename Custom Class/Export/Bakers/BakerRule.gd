@@ -9,3 +9,6 @@ func GetStartInstructionKey() -> String:
 	return UiEditorConst.Empty
 
 @export var make_step_ar : Array[MakeStepRule]
+
+@export_group("Save")
+@export var save_data : Dictionary
