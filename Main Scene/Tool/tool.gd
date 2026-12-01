@@ -55,6 +55,8 @@ func SaveUiData() -> void:
 	for node in all_baker_rule_ar:
 		if node is BakerRule:
 			
+			node.save_data.clear()
+			
 			var ind := 0
 			for step_rule : MakeStepRule in node.make_step_ar:
 				
@@ -77,6 +79,9 @@ const MaxLoadInd := 1000
 const TitleInd := 0
 const BodyInd := 1
 const DataInd := 2
+
+const StepGraphTypeInd := 0
+const StepStepType := 1
 
 func LoadUiData() -> void:
 	var all_graph_node_main_instr_ar := file_finder_system.GetArrayFromScriptAndDir(
@@ -105,9 +110,9 @@ func LoadUiData() -> void:
 			
 			var er = ResourceSaver.save(node)
 			if er == Error.OK:
-				print("_Load")
+				print("_Load GraphNodeMainInstr")
 			else:
-				push_error("_Load ERROR")
+				push_error("_Load ERROR GraphNodeMainInstr")
 
 	var all_baker_rule_ar := file_finder_system.GetArrayFromScriptAndDir(
 		baker_rule_path, BakerRule
@@ -121,7 +126,18 @@ func LoadUiData() -> void:
 				if ! node.make_step_ar.size() > ind :
 					push_warning("node.make_step_ar Not Has: ",ind)
 					break
-	
+				
+				var make_step = node.make_step_ar[ind]
+				if make_step is MakeStepRule:
+					make_step.graph_node_type = EditorConst.GraphNodeType[node.save_data[ind][StepGraphTypeInd]]
+					make_step.step_type = DataStepConst.Step_Type[node.save_data[ind][StepStepType]]
+					
+			var er = ResourceSaver.save(node)
+			if er == Error.OK:
+				print("_Load GraphNodeMainInstr BakerRule")
+			else:
+				push_error("_Load ERROR GraphNodeMainInstr BakerRule")
+
 @export_group("pathes")
 @export var graph_node_main_instr_path := "res://addons/LeEditor/Objects/Ui Node Instr/"
 @export var baker_rule_path := "res://addons/LeEditor/Objects/Baker Rule/"

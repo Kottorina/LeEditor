@@ -25,6 +25,7 @@
 [ext_resource type="Script" uid="uid://bqqulvs8445lk" path="res://addons/LeEditor/Custom Class/System/Ui/AddNodePopupManager.gd" id="22_m4bvh"]
 [ext_resource type="Script" uid="uid://bprgnmiqgb2vg" path="res://addons/LeEditor/Custom Class/System/Import/Import Path Baker/ImportPathBakerArt.gd" id="24_e73lv"]
 [ext_resource type="Script" uid="uid://beicshoxcoto7" path="res://addons/LeEditor/Custom Class/System/File/FileFinder.gd" id="26_6v83k"]
+[ext_resource type="Script" uid="uid://wo5woengjmpg" path="res://addons/LeEditor/Custom Class/System/Console/Console.gd" id="26_m3ly3"]
 [ext_resource type="Script" uid="uid://cwpdpksqkb83k" path="res://addons/LeEditor/Custom Class/Router.gd" id="26_tey8d"]
 
 [node name="MainEditor" type="Node" unique_id=169194402 node_paths=PackedStringArray("main_router", "export_data_system", "import_data_system", "file_finder_system", "system_ar", "FileNameLab")]
@@ -33,7 +34,7 @@ main_router = NodePath("MainRouter")
 export_data_system = NodePath("All System/ExportDataSystem")
 import_data_system = NodePath("All System/ImportDataSystem")
 file_finder_system = NodePath("All System/FileFinder")
-system_ar = [NodePath("All System/ImportDataSystem/ImportUiSystem"), NodePath("All System/ImportDataSystem"), NodePath("CanvasLayer/VBoxContainer/UpPanel/UpPanel/UpPanel/FileUi"), NodePath("CanvasLayer/VBoxContainer/HSplitContainer/GraphManager"), NodePath("All System/ExportDataSystem/ExportWindow"), NodePath("All System/UiNodeManager/AddNodePopupManager"), NodePath("All System/SceneManager"), NodePath("All System/LayerManager"), NodePath("All System/UiNodeManager/UiNodeMaker"), NodePath("All System/UiNodeManager"), NodePath("All System/SceneManager/SceneSaver"), NodePath("All System/ExportDataSystem"), NodePath("CanvasLayer/VBoxContainer/HSplitContainer")]
+system_ar = [NodePath("All System/ImportDataSystem/ImportUiSystem"), NodePath("All System/ImportDataSystem"), NodePath("CanvasLayer/VBoxContainer/UpPanel/UpPanel/UpPanel/FileUi"), NodePath("CanvasLayer/VBoxContainer/HSplitContainer/GraphManager"), NodePath("All System/ExportDataSystem/ExportWindow"), NodePath("All System/UiNodeManager/AddNodePopupManager"), NodePath("All System/SceneManager"), NodePath("All System/LayerManager"), NodePath("All System/UiNodeManager/UiNodeMaker"), NodePath("All System/UiNodeManager"), NodePath("All System/SceneManager/SceneSaver"), NodePath("All System/ExportDataSystem"), NodePath("CanvasLayer/VBoxContainer/HSplitContainer"), NodePath("MainRouter")]
 FileNameLab = NodePath("CanvasLayer/VBoxContainer/UpPanel/UpPanel/UpPanel/FileName")
 empty_graph_node_instr = ExtResource("3_m4bvh")
 direction_graph_node_instr = ExtResource("4_m4bvh")
@@ -158,6 +159,18 @@ layout_mode = 2
 hide_root = true
 scroll_vertical_enabled = false
 
+[node name="Console" type="MarginContainer" parent="CanvasLayer" unique_id=2130805971]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -40.0
+offset_right = 40.0
+grow_vertical = 0
+theme = ExtResource("2_cw4tc")
+
+[node name="Console" type="VBoxContainer" parent="CanvasLayer/Console" unique_id=7891516]
+layout_mode = 2
+
 [node name="Controller" type="Node" parent="." unique_id=1196004355 node_paths=PackedStringArray("main_editor", "export_data_system", "import_data_system")]
 script = ExtResource("16_v853t")
 main_editor = NodePath("..")
@@ -256,6 +269,12 @@ ui_node_manager = NodePath("..")
 script = ExtResource("26_6v83k")
 metadata/_custom_type_script = "uid://beicshoxcoto7"
 
-[node name="MainRouter" type="Node" parent="." unique_id=1882580857]
+[node name="Console" type="Node" parent="All System" unique_id=1566707123 node_paths=PackedStringArray("console_cont")]
+script = ExtResource("26_m3ly3")
+console_cont = NodePath("../../CanvasLayer/Console/Console")
+metadata/_custom_type_script = "uid://wo5woengjmpg"
+
+[node name="MainRouter" type="Node" parent="." unique_id=1882580857 node_paths=PackedStringArray("console")]
 script = ExtResource("26_tey8d")
+console = NodePath("../All System/Console")
 metadata/_custom_type_script = "uid://cwpdpksqkb83k"
