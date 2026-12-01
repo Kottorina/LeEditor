@@ -2,7 +2,10 @@ extends Node
 class_name MainEditor
 
 var editor_data : LeFileSystem
-@export var editor_setting : EditorSetting ## ДЛЯ СОХРАНЕНИЯ СОСТОЯНИЯ РЕДАКТОРА
+
+## ДЛЯ СОХРАНЕНИЯ СОСТОЯНИЯ РЕДАКТОРА
+@export var editor_setting : EditorSetting = preload("res://addons/LeEditor/Objects/EditorSetting.tres")
+
 
 @export var editor_layer_dir_path : String = "res://addons/LeEditor/Objects/Layers/Editor"
 @export var graph_node_main_instr_path : String = "res://addons/LeEditor/Objects/Ui Node Instr/"
@@ -13,6 +16,7 @@ var editor_data : LeFileSystem
 @export_group("System")
 @export var export_data_system : ExportDataSystem
 @export var import_data_system : ImportDataSystem
+@export var file_finder_system : FileFinder
 @export var system_ar : Array[Node] # Определяет Порядок Загрузки, В Случае Изменения - Дебажить!
 
 @export_group("ui")
@@ -28,8 +32,12 @@ const F_NewPath : String =  "NewPath"
 
 func _ready() -> void:
 	
-	## ВРЕМЯ НА ПОДГОТОВКУ ДЛЯ GraphEdit, без нее выдает некоретные результаты
+	## ВРЕМЯ НА ПОДГОТОВКУ ДЛЯ GraphEdit, без нее выдает некоретные результаты. Да, быг движка
 	await get_tree().process_frame
+	
+	if ! export_data_system or ! import_data_system or ! file_finder_system:
+		push_error("System Load ERROR")
+		return
 	
 	if ! editor_setting or ! FileNameLab:
 		push_error("LOAD editor_setting ERROR")
@@ -54,38 +62,11 @@ func GetActulaSavePath() -> String:
 		push_error("editor_setting.path_to_editor_data Is Null")
 	return editor_setting.path_to_editor_data
 
-func GetArrayFromScriptAndDir( path : String, find_script : Script ) -> Array:
-	var return_ar : Array = []
-	var file_ar : Array[Resource] = GetFilesFromPathRecurs(path)
-	for file in file_ar:
-		if file.get_script() == find_script:
-			return_ar.append(file)
-	return return_ar
-
-func GetFilesFromPathRecurs( path : String) ->  Array[Resource]:
-	var dir = DirAccess.open(path)
-	if !dir:
-		return []
-	
-	var file_ar : Array[Resource] = []
-	
-	for file_name in dir.get_files():
-		var file = load(path.path_join(file_name))
-		file.resource_name = file_name.trim_suffix(".tres")
-		file_ar.append(file)
-	
-	for dir_path in dir.get_directories():
-		var new_path = path.path_join(dir_path)
-		var deep_file_ar : Array[Resource] = GetFilesFromPathRecurs(new_path)
-		file_ar.append_array(deep_file_ar)
-	
-	return file_ar
-
 func GetArEditorlayers() -> Array:
-	var ar = GetArrayFromScriptAndDir( editor_layer_dir_path, EditorLayer )
+	var ar = file_finder_system.GetArrayFromScriptAndDir( editor_layer_dir_path, EditorLayer )
 	return ar
 func GetArGraphNodeInstrUiInstr() -> Array:
-	var ar = GetArrayFromScriptAndDir( graph_node_main_instr_path, GraphNodeMainInstr )
+	var ar = file_finder_system.GetArrayFromScriptAndDir( graph_node_main_instr_path, GraphNodeMainInstr )
 	return ar
 
 func LoadEditorData( path : String ) -> void:

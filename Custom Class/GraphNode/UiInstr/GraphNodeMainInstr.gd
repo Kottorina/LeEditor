@@ -1,5 +1,8 @@
+@tool
 extends Resource
 class_name GraphNodeMainInstr
+
+## !!! при изменении чекай res://addons/LeEditor/Main Scene/Tool/tool.gd
 
 var instruction_key : String
 
@@ -19,3 +22,6 @@ func GetTitle() -> String:
 			return UiEditorConst.UiGraphNodeMainTitle[type]
 	push_error("Title Is Null")
 	return UiEditorConst.Empty
+
+@export_group("Save") 
+@export var save_data : Dictionary

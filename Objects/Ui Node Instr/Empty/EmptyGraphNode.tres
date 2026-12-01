@@ -4,5 +4,10 @@
 [ext_resource type="Script" uid="uid://c326de6spyr3y" path="res://addons/LeEditor/Custom Class/GraphNode/UiInstr/GraphNodeMainInstr.gd" id="2_kjlxw"]
 
 [resource]
+resource_name = "EmptyGraphNode"
 script = ExtResource("2_kjlxw")
+save_data = {
+"type": "Empty",
+"ui_category": "Tool"
+}
 metadata/_custom_type_script = "uid://c326de6spyr3y"

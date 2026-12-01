@@ -19,8 +19,15 @@ right_connector_type = 2
 metadata/_custom_type_script = "uid://d00teglne7h5j"
 
 [resource]
+resource_name = "DialogueToTool"
 script = ExtResource("2_8h6wt")
 type = 10
 ui_category = 1
 layer_instr_ar = Array[ExtResource("1_nrdvq")]([SubResource("Resource_m4bvh"), SubResource("Resource_mfmn2")])
+save_data = {
+0: ["ToolConnector", "Label_", "Nothing"],
+1: ["DialogueConnector", "Label_", "Nothing"],
+"type": "DialogueToTool",
+"ui_category": "Dialogue"
+}
 metadata/_custom_type_script = "uid://c326de6spyr3y"

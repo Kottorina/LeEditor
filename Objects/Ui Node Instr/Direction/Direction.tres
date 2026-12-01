@@ -16,7 +16,13 @@ preset_data = 1
 metadata/_custom_type_script = "uid://d00teglne7h5j"
 
 [resource]
+resource_name = "Direction"
 script = ExtResource("2_tsrd3")
 type = 1
 layer_instr_ar = Array[ExtResource("1_s2hob")]([SubResource("Resource_ic4go")])
+save_data = {
+0: ["DialogueDirection", "OptionButton_", "Nothing"],
+"type": "Direction",
+"ui_category": "Tool"
+}
 metadata/_custom_type_script = "uid://c326de6spyr3y"

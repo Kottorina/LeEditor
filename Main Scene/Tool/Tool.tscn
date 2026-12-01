@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://b05reoutshvai"]
+
+[ext_resource type="Script" uid="uid://c4ga55hkojq47" path="res://addons/LeEditor/Main Scene/Tool/tool.gd" id="1_i7b1w"]
+[ext_resource type="Script" uid="uid://beicshoxcoto7" path="res://addons/LeEditor/Custom Class/System/File/FileFinder.gd" id="2_82dsc"]
+
+[node name="Tool" type="Node" unique_id=1967183760 node_paths=PackedStringArray("file_finder_system")]
+script = ExtResource("1_i7b1w")
+file_finder_system = NodePath("FileFinder")
+
+[node name="FileFinder" type="Node" parent="." unique_id=968504578]
+script = ExtResource("2_82dsc")
+metadata/_custom_type_script = "uid://beicshoxcoto7"

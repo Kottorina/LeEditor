@@ -69,8 +69,20 @@ right_connector_type = 2
 metadata/_custom_type_script = "uid://d00teglne7h5j"
 
 [resource]
+resource_name = "DialogueChoise4"
 script = ExtResource("2_g8tbc")
-type = 6
+type = 7
 ui_category = 1
 layer_instr_ar = Array[ExtResource("1_uaxxm")]([SubResource("Resource_pqsuj"), SubResource("Resource_m4bvh"), SubResource("Resource_50jcm"), SubResource("Resource_uaxxm"), SubResource("Resource_vmxa6"), SubResource("Resource_pu4p1"), SubResource("Resource_6p7jc")])
+save_data = {
+0: ["DialogueConnector", "Label_", "Nothing"],
+1: ["DialogueCharacter", "TextEdit_", "Nothing"],
+2: ["DialogueLine", "TextEdit_", "Nothing"],
+3: ["DialogueChoiseLine", "TextEdit_", "Nothing"],
+4: ["DialogueChoiseLine", "TextEdit_", "Nothing"],
+5: ["DialogueChoiseLine", "TextEdit_", "Nothing"],
+6: ["DialogueChoiseLine", "TextEdit_", "Nothing"],
+"type": "DialogueChoise4",
+"ui_category": "Dialogue"
+}
 metadata/_custom_type_script = "uid://c326de6spyr3y"

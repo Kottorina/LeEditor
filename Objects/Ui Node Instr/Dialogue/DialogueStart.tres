@@ -15,8 +15,14 @@ right_connector_type = 2
 metadata/_custom_type_script = "uid://d00teglne7h5j"
 
 [resource]
+resource_name = "DialogueStart"
 script = ExtResource("2_nov2u")
 type = 3
 ui_category = 1
 layer_instr_ar = Array[ExtResource("1_ruifh")]([SubResource("Resource_tey8d")])
+save_data = {
+0: ["DialogueConnector", "TextEdit_", "Nothing"],
+"type": "DialogueStart",
+"ui_category": "Dialogue"
+}
 metadata/_custom_type_script = "uid://c326de6spyr3y"

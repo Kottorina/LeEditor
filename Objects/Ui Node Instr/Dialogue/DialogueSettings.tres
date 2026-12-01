@@ -4,7 +4,12 @@
 [ext_resource type="Script" uid="uid://c326de6spyr3y" path="res://addons/LeEditor/Custom Class/GraphNode/UiInstr/GraphNodeMainInstr.gd" id="2_tfmo8"]
 
 [resource]
+resource_name = "DialogueSettings"
 script = ExtResource("2_tfmo8")
 type = 9
 ui_category = 1
+save_data = {
+"type": "DialogueSetting",
+"ui_category": "Dialogue"
+}
 metadata/_custom_type_script = "uid://c326de6spyr3y"

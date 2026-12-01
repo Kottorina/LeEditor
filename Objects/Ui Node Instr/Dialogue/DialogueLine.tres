@@ -27,8 +27,16 @@ body_data_key = 2
 metadata/_custom_type_script = "uid://d00teglne7h5j"
 
 [resource]
+resource_name = "DialogueLine"
 script = ExtResource("2_1bc1b")
 type = 4
 ui_category = 1
 layer_instr_ar = Array[ExtResource("1_7rk8m")]([SubResource("Resource_pqsuj"), SubResource("Resource_m4bvh"), SubResource("Resource_50jcm")])
+save_data = {
+0: ["DialogueConnector", "Label_", "Nothing"],
+1: ["DialogueCharacter", "TextEdit_", "Nothing"],
+2: ["DialogueLine", "TextEdit_", "Nothing"],
+"type": "DialogueLine",
+"ui_category": "Dialogue"
+}
 metadata/_custom_type_script = "uid://c326de6spyr3y"

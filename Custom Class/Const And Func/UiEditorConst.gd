@@ -1,3 +1,4 @@
+@tool
 extends EditorConst
 class_name UiEditorConst
 
