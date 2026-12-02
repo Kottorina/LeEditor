@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="GraphNodeMainInstr" format=3 uid="uid://bp10kyjx2cggd"]
+
+[ext_resource type="Script" uid="uid://d00teglne7h5j" path="res://addons/LeEditor/Custom Class/GraphNode/UiInstr/GraphNodeLayerInstr.gd" id="1_58ak8"]
+[ext_resource type="Script" uid="uid://c326de6spyr3y" path="res://addons/LeEditor/Custom Class/GraphNode/UiInstr/GraphNodeMainInstr.gd" id="2_lmt8d"]
+
+[resource]
+resource_name = "SignalAwait"
+script = ExtResource("2_lmt8d")
+save_data = {
+"type": "Empty",
+"ui_category": "Tool"
+}
+metadata/_custom_type_script = "uid://c326de6spyr3y"

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EditorLayer" format=3 uid="uid://v0gyndoxgt60"]
+
+[ext_resource type="Script" uid="uid://c326de6spyr3y" path="res://addons/LeEditor/Custom Class/GraphNode/UiInstr/GraphNodeMainInstr.gd" id="1_1k6ac"]
+[ext_resource type="Resource" uid="uid://b7nu36lde0dwv" path="res://addons/LeEditor/Objects/Baker Rule/MainControllerBaker.tres" id="1_k2ku2"]
+[ext_resource type="Resource" uid="uid://du5vd4y1dumsu" path="res://addons/LeEditor/Objects/Ui Node Instr/MainController/MainControllerReady.tres" id="2_gf26d"]
+[ext_resource type="Script" uid="uid://dyh1823n402rk" path="res://addons/LeEditor/Custom Class/EditorObjectLayer.gd" id="2_uqg2n"]
+[ext_resource type="Resource" uid="uid://1y3r60woxs7a" path="res://addons/LeEditor/Objects/Layers/Dialogue.tres" id="4_k2ku2"]
+[ext_resource type="Resource" uid="uid://byfp00jjdhkav" path="res://addons/LeEditor/Objects/Layers/Cutscene2d.tres" id="5_686oh"]
+[ext_resource type="Resource" uid="uid://cnr7avk0ii8wd" path="res://addons/LeEditor/Objects/Layers/Audio.tres" id="6_ud86l"]
+
+[resource]
+script = ExtResource("2_uqg2n")
+baker_rule = ExtResource("1_k2ku2")
+graph_node_instr_ar = Array[ExtResource("1_1k6ac")]([ExtResource("2_gf26d")])
+self_import_editor_layer_start_data = true
+import_editor_layer_start_data = Array[ExtResource("2_uqg2n")]([ExtResource("4_k2ku2"), ExtResource("5_686oh"), ExtResource("6_ud86l")])
+metadata/_custom_type_script = "uid://dyh1823n402rk"

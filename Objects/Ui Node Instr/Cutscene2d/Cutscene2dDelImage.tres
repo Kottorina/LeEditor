@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="GraphNodeMainInstr" format=3 uid="uid://bytsx6t3hu1td"]
+
+[ext_resource type="Script" uid="uid://d00teglne7h5j" path="res://addons/LeEditor/Custom Class/GraphNode/UiInstr/GraphNodeLayerInstr.gd" id="1_hu7i2"]
+[ext_resource type="Script" uid="uid://c326de6spyr3y" path="res://addons/LeEditor/Custom Class/GraphNode/UiInstr/GraphNodeMainInstr.gd" id="2_t6fcw"]
+
+[resource]
+resource_name = "Cutscene2dDelImage"
+script = ExtResource("2_t6fcw")
+type = 19
+ui_category = 3
+save_data = {
+"type": "Empty",
+"ui_category": "Tool"
+}
+metadata/_custom_type_script = "uid://c326de6spyr3y"

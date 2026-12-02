@@ -35,13 +35,16 @@ const DelNode : String = "DelNode"
 
 # Категория Нода В Ui
 enum EnumAddNodeCategory {
-Tool,Dialogue,Audio
+Tool,Dialogue,Audio,Cutscene2d, MainController
 
 }
 const UiAddNodeCategory : Dictionary = {
 EnumAddNodeCategory.Tool : "Tool:",
 EnumAddNodeCategory.Dialogue : "Dialogue",
 EnumAddNodeCategory.Audio : "Audio",
+
+EnumAddNodeCategory.MainController : "MainController: ",
+
 }
 
 # Title Самого EditorGraphNode
@@ -62,6 +65,8 @@ GraphNodeType.DialogueSetting : "Dialogue Setting" ,
 GraphNodeType.DialogueToTool : "Dialogue To Tool" ,
 
 GraphNodeType.MakeMetadataLink : "Make Metadata Link For:",
+
+GraphNodeType.MainControllerReady : "Main Controller Ready"
 
 }
 

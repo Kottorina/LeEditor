@@ -50,6 +50,15 @@ Dialogue5,
 MakeMetadataLink,
 MakeImportLink,
 
+Cutscene2dDelImage,
+Cutscene2dMoveToPosition,
+Cutscene2dNewImage,
+Cutscene2dSettings,
+Cutscene2dStart,
+Cutscene2dSetBackgroundImage,
+
+MainControllerReady
+
 }
 
 enum ConnectorType {

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="GraphNodeMainInstr" format=3 uid="uid://ci3toc6p3sxtv"]
+
+[ext_resource type="Script" uid="uid://d00teglne7h5j" path="res://addons/LeEditor/Custom Class/GraphNode/UiInstr/GraphNodeLayerInstr.gd" id="1_d8taa"]
+[ext_resource type="Script" uid="uid://c326de6spyr3y" path="res://addons/LeEditor/Custom Class/GraphNode/UiInstr/GraphNodeMainInstr.gd" id="2_vqpmv"]
+
+[resource]
+resource_name = "Cutscene2dMoveToPosition"
+script = ExtResource("2_vqpmv")
+type = 20
+ui_category = 3
+save_data = {
+"type": "Empty",
+"ui_category": "Tool"
+}
+metadata/_custom_type_script = "uid://c326de6spyr3y"

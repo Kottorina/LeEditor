@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="GraphNodeMainInstr" format=3 uid="uid://87v4xrhdm88"]
+
+[ext_resource type="Script" uid="uid://d00teglne7h5j" path="res://addons/LeEditor/Custom Class/GraphNode/UiInstr/GraphNodeLayerInstr.gd" id="1_xcjln"]
+[ext_resource type="Script" uid="uid://c326de6spyr3y" path="res://addons/LeEditor/Custom Class/GraphNode/UiInstr/GraphNodeMainInstr.gd" id="2_r2e5h"]
+
+[resource]
+resource_name = "AudioStart"
+script = ExtResource("2_r2e5h")
+ui_category = 2
+save_data = {
+"type": "Empty",
+"ui_category": "Audio"
+}
+metadata/_custom_type_script = "uid://c326de6spyr3y"
