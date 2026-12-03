@@ -11,11 +11,12 @@
 [ext_resource type="Resource" uid="uid://bemyol0kr2hit" path="res://addons/LeEditor/Objects/Ui Node Instr/Dialogue/DialogueChoise4.tres" id="7_yq1tg"]
 [ext_resource type="Resource" uid="uid://c2qmaoyhvi6nj" path="res://addons/LeEditor/Objects/Ui Node Instr/Dialogue/DialogueChoise5.tres" id="8_cy7jj"]
 [ext_resource type="Resource" uid="uid://vh3j6blv573q" path="res://addons/LeEditor/Objects/Ui Node Instr/Dialogue/DialogueSettings.tres" id="8_yepmi"]
+[ext_resource type="Resource" uid="uid://cnr7avk0ii8wd" path="res://addons/LeEditor/Objects/Layers/Audio.tres" id="12_0j3o7"]
 
 [resource]
 script = ExtResource("1_s11wl")
-data_key = "Dialogue"
 baker_rule = ExtResource("1_61wog")
 graph_node_instr_ar = Array[ExtResource("1_mw0dp")]([ExtResource("2_wnwyq"), ExtResource("3_cy7jj"), ExtResource("2_xg6vh"), ExtResource("5_61wog"), ExtResource("6_m4v0l"), ExtResource("7_yq1tg"), ExtResource("8_cy7jj"), ExtResource("8_yepmi")])
 self_import_editor_layer_start_data = true
+import_editor_layer_start_data = Array[ExtResource("1_s11wl")]([ExtResource("12_0j3o7")])
 metadata/_custom_type_script = "uid://dyh1823n402rk"

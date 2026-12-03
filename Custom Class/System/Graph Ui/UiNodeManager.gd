@@ -124,7 +124,7 @@ func UpdateLayerGraphNodeMainInstrDict() -> void:
 					metadata_file.layer_data_key, scene_metadata_key, link_name
 					)
 				var new_graph_node_main_instr := GraphNodeMainInstr.new()
-				new_graph_node_main_instr.type = EditorConst.GraphNodeType.MakeMetadataLink
+				new_graph_node_main_instr.type = EditorConst.GraphNodeType.MakeStepLink
 				new_graph_node_main_instr.instruction_key = unic_instruction_key
 				new_graph_node_main_instr.ui_category = UiEditorConst.EnumAddNodeCategory.Tool
 				
@@ -148,7 +148,7 @@ func UpdateLayerGraphNodeMainInstrDict() -> void:
 	if ! curent_layer:
 		#push_warning("curent_layer Is Null")
 		return
-	LoadLayerUI(curent_layer)
+	#LoadLayerUI(curent_layer)
 	
 const IsConstLayerTrue : bool = true
 const OpenConnector : bool = true
@@ -186,7 +186,6 @@ func LoadLayerUI( layer : EditorLayer ) -> void:
 				continue
 	
 	for instruction_key in instruction_key_ar:
-		
 		var ui_node_main : GraphNodeMainInstr = FromInstructionKeyToGraphNodeMainInstr(
 			instruction_key
 			)

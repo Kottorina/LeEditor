@@ -47,7 +47,7 @@ Dialogue3,
 Dialogue4,
 Dialogue5,
 
-MakeMetadataLink,
+MakeStepLink,
 MakeImportLink,
 
 Cutscene2dDelImage,
@@ -57,7 +57,14 @@ Cutscene2dSettings,
 Cutscene2dStart,
 Cutscene2dSetBackgroundImage,
 
-MainControllerReady
+MainControllerReady,
+MainController1,
+MainController2,
+MainController3,
+MainController4,
+MainController5,
+
+AudioStart
 
 }
 

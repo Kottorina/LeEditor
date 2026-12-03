@@ -238,8 +238,18 @@ func GetValidLinkNameArray(
 	
 	for graph_node_data in graph_node_data_ar:
 		if graph_node_data.instruction_key == baker.GetStartInstructionKey():
-			valid_data_name_ar.append(
-				graph_node_data.GetData(EditorConst.ui_graph_node_start_data_key)
-				)
-	
+			var data = graph_node_data.GetData(EditorConst.ui_graph_node_start_data_key)
+			
+			if data is String:
+				valid_data_name_ar.append(data)
+			
+			elif data is bool:
+				if data == true:
+					valid_data_name_ar.append("True")
+				else:
+					valid_data_name_ar.append("False")
+			
+			else:
+				push_warning("Save Data Type Error")
+			
 	return valid_data_name_ar

@@ -2,15 +2,20 @@
 
 [ext_resource type="Script" uid="uid://drl3b8lwuwb1d" path="res://addons/LeEditor/Custom Class/Export/Bakers/MakeStepRule.gd" id="1_5k2gj"]
 [ext_resource type="Script" uid="uid://bqes3c4ktelue" path="res://addons/LeEditor/Custom Class/Export/Bakers/BakerRule.gd" id="1_8akqn"]
+[ext_resource type="Resource" uid="uid://87v4xrhdm88" path="res://addons/LeEditor/Objects/Ui Node Instr/Audio/AudioStart.tres" id="3_k0cg7"]
 
-[sub_resource type="Resource" id="Resource_kbp35"]
+[sub_resource type="Resource" id="Resource_0g14l"]
 script = ExtResource("1_5k2gj")
+graph_node_type = 31
+step_type = 8
+max_next_step = 10
 metadata/_custom_type_script = "uid://drl3b8lwuwb1d"
 
 [resource]
 resource_name = "AudioBaker"
 script = ExtResource("1_8akqn")
-make_step_ar = Array[ExtResource("1_5k2gj")]([SubResource("Resource_kbp35")])
+start_node_preset = ExtResource("3_k0cg7")
+make_step_ar = Array[ExtResource("1_5k2gj")]([SubResource("Resource_0g14l")])
 save_data = {
 0: ["Empty", "START_DIALOGUE"]
 }

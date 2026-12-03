@@ -94,7 +94,10 @@ func MakeNewGraphNode(
 				if graph_node_data != null:
 					var data = graph_node_data.GetData(layer.body_data_key)
 					if data != null:
-						active_node.text = data
+						if data is String:
+							active_node.text = data
+						else:
+							push_warning("Data Type Error") 
 					else:
 						push_warning("Data Is Null")
 			EditorConst.BodyNode.CheckBox_:
@@ -111,7 +114,10 @@ func MakeNewGraphNode(
 				if graph_node_data != null:
 					var data = graph_node_data.GetData(layer.body_data_key)
 					if data != null:
-						active_node.button_pressed = data
+						if data is bool:
+							active_node.button_pressed = data
+						else:
+							push_warning("Data Type Error")
 					else:
 						push_warning("Data Is Null")
 			EditorConst.BodyNode.OptionButton_:

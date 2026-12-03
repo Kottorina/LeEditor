@@ -19,6 +19,9 @@ func GetFilesFromPathRecurs( path : String) ->  Array[Resource]:
 	
 	for file_name in dir.get_files():
 		var file = load(path.path_join(file_name))
+		if ! file:
+			push_warning("file Is Null, Path: ",path.path_join(file_name))
+			continue 
 		file.resource_name = file_name.trim_suffix(".tres")
 		file_ar.append(file)
 	

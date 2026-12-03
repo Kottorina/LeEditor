@@ -8,6 +8,7 @@
 [ext_resource type="Resource" uid="uid://ch541gm4vkdr4" path="res://addons/LeEditor/Objects/Ui Node Instr/Direction/Direction.tres" id="4_m4bvh"]
 [ext_resource type="Theme" uid="uid://ckougnp5h5t3q" path="res://addons/LeEditor/Objects/Theme/EditorBackTheme.tres" id="5_4ecpn"]
 [ext_resource type="Script" uid="uid://cye3dmym6ptm1" path="res://addons/LeEditor/Main Scene/MainEditor/Ui/SaveSplitContainer.gd" id="9_v853t"]
+[ext_resource type="Script" uid="uid://b0i6g1tl5pa4j" path="res://addons/LeEditor/Custom Class/System/Export/ExportSave.gd" id="12_0g14l"]
 [ext_resource type="Script" uid="uid://dnx008pjjebdy" path="res://addons/LeEditor/Custom Class/System/Import/ImportUiSystem.gd" id="12_bqliu"]
 [ext_resource type="Script" uid="uid://b5hups81rqhta" path="res://addons/LeEditor/Custom Class/System/Import/ImportDataSystem.gd" id="13_6v83k"]
 [ext_resource type="Script" uid="uid://dccq0y6xy1ay3" path="res://addons/LeEditor/Custom Class/System/Ui/GraphManager.gd" id="13_tey8d"]
@@ -179,12 +180,18 @@ import_data_system = NodePath("../All System/ImportDataSystem")
 
 [node name="All System" type="Node" parent="." unique_id=892103455]
 
-[node name="ExportDataSystem" type="Node" parent="All System" unique_id=1352881635 node_paths=PackedStringArray("main_editor", "scene_manager", "ui_node_manager", "export_window")]
+[node name="ExportDataSystem" type="Node" parent="All System" unique_id=1352881635 node_paths=PackedStringArray("main_editor", "scene_manager", "ui_node_manager", "export_save", "export_window")]
 script = ExtResource("15_mfmn2")
 main_editor = NodePath("../..")
 scene_manager = NodePath("../SceneManager")
 ui_node_manager = NodePath("../UiNodeManager")
+export_save = NodePath("ExportSave")
 export_window = NodePath("ExportWindow")
+
+[node name="ExportSave" type="Node" parent="All System/ExportDataSystem" unique_id=803385780 node_paths=PackedStringArray("main_editor")]
+script = ExtResource("12_0g14l")
+main_editor = NodePath("../../..")
+metadata/_custom_type_script = "uid://b0i6g1tl5pa4j"
 
 [node name="ExportWindow" parent="All System/ExportDataSystem" unique_id=46949498 instance=ExtResource("16_q2y4y")]
 visible = false

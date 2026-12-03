@@ -64,9 +64,11 @@ GraphNodeType.DialogueChoise5 : "Dialogue Choise 5" ,
 GraphNodeType.DialogueSetting : "Dialogue Setting" ,
 GraphNodeType.DialogueToTool : "Dialogue To Tool" ,
 
-GraphNodeType.MakeMetadataLink : "Make Metadata Link For:",
+GraphNodeType.MakeStepLink : "Make Step Link For:",
 
-GraphNodeType.MainControllerReady : "Main Controller Ready"
+GraphNodeType.MainControllerReady : "Main Controller Ready",
+
+GraphNodeType.AudioStart : "Audio Start",
 
 }
 

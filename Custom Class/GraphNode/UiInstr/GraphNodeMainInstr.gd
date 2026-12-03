@@ -20,7 +20,7 @@ func GetTitle() -> String:
 	else:
 		if UiEditorConst.UiGraphNodeMainTitle.has(type):
 			return UiEditorConst.UiGraphNodeMainTitle[type]
-	push_error("Title Is Null")
+	push_error("Title Is Null",instruction_key)
 	return UiEditorConst.Empty
 
 @export_group("Save") 

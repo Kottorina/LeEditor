@@ -5,6 +5,7 @@ class_name ExportDataSystem
 @export var main_editor : MainEditor
 @export var scene_manager : SceneManager
 @export var ui_node_manager : UiNodeManager
+@export var export_save : ExportSave
 
 @export_group("Ui")
 @export var export_window : ExportWindow
@@ -21,7 +22,7 @@ func StartBake() -> void:
 		
 
 func Export() -> void:
-	if ! scene_manager or ! main_editor or ! export_window:
+	if ! scene_manager or ! main_editor or ! export_window or ! export_save:
 		push_error("Export ERROR")
 		return 
 	
@@ -59,32 +60,10 @@ func Export() -> void:
 		return
 	
 	var export_le_file_system : LeFileSystem = MakeImportData(start_link_ar)
-	SaveExportData(export_le_file_system)
-
-func SaveExportData( export_le_file_system : LeFileSystem ) -> void:
-	
-	if ! main_editor:
-		push_error("Export ERROR")
-		return 
-	
-	var save_path = main_editor.GetActulaSavePath()
-	if ! save_path:
-		push_error("save_path Is Null")
+	if ! export_le_file_system:
+		push_error("export_le_file_system Is Null")
 		return
-	
-	var save_name := UiEditorConst.FileExport + save_path.get_file()
-	save_path = save_path.get_base_dir() + UiEditorConst.UiSplitChar + save_name
-	
-	export_le_file_system.resource_name = save_name
-	
-	if save_path != main_editor.GetActulaSavePath():
-		
-		var error := ResourceSaver.save(export_le_file_system, save_path)
-		match error:
-			Error.OK:
-				print("_Export Data Save")
-			_:
-				push_error("Export Save ERROR: ",error, "Save path: ", save_path)
+	export_save.SaveExportData(export_le_file_system)
 
 func MakeImportData(start_link_ar : Array[ExportLink]) -> LeFileSystem: # Пока вопрос о выводе
 	
@@ -123,13 +102,17 @@ func MakeImportData(start_link_ar : Array[ExportLink]) -> LeFileSystem: # Пок
 						start_graph_node_data = graph_node_data
 						break
 		
+		if ! start_graph_node_data:
+			push_error("start_graph_node_data Is Null")
+			return
+		
 		var new_bake_data_container = BakeFullLink(
 			start_graph_node_data, full_link, 
 			curent_baker
 			)
 		
 		for link in new_bake_data_container.new_link_ar:
-			if IsLinkUnic(free_link, link) and IsLinkUnic(occupied_link, link):
+			if IsExportLinkUnic(free_link, link) and IsExportLinkUnic(occupied_link, link):
 				## А ТАКЖЕ ПРОВЕРКА ПО UI
 				free_link.append(link) 
 		
@@ -148,12 +131,32 @@ func MakeImportData(start_link_ar : Array[ExportLink]) -> LeFileSystem: # Пок
 		else:
 			le_file = LeFile.new()
 			le_file.data = [new_bake_data_container.data_container]
-
-		export_file_system.AddObjInArray(curent_link.data_key,le_file,curent_link.id_obj,true)
 		
+		
+		
+		export_file_system.AddObjInArray(curent_link.data_key,le_file,curent_link.id_obj,true)
+	
+	var metadata_all_link_file := LeFile.new()
+	
+	metadata_all_link_file.data = occupied_link
+	
+	export_file_system.AddObjInArray(
+		ExportConst.ExportMetadataDir,
+		metadata_all_link_file,
+		ExportConst.AllLinkFileId
+		)
+	
+	var metadata_ready_link_file := LeFile.new()
+	
+	export_file_system.AddObjInArray(
+		ExportConst.ExportMetadataDir,
+		metadata_all_link_file,
+		ExportConst.ReadyLinkFileId
+		)
+	
 	return export_file_system
 
-func IsLinkUnic( link_ar : Array[ExportLink], unic_link : ExportLink ) -> bool:
+func IsExportLinkUnic( link_ar : Array[ExportLink], unic_link : ExportLink ) -> bool:
 	for link in link_ar:
 		if link.data_key == unic_link.data_key:
 			if link.id_obj == unic_link.id_obj:
@@ -231,7 +234,7 @@ func BakeFullLink(
 func GetCurentStep( graph_data_to_step : Dictionary, curent_graph_node_data : GraphNodeData) -> DataStep:
 	var curent_step_data
 	if ! graph_data_to_step.has(curent_graph_node_data):
-		push_warning("graph_data_to_step ERROR")
+		push_warning("graph_data_to_step ERROR (Сheck BakeRule)")
 		return
 	curent_step_data = graph_data_to_step[curent_graph_node_data]
 	if ! curent_step_data is DataStep:
@@ -247,30 +250,52 @@ func GetGraphDataToStep(full_link : Dictionary, baker_rule : BakerRule) -> Dicti
 		return graph_node_data_to_step
 	
 	for graph_node_data in full_link:
-		if graph_node_data is GraphNodeData:
-			var graph_node_main_instr = ui_node_manager.FromInstructionKeyToGraphNodeMainInstr(
-				graph_node_data.instruction_key
-				)
-			for make_step_rule in baker_rule.make_step_ar:
-				if make_step_rule.graph_node_type == graph_node_main_instr.type:
-					
-					
-					var new_step := DataStep.new()
-					new_step.step_type = make_step_rule.step_type
-					
-					if DataStepConst.Step_Type.Link == new_step.step_type:
-						new_step.step_data = graph_node_data.instruction_key
-					else:
-						new_step.step_data = graph_node_data.data
-					
-					new_step.max_conection = make_step_rule.max_next_step
-					
-					if graph_node_data_to_step.has(graph_node_data):
-						push_warning("graph_node_data ERROR")
-					
-					graph_node_data_to_step[graph_node_data] = new_step
+		if ! graph_node_data is GraphNodeData:
+			push_warning("graph_node_data Is Not GraphNodeData")
+			return graph_node_data_to_step
+		
+		var graph_node_main_instr = ui_node_manager.FromInstructionKeyToGraphNodeMainInstr(
+			graph_node_data.instruction_key
+			)
+		
+		var make_step_rule : MakeStepRule
+		
+		for make_step_rule_f in baker_rule.make_step_ar:
+			if make_step_rule_f.graph_node_type == graph_node_main_instr.type:
+				make_step_rule = make_step_rule_f
+		
+		var new_step := DataStep.new()
+		
+		if graph_node_main_instr.type == EditorConst.GraphNodeType.MakeStepLink:
+			new_step.step_type = DataStepConst.Step_Type.Link
+			
+			var link := LePathFile.new()
+			link.data_key = graph_node_data.instruction_key.split("/")[0]
+			link.file_id = graph_node_data.instruction_key.split("/")[1]
+			link.data = graph_node_data.instruction_key.split("/")[2]
+			new_step.step_data = link
+			
+			new_step.max_conection = ExportConst.CustomMaxConnection
+		elif graph_node_main_instr.type == EditorConst.GraphNodeType.MakeImportLink:
+			print("!")
+		else:
+			if ! make_step_rule:
+				push_error("MakeStepRule Not Find For Instr: ",graph_node_main_instr.type) 
+				return graph_node_data_to_step
+			
+			new_step.step_type = make_step_rule.step_type
+			new_step.step_data = graph_node_data.data
+		
+			new_step.max_conection = make_step_rule.max_next_step
+		
+		if graph_node_data_to_step.has(graph_node_data):
+			push_warning("graph_node_data ERROR")
+		
+		graph_node_data_to_step[graph_node_data] = new_step
 	
 	return graph_node_data_to_step
+
+
 
 func FromDataKeyToBakerRule( data_key : String ) -> BakerRule:
 	for layer in layer_ar:
