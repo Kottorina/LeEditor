@@ -1,6 +1,8 @@
 extends EditorSystem
 class_name ImportDataSystem
 
+var is_auto_update : bool = true ## Не Трогать Пока Не Починишь Удаление
+
 @export_group("System")
 @export var main_editor : MainEditor
 @export var import_ui_system : ImportUiSystem
@@ -11,7 +13,7 @@ const F_Import : String = "Import"
 var import_link_ar : Array[ImportLink]
 var change_flag : bool 
 
-const ImportDir := "import"
+
 
 func StartBake() -> void:
 	if  ! main_editor:
@@ -89,6 +91,23 @@ func LoadFiles( files_path_ar : Array[String]) -> void:
 			import_link.group = group
 			import_link.name_obj = path.get_file()
 			
+			var import_system := GetImportLeFileSystem()
+			var le_file := LeFile.new()
+			le_file.metadata = import_link.real_system_path
+			le_file.data = import_data_baker.GetConverData(import_link.real_system_path)
+			var id := import_system.AddObjInArray(
+				ImportConst.ImportDir,le_file
+				)
+			if id == LeFileSystem.NullId:
+				push_warning("id Is Null")
+				return
+			
+			var le_path_to_file := LePathFile.new()
+			le_path_to_file.data_key = ImportConst.ImportDir
+			le_path_to_file.file_id = id
+			
+			import_link.editor_path = le_path_to_file 
+
 			import_link_ar.append(import_link)
 			
 			import_ui_system.NewImportLink(import_link)
@@ -101,6 +120,40 @@ func DelImportLink(import_link : ImportLink) -> void:
 		change_flag = true
 	
 	main_editor.main_router.EraseImportLink.emit(import_link)
+	
+	if ! import_link.editor_path:
+		push_error("import_link.editor_path Is Null")
+		return
+	
+	var import_system := GetImportLeFileSystem()
+	import_system.DelItemFromId(
+				import_link.editor_path.data_key,
+				import_link.editor_path.file_id
+				)
+
+var save_import_le_file_system : LeFileSystem
+func GetImportLeFileSystem() -> LeFileSystem:
+	if ! main_editor:
+		push_error("GetImportLeFileSystem ERROR")
+		return save_import_le_file_system
+	
+	if save_import_le_file_system:
+		return save_import_le_file_system
+	
+	var import_func := ImportConst.new()
+	var load_path = import_func.GetImportPath(main_editor.GetActulaSavePath())
+	if ResourceLoader.exists(load_path):
+		var load_data = load(load_path)
+		if load_data is LeFileSystem:
+			save_import_le_file_system = load_data
+		else:
+			push_error("ImportDataSystem: load_data Is Not LeFileSystem")
+	else:
+		save_import_le_file_system = LeFileSystem.new()
+		#save_import_le_file_system.resource_name = save_name
+		save_import_le_file_system.resource_path = load_path
+	
+	return save_import_le_file_system
 
 func Save() -> void:
 	
@@ -112,6 +165,17 @@ func Save() -> void:
 		return
 	change_flag = false
 	
+	var import_system := GetImportLeFileSystem()
+	
+	if import_system.resource_path != main_editor.GetActulaSavePath():
+		var error := ResourceSaver.save(import_system)
+		match error:
+			Error.OK:
+				print("_Import Data Save")
+			_:
+				push_error("Impory Save ERROR: ",error, "Save path: ", import_system.resource_path)
+	
+	## Сохранение Метадаты 
 	var save_data = main_editor.GetActualEditorSave()
 	if ! save_data:
 		push_error("save_data Is Null")
@@ -124,60 +188,3 @@ func Save() -> void:
 		EditorConst.ImportLinkArrayLeFileId,
 		true
 		)
-	
-	var save_path = main_editor.GetActulaSavePath()
-	if ! save_path:
-		push_error("ImportDataSystem: save_path Is Null")
-		return
-	
-	var save_name := UiEditorConst.FileImport + save_path.get_file()
-	save_path = save_path.get_base_dir() + UiEditorConst.UiSplitChar + save_name
-	
-	var import_le_file_system : LeFileSystem
-	
-	if ResourceLoader.exists(save_path):
-		var load_data = load(save_path)
-		if load_data is LeFileSystem:
-			import_le_file_system = load_data
-		else:
-			push_error("ImportDataSystem: load_data Is Not LeFileSystem")
-			return
-	else:
-		import_le_file_system = LeFileSystem.new()
-		import_le_file_system.resource_name = save_name
-	
-	var import_files : Array
-	import_files = import_le_file_system.FindFile(LeFile,ImportDir)
-	
-	var new_import_files : Array[LeFile]
-	for import_link in import_link_ar:
-		
-		var import_le_file : LeFile
-		
-		for le_file in import_files:
-			if le_file is LeFile: 
-				if le_file.metadata == import_link.real_system_path:
-					le_file.data = import_data_baker.GetConverData(import_link.real_system_path)
-					import_le_file = le_file
-					break
-		
-		if ! import_le_file:
-			var le_file := LeFile.new()
-			le_file.metadata = import_link.real_system_path
-			le_file.data = import_data_baker.GetConverData(import_link.real_system_path)
-			import_le_file = le_file
-		
-		new_import_files.append(import_le_file)
-	
-	
-	import_le_file_system.ClearCategory(ImportDir)
-	for le_file in new_import_files:
-		import_le_file_system.AddObjInArray(ImportDir,le_file)
-	
-	if save_path != main_editor.GetActulaSavePath():
-		var error := ResourceSaver.save(import_le_file_system, save_path)
-		match error:
-			Error.OK:
-				print("_Import Data Save")
-			_:
-				push_error("Impory Save ERROR: ",error, "Save path: ", save_path)

@@ -61,6 +61,16 @@ func StartBake() -> void:
 		main_editor.main_router.ClearImportLink.connect(
 			ClearImportLink
 			)
+	
+	if ! main_editor.main_router.SaveEditorSave.is_connected(Reload):
+		main_editor.main_router.SaveEditorSave.connect(Reload)
+
+## Костыль!!! !!!!!!!!!!!!!!
+func Reload() -> void:
+	if ! curent_layer:
+		push_warning("curent_layer Is Null")
+		return
+	LoadLayerUI(curent_layer)
 
 var import_link_ar : Array[ImportLink]
 func AppendImportLink( link : ImportLink) -> void:
@@ -69,7 +79,7 @@ func AppendImportLink( link : ImportLink) -> void:
 		return
 	import_link_ar.append(link)
 	
-	var unic_instruction_key : String = link.real_system_path
+	var unic_instruction_key : String = link.editor_path.GetInstructionKey()
 	var new_graph_node_main_instr := GraphNodeMainInstr.new()
 	new_graph_node_main_instr.type = EditorConst.GraphNodeType.MakeImportLink
 	new_graph_node_main_instr.instruction_key = unic_instruction_key
@@ -145,10 +155,6 @@ func UpdateLayerGraphNodeMainInstrDict() -> void:
 				layer_graph_node_main_inst_dict[
 					new_graph_node_main_instr.instruction_key
 					] = new_graph_node_main_instr
-	if ! curent_layer:
-		#push_warning("curent_layer Is Null")
-		return
-	#LoadLayerUI(curent_layer)
 	
 const IsConstLayerTrue : bool = true
 const OpenConnector : bool = true
@@ -182,7 +188,7 @@ func LoadLayerUI( layer : EditorLayer ) -> void:
 		#print(link.group)
 		for group in layer.import_file_group:
 			if link.group == group:
-				instruction_key_ar.append(link.real_system_path)
+				instruction_key_ar.append(link.editor_path.GetInstructionKey())
 				continue
 	
 	for instruction_key in instruction_key_ar:

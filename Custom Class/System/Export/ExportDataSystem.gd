@@ -65,6 +65,37 @@ func Export() -> void:
 		return
 	export_save.SaveExportData(export_le_file_system)
 
+func IndexingInstructionKey() -> Dictionary:
+	
+	var instructio_key_to_ind : Dictionary
+	
+	if ! main_editor:
+		push_error("Export ERROR")
+		return instructio_key_to_ind
+	
+	var curent_save = main_editor.GetActualEditorSave()
+	var scene_metadata_ar = curent_save.FindFile(LeScenesMetadataFile)
+	
+	var export_func := ExportFunc.new()
+	
+	var ind := NullId
+	for scene_metadata in scene_metadata_ar:
+		if scene_metadata is LeScenesMetadataFile:
+				
+			for id_obj in scene_metadata.scene_import.keys():
+					
+				for link_name in scene_metadata.scene_import[id_obj]:
+					
+					instructio_key_to_ind[export_func.FromMetadataToInstructionKey(
+						scene_metadata.layer_data_key,
+						id_obj,
+						link_name
+						)] = ind
+					
+					ind += 1
+					
+	return instructio_key_to_ind
+
 func MakeImportData(start_link_ar : Array[ExportLink]) -> LeFileSystem: # Пока вопрос о выводе
 	
 	var export_file_system := LeFileSystem.new()
@@ -78,8 +109,19 @@ func MakeImportData(start_link_ar : Array[ExportLink]) -> LeFileSystem: # Пок
 		push_error("curent_save Is Null")
 		return export_file_system
 	
+	var import_le_file_system : LeFileSystem
+	var import_func := ImportConst.new()
+	var load_path = import_func.GetImportPath(main_editor.GetActulaSavePath())
+	if ResourceLoader.exists(load_path):
+		var load_data = load(load_path)
+		if load_data is LeFileSystem:
+			import_le_file_system = load_data
+	
 	var free_link : Array[ExportLink] = start_link_ar
 	var occupied_link : Array[ExportLink]
+	
+	var all_link_to_start_step : Array[LePathFile]
+	var import_path_ar : Array[LePathFile]
 	
 	while ! free_link.is_empty():
 		
@@ -132,8 +174,28 @@ func MakeImportData(start_link_ar : Array[ExportLink]) -> LeFileSystem: # Пок
 			le_file = LeFile.new()
 			le_file.data = [new_bake_data_container.data_container]
 		
-		
-		
+		for import_link : LePathFile in new_bake_data_container.new_import_path_ar:
+			if IsLePathToFileUnic(import_path_ar,import_link) == true:
+				if ! import_le_file_system:
+					push_error("import_le_file_system Is Null")
+					return export_file_system
+				import_path_ar.append(import_link)
+				
+				var import_le_file = import_le_file_system.GetObjectFromId(
+					import_link.data_key,
+					import_link.file_id
+					)
+				if ! import_le_file:
+					push_error("import_le_file Is Null")
+					return export_file_system
+				
+				export_file_system.AddObjInArray(
+					import_link.data_key,
+					import_le_file,
+					import_link.file_id
+					)
+					
+
 		export_file_system.AddObjInArray(curent_link.data_key,le_file,curent_link.id_obj,true)
 	
 	var metadata_all_link_file := LeFile.new()
@@ -164,6 +226,16 @@ func IsExportLinkUnic( link_ar : Array[ExportLink], unic_link : ExportLink ) -> 
 					return false
 	return true
 
+func IsLePathToFileUnic( 
+	le_path_to_file_ar : Array[LePathFile], unic_le_path_to_file 
+	) -> bool:
+	for le_path_to_file in le_path_to_file_ar:
+		if le_path_to_file.data_key == unic_le_path_to_file.data_key:
+			if le_path_to_file.file_id == unic_le_path_to_file.file_id:
+				if le_path_to_file.data == unic_le_path_to_file.data:
+					return false
+	return true
+
 func BakeFullLink( 
 		start_graph_data : GraphNodeData, full_link : Dictionary, 
 		baker_rule : BakerRule
@@ -171,6 +243,7 @@ func BakeFullLink(
 	
 	var data_container := DataContainer.new()
 	var new_link_ar : Array[ExportLink]
+	var new_import_path_ar : Array[LePathFile]
 	
 	var graph_data_to_step := GetGraphDataToStep(full_link, baker_rule)
 	
@@ -192,10 +265,17 @@ func BakeFullLink(
 		data_container.step_ar.append(curent_step_data)
 		
 		if curent_step_data.step_type == DataStepConst.Step_Type.Link:
+			print(curent_graph_node_data.GetData(EditorConst.DataKey.FirstData))
 			new_link_ar.append(
 				ExportFunc.new().FromInstructionKeyToMetadata(curent_graph_node_data.instruction_key)
 				)
-			
+		elif curent_step_data.step_type == DataStepConst.Step_Type.LinkImport:
+			if ! curent_step_data.step_data is LePathFile:
+				push_error("LinkImport.step_data Is Not LePathFile")
+			else:
+				new_import_path_ar.append(
+					curent_step_data.step_data
+					)
 		
 		var curent_line_group = full_link[curent_graph_node_data]
 		
@@ -228,6 +308,7 @@ func BakeFullLink(
 	
 	bake_data_container.data_container = data_container
 	bake_data_container.new_link_ar = new_link_ar
+	bake_data_container.new_import_path_ar = new_import_path_ar
 	
 	return bake_data_container
 
@@ -277,7 +358,14 @@ func GetGraphDataToStep(full_link : Dictionary, baker_rule : BakerRule) -> Dicti
 			
 			new_step.max_conection = ExportConst.CustomMaxConnection
 		elif graph_node_main_instr.type == EditorConst.GraphNodeType.MakeImportLink:
-			print("!")
+			new_step.step_type = DataStepConst.Step_Type.LinkImport
+			
+			var link := LePathFile.new()
+			link.data_key = graph_node_data.instruction_key.split("/")[0]
+			link.file_id = graph_node_data.instruction_key.split("/")[1]
+			new_step.step_data = link
+			
+			new_step.max_conection = ExportConst.CustomMaxConnection
 		else:
 			if ! make_step_rule:
 				push_error("MakeStepRule Not Find For Instr: ",graph_node_main_instr.type) 

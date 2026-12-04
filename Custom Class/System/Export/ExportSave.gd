@@ -25,6 +25,6 @@ func SaveExportData( export_le_file_system : LeFileSystem ) -> void:
 		var error := ResourceSaver.save(export_le_file_system, save_path)
 		match error:
 			Error.OK:
-				print("_Export Data Save")
+				print("_Save Export Data")
 			_:
 				push_error("Export Save ERROR: ",error, "Save path: ", save_path)
