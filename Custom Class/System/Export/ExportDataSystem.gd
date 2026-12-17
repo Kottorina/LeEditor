@@ -265,6 +265,9 @@ func MakeImportData(start_link_ar : Array[ExportLink]) -> LeFileSystem: # Пок
 	var metadata_all_system_file := LeFile.new()
 	
 	var all_system : Array[String]
+	if import_path_ar:
+		all_system.append(ImportConst.ImportDir)
+	
 	for link in occupied_link:
 		if all_system.has(link.data_key):
 			continue

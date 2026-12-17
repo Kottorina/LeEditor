@@ -3,10 +3,11 @@ class_name ExportSave
 
 @export_group("System")
 @export var main_editor : MainEditor
+@export var main_router : MainRouter
 
 func SaveExportData( export_le_file_system : LeFileSystem ) -> void:
 	
-	if ! main_editor:
+	if ! main_editor or ! main_router:
 		push_error("Export ERROR")
 		return 
 	
@@ -25,6 +26,8 @@ func SaveExportData( export_le_file_system : LeFileSystem ) -> void:
 		var error := ResourceSaver.save(export_le_file_system, save_path)
 		match error:
 			Error.OK:
-				print("_Save Export Data")
+				main_router.console.NewMessage("Export Success")
 			_:
-				push_error("Export Save ERROR: ",error, "Save path: ", save_path)
+				var error_str := str("Export Save ERROR: ",error, "Save path: ", save_path)
+				main_router.console.NewMessage(error_str)
+				push_error(error_str)

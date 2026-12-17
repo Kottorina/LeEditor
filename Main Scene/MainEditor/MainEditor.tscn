@@ -188,9 +188,10 @@ ui_node_manager = NodePath("../UiNodeManager")
 export_save = NodePath("ExportSave")
 export_window = NodePath("ExportWindow")
 
-[node name="ExportSave" type="Node" parent="All System/ExportDataSystem" unique_id=803385780 node_paths=PackedStringArray("main_editor")]
+[node name="ExportSave" type="Node" parent="All System/ExportDataSystem" unique_id=803385780 node_paths=PackedStringArray("main_editor", "main_router")]
 script = ExtResource("12_0g14l")
 main_editor = NodePath("../../..")
+main_router = NodePath("../../../MainRouter")
 metadata/_custom_type_script = "uid://b0i6g1tl5pa4j"
 
 [node name="ExportWindow" parent="All System/ExportDataSystem" unique_id=46949498 instance=ExtResource("16_q2y4y")]
@@ -276,12 +277,12 @@ ui_node_manager = NodePath("..")
 script = ExtResource("26_6v83k")
 metadata/_custom_type_script = "uid://beicshoxcoto7"
 
-[node name="Console" type="Node" parent="All System" unique_id=1566707123 node_paths=PackedStringArray("console_cont")]
+[node name="MainRouter" type="Node" parent="." unique_id=1882580857 node_paths=PackedStringArray("console")]
+script = ExtResource("26_tey8d")
+console = NodePath("Console")
+metadata/_custom_type_script = "uid://cwpdpksqkb83k"
+
+[node name="Console" type="Node" parent="MainRouter" unique_id=1566707123 node_paths=PackedStringArray("console_cont")]
 script = ExtResource("26_m3ly3")
 console_cont = NodePath("../../CanvasLayer/Console/Console")
 metadata/_custom_type_script = "uid://wo5woengjmpg"
-
-[node name="MainRouter" type="Node" parent="." unique_id=1882580857 node_paths=PackedStringArray("console")]
-script = ExtResource("26_tey8d")
-console = NodePath("../All System/Console")
-metadata/_custom_type_script = "uid://cwpdpksqkb83k"
