@@ -39,7 +39,10 @@ func StartLoadSave() -> void:
 		layer_option.add_item(layer.resource_name,item_ar.size())
 		item_ar.append(layer)
 	
-	var current_id = main_editor.GetSettingValue(EditorSetting.Layer)
+	var current_id = main_editor.GetSettingValue(SettingData.Layer)
+	if not current_id is int:
+		push_error("current_id Is Not Int")
+		current_id = DefaultCurrentIdScene
 	
 	if item_ar.size() < current_id:
 		push_warning("Id In LayerManager Load Setting Is Too Big")
@@ -49,7 +52,8 @@ func StartLoadSave() -> void:
 	
 	StartLoadLayer( item_ar[current_id], GetCurentSceneId(item_ar[current_id].resource_name) )
 
-const ArrayMetadataGoodSize : int = 1
+const DefaultCurrentIdScene := 0
+const ArrayMetadataGoodSize := 1
 
 func GetCurentSceneId( data_key : String ) -> int:
 	var cur_metadata_ar = main_editor.GetActualEditorSave().FindFile(
@@ -67,7 +71,7 @@ func ItemSelected(id : int) -> void:
 		return
 	
 	main_editor.SaveCurrentEditorData() ## Что бы не терять данные при переключение слоев
-	main_editor.SetSettingValue(EditorSetting.Layer, id)
+	main_editor.SetSettingValue(SettingData.Layer, id)
 	
 	StartLoadLayer(item_ar[id], GetCurentSceneId(item_ar[id].resource_name))
 

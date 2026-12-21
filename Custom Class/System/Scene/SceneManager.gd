@@ -1,9 +1,6 @@
 extends Node
 class_name SceneManager
 
-
-@export var main_editor : MainEditor
-
 @export_group("Ui")
 @export var scene_lab : Label
 @export var scene_option : OptionButton
@@ -14,10 +11,11 @@ class_name SceneManager
 
 @export var rename_text_edit : TextEdit
 
-@export_group("Managers")
-
+@export_group("System")
+@export var main_editor : MainEditor
 @export var scene_loader : SceneLoader
 @export var scene_saver : SceneSaver
+@export var variable_space_system : VariableSpaceSystem
 
 func StartBake() -> void:
 	if ! scene_option or ! scene_lab or ! scene_add_but or ! scene_del_but or ! rename_but or ! rename_text_edit:
@@ -102,6 +100,10 @@ func AddNewScene(scene : LeSceneFile, id : int = -1, is_open : bool = true) -> i
 	
 	var add_scene = scene.duplicate_deep(Resource.DEEP_DUPLICATE_ALL) ## Для ИЗОЛЯЦИИ ПРЕФАБА
 	
+	if ! local_file_system:
+		push_error("local_file_system Is Null")
+		return NullSceneUiInd
+	
 	if id != -1: ## ТО ЕСТЬ ЕСЛИ МЫ ДОБАВЛЯЕМ УЖЕ СУЩЕСТВУЮУЮ СЦЕНУ
 		local_file_system.AddObjInArray(LocalDataKey,add_scene,id, true)
 		scene_option.add_item(add_scene.scene_name, id)
@@ -117,16 +119,17 @@ func AddNewScene(scene : LeSceneFile, id : int = -1, is_open : bool = true) -> i
 	
 	return scene_option.item_count - ItemCountItemCountMinus
 
+const NullSceneUiInd := 0
 const ItemCountItemCountMinus : int = 1
 
 
 func GetSaveContainer() -> SaveContainer:
-	if ! scene_saver or ! curent_layer:
+	if ! scene_saver or ! curent_layer or ! variable_space_system:
 		push_error("Scene Saver ERRROR")
 		return
-	if ! curent_layer.baker_rule:
-		push_error("curent_layer.baker_rule Is Null")
-		return
+	#if ! curent_layer.baker_rule:
+		#push_error("curent_layer.baker_rule Is Null")
+		#return
 	
 	var actual_scene : LeSceneFile = scene_saver.GetActualScene()
 	if ! actual_scene:
@@ -146,6 +149,11 @@ func GetSaveContainer() -> SaveContainer:
 	elif from_file_scene is LeSceneFile: 
 		actual_scene.id_ = from_file_scene.id_
 		actual_scene.scene_name = from_file_scene.scene_name
+	
+	## Сохраняем Локальные Переменные
+	actual_scene.variable_space = variable_space_system.GetVariableFromEnum(
+		VariableSpaceConst.SpaceEnum.Local
+		)
 	
 	var from_file_metadata = local_file_system.GetObjectFromId(
 		LocalDataKey,EditorConst.scene_metadata_file_id
@@ -250,17 +258,21 @@ func RenameSelectedScene() -> void:
 func LoadSceneFromInd(ind : int) -> void:
 	
 	var selected_id = scene_option.get_item_id(ind)
-	
 	var scene_file = local_file_system.GetObjectFromId(LocalDataKey,selected_id)
+	rename_text_edit.text = NullRenameText
 	
 	if scene_file is int:
 		if scene_file == Error.ERR_FILE_NOT_FOUND or scene_file == Error.FAILED:
 			pass # Если понадобиться обработка конкретных ошибок
 		push_error("ItemSelected: scene_file Is ObjectIdNotFind Or ERROR")
+		scene_file = LeSceneFile.new()
+		AddNewScene(scene_file)
 	elif scene_file is LeSceneFile:
 		scene_loader.LoadScene(scene_file)
 		rename_text_edit.text = scene_file.scene_name
 	else:
 		push_error("ItemSelected: scene_file Is Not LeSceneFile")
 	
+	main_editor.main_router.LoadScene.emit(scene_file)
 	
+const NullRenameText := ""

@@ -26,11 +26,15 @@ func Export() -> void:
 		push_error("Export ERROR")
 		return 
 	
+	if ! main_editor.GetActualEditorSave():
+		push_error("GetActualEditorSave Is Null")
+		return
+	
 	print("_Export Curent Scene")
 	
 	var start_link_ar : Array[ExportLink]
 	
-	if main_editor.GetSettingValue(EditorSetting.name_is_quick_export):
+	if main_editor.GetSettingValue(SettingData.name_is_quick_export):
 		start_link_ar.append_array(scene_manager.GetCurentExportLink())
 	else:
 		export_window.Clear()
@@ -50,9 +54,11 @@ func Export() -> void:
 						export_link.link_name = link_name
 						
 						export_window.MakeUi(export_link)
-		export_window.show()
-		start_link_ar = await export_window.ExportPressed
-		export_window.hide()
+		var resoult = await export_window.ExportPressed
+		if ! resoult:
+			push_warning("resoult Is Null")
+			return
+		start_link_ar = resoult 
 		
 	
 	if start_link_ar.is_empty():

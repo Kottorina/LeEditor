@@ -36,6 +36,11 @@ func StartLoadSave() -> void:
 	
 
 func Import() -> void:
+	
+	if ! main_editor.GetActualEditorSave():
+		push_error("GetActualEditorSave Is Null")
+		return
+	
 	var file_dial = FileDialog.new()
 	file_dial.use_native_dialog = true
 	file_dial.access = FileDialog.ACCESS_FILESYSTEM

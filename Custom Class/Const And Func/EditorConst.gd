@@ -2,9 +2,11 @@
 extends Resource
 class_name EditorConst
 
+## !!!! EditorLeFileConst
 const scene_metadata_file_id : int = 0
-
+## !!!! EditorLeFileConst
 const TechCategoryInEditorSaveData : String = "_Tech"
+## !!!! EditorLeFileConst
 const ImportLinkArrayLeFileId : int = 0
 
 const ui_graph_node_direction_data_key := DataKey.FirstData ## Место Хранение Данных О Направлении

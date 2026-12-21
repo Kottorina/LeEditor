@@ -1,13 +1,14 @@
 extends Node
 class_name EditorSystem
 
-var free_id := 0
+var free_id := NullId
+## Выдает Новые Числа Начиная С Нуля
 func GetFreeId() -> int:
 	free_id += 1
 	return free_id
-
+## Сбрасывает Внутренний Счетчик В GetFreeId
 func ResetFreeId() -> void:
-	free_id = 0
+	free_id = NullId
 
 const NullId = -1
 

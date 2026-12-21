@@ -27,6 +27,9 @@ func StartBake() -> void:
 	if ! final_export_button.pressed.is_connected(Export):
 		final_export_button.pressed.connect(Export)
 
+	if ! close_requested.is_connected(CloseSelf):
+		close_requested.connect(CloseSelf)
+
 func Export() -> void:
 	
 	var export_link_ar : Array[ExportLink]
@@ -37,9 +40,8 @@ func Export() -> void:
 				if link is ExportLink:
 					export_link_ar.append(link)
 	
-	print(export_link_ar)
-	
 	ExportPressed.emit(export_link_ar)
+	hide()
 
 
 var checkbox_to_link_dict : Dictionary
@@ -51,6 +53,9 @@ func Clear() -> void:
 		child.queue_free()
 
 func MakeUi( link : ExportLink ) -> void:
+	
+	show()
+	
 	var h_cont := HBoxContainer.new()
 	var label_name := Label.new()
 	var check_box := CheckBox.new()
@@ -93,3 +98,7 @@ func GetContainerFromName( key_name : String ) -> Container:
 
 const DefaultChecBoxPressed := false
 const ChecBoxPressedTrue := true
+
+func CloseSelf() -> void:
+	ExportPressed.emit()
+	hide()

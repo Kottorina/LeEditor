@@ -42,12 +42,12 @@ func StartBake() -> void:
 	
 	AddBoolSetting(
 		UiEditorConst.AutoExport,
-		EditorSetting.name_is_auto_export
+		SettingData.name_is_auto_export
 		)
 	
 	AddBoolSetting(
 		UiEditorConst.IsQuickExport,
-		EditorSetting.name_is_quick_export
+		SettingData.name_is_quick_export
 		)
 	
 	AddNewFuncItem(
@@ -78,11 +78,17 @@ func AddBoolSetting(text_item : String, setting_text : String) -> void:
 		setting_text,
 		value
 		)
-	var value_id : bool = main_editor.GetSettingValue(
+	var value_id := main_editor.GetSettingValue(
 		setting_text
 		)
+	if not value_id is bool:
+		push_error("value_id Is Not Bool")
+		value_id = DefaultValueId
+		
 	main_popup.set_item_checked(id, value_id)
 	item_bool_dict[id] = value_id
+
+const DefaultValueId := 0
 
 func ItemSelected( id : int ) -> void:
 	

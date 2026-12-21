@@ -4,9 +4,11 @@ class_name MainRouter
 signal LoadEditorSave
 signal SaveEditorSave 
 
-signal AppendImportLink ## ImportLink
-signal EraseImportLink ## ImportLink
-signal ClearImportLink 
+signal AppendImportLink ## ImportDataSystem
+signal EraseImportLink ## ImportDataSystem
+signal ClearImportLink ## ImportDataSystem
+
+signal LoadScene(LeFile) ## SceneManager
 
 @export var console : Console
 

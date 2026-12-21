@@ -18,4 +18,5 @@ func _input(event: InputEvent) -> void:
 			export_data_system.Export()
 
 		elif event.keycode == KEY_I and event.ctrl_pressed:
+			print("!")
 			import_data_system.Import()

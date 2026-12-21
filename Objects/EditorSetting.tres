@@ -1,11 +1,19 @@
-[gd_resource type="Resource" script_class="EditorSetting" format=3 uid="uid://cuvuej5ei2nbr"]
+[gd_resource type="Resource" script_class="SettingData" format=3]
 
-[ext_resource type="Script" uid="uid://d4nkvqoglldsg" path="res://addons/LeEditor/Custom Class/EditorSetting.gd" id="1_nitep"]
+[ext_resource type="Script" path="res://addons/LeEditor/Custom Class/EditorSetting.gd" id="1_nitep"]
 
 [resource]
 script = ExtResource("1_nitep")
-path_to_editor_data = "C:/dew/game_project/_Godo (Git, Not Update)/library_expedition/Test Resource/SUKBLAYT.tres"
-curent_layer = 3
-is_quick_export = true
-main_split_offset = -193
+data = {
+"VariableSpaceTabContainercurrent_tab": 0,
+"curent_layer": 3,
+"import_varsplit_offset": 229,
+"is_auto_export": false,
+"is_quick_export": false,
+"main_split_offset": 204,
+"main_split_offsetimport_var": 379,
+"main_split_offsetmain": -494,
+"mainsplit_offset": -238,
+"path_to_editor_data": "C:/dew/game_project/_Godo (Git, Not Update)/library_expedition/Test Resource/SUKBLAYT.tres"
+}
 metadata/_custom_type_script = "uid://d4nkvqoglldsg"

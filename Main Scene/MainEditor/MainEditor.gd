@@ -4,7 +4,7 @@ class_name MainEditor
 var editor_data : LeFileSystem
 
 ## ДЛЯ СОХРАНЕНИЯ СОСТОЯНИЯ РЕДАКТОРА
-@export var editor_setting : EditorSetting = preload("res://addons/LeEditor/Objects/EditorSetting.tres")
+@export var setting_data : SettingData = preload("res://addons/LeEditor/Objects/EditorSetting.tres")
 
 
 @export var editor_layer_dir_path : String = "res://addons/LeEditor/Objects/Layers"
@@ -18,6 +18,8 @@ var editor_data : LeFileSystem
 @export var import_data_system : ImportDataSystem
 @export var file_finder_system : FileFinder
 @export var system_ar : Array[Node] # Определяет Порядок Загрузки, В Случае Изменения - Дебажить!
+## Для Дополнительных Ui нодов, 
+@export var system_ui_ar : Array[Control] 
 
 @export_group("ui")
 @export var FileNameLab : Label
@@ -39,17 +41,24 @@ func _ready() -> void:
 		push_error("System Load ERROR")
 		return
 	
-	if ! editor_setting or ! FileNameLab:
+	if ! setting_data or ! FileNameLab:
 		push_error("LOAD editor_setting ERROR")
 		return
 	
-	BakeSystem()
+	BakeSystem(system_ar)
+	BakeSystem(system_ui_ar)
 	
 	FileNameLab.text = UiEditorConst.Empty
-	LoadEditorData(editor_setting.path_to_editor_data) 
+	
+	var path_to_editor_data := GetSettingValue(SettingData.PathToEditorData)
+	if not path_to_editor_data is String:
+		push_error("path_to_editor_data Is Not String")
+		return
+	LoadEditorData(path_to_editor_data) 
 
-func BakeSystem() -> void:
-	for system : Node in system_ar:
+
+func BakeSystem( current_system_ar : Array ) -> void:
+	for system  in current_system_ar:
 		if system: 
 			var cal := Callable(system,EditorSystem.StartBake_F)
 			if cal.is_valid():
@@ -58,9 +67,13 @@ func BakeSystem() -> void:
 				print(system.name," Dont Have Func ",EditorSystem.StartBake_F)
 
 func GetActulaSavePath() -> String:
-	if ! editor_setting.path_to_editor_data:
+	var path_to_editor_data := GetSettingValue(SettingData.PathToEditorData)
+	if ! path_to_editor_data:
 		push_error("editor_setting.path_to_editor_data Is Null")
-	return editor_setting.path_to_editor_data
+		return NullPathToEditorData
+	return path_to_editor_data
+
+const NullPathToEditorData := ""
 
 func GetArEditorlayers() -> Array:
 	var ar = file_finder_system.GetArrayFromScriptAndDir( editor_layer_dir_path, EditorLayer )
@@ -76,10 +89,9 @@ func LoadEditorData( path : String ) -> void:
 		if load_node is LeFileSystem:
 			FileNameLab.text = path.get_file()
 			editor_data = load_node
-			editor_setting.path_to_editor_data = path
+			SetSettingValue(SettingData.PathToEditorData,path) 
 			
 			main_router.LoadEditorSave.emit()
-			SaveEditorSetting() 
 			return
 	push_warning("Load LeFileSystem ERROR")
 
@@ -93,16 +105,21 @@ func NewPath() -> void:
 	file_dial.show()
 
 func GetSettingValue(data_key : String) -> Variant:
-	if ! editor_setting:
-		push_error("editor_setting Is Null")
+	if ! setting_data:
+		push_error("curent_setting_data Is Null")
 		return
-	return editor_setting.get(data_key)
-func SetSettingValue(data_key : String, value : Variant) -> void:
-	if ! editor_setting:
-		push_error("editor_setting Is Null")
+	if ! setting_data.data.has(data_key):
+		push_warning("data_key Is Null: ",data_key)
 		return
-	editor_setting.set(data_key,value)
-	SaveEditorSetting()
+	return setting_data.data[data_key]
+
+func SetSettingValue(data_key : String, value : Variant):
+	if ! setting_data:
+		push_error("curent_setting_data Is Null")
+		return
+	setting_data.data[data_key] = value
+	SaveCurentSettingData()
+
 
 func GetActualEditorSave() -> LeFileSystem:
 	if editor_data:
@@ -112,12 +129,16 @@ func GetActualEditorSave() -> LeFileSystem:
 ##СОХРАНЯЕТ ФАЙЛ ДАННЫХ LeFileSystem
 func SaveCurrentEditorData() -> void:
 	
-	import_data_system.Save()
-	
 	var editor_data = GetActualEditorSave()
-	if ! editor_data or ! editor_setting.path_to_editor_data or ! export_data_system:
+	if ! editor_data or ! setting_data or ! export_data_system:
 		push_error("editor_data Save ERROR")
 		return
+	
+	## Он Вначале, Так Как Сохраняет Дополнительные Данные
+	main_router.SaveEditorSave.emit()
+	
+	## Костыль, изменить на сигнал
+	import_data_system.Save()
 	
 	for system : Node in system_ar:
 		var cal := Callable(system,EditorSystem.GetSaveContainer_F)
@@ -132,22 +153,23 @@ func SaveCurrentEditorData() -> void:
 			editor_data.RewritingCategory(save_cont.data_key,save_cont.le_file_ar)
 		#else:
 			#print(system.name," Dont Have ", EditorConst.GetSaveContainer) 
-	var er = ResourceSaver.save(editor_data, editor_setting.path_to_editor_data)
+	
+	var path_to_editor_data := GetSettingValue(SettingData.PathToEditorData)
+	var er = ResourceSaver.save(editor_data, path_to_editor_data)
+	
 	if er == Error.OK:
 		print("_Save CurrentEditorData")
 	else:
 		push_error("_Save ERROR")
 		
 	# Он в конце, так и надо!!!
-	if GetSettingValue(EditorSetting.name_is_auto_export):
+	if GetSettingValue(SettingData.name_is_auto_export):
 		export_data_system.Export()
-	
-	main_router.SaveEditorSave.emit()
 
 ## СОХРАНЯЕТ ФАЙЛ НАСТРОЕК
-func SaveEditorSetting() -> void:
-	if ! editor_setting:
+func SaveCurentSettingData() -> void:
+	if ! setting_data:
 		push_error("editor_setting Is Null")
 		return 
-	ResourceSaver.save(editor_setting)
-	print("_Save EditorSetting")
+	ResourceSaver.save(setting_data)
+	#print("_Save EditorSetting")
