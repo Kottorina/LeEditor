@@ -66,7 +66,21 @@ MainController3,
 MainController4,
 MainController5,
 
-AudioStart
+AudioStart,
+a1,
+a2,
+a3,
+a4,
+a5,
+a6,
+a7,
+a8,
+a9,
+
+VariablePlus,
+VariableMinus,
+VariableDivision,
+VariableMultiplication,
 
 }
 
@@ -96,6 +110,10 @@ Label_,SpinBox_,TextEdit_,CheckBox_,OptionButton_
 
 enum Direction {
 omnidir,forward, backward
+}
+
+enum UiDirection {
+omnidir,right, left
 }
 
 enum EnumImportFileGroup {

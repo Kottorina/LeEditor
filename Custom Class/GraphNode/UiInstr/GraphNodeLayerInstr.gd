@@ -16,4 +16,6 @@ var custom_title : String
 @export var is_right : bool = false
 @export var right_connector_type : EditorConst.ConnectorType = EditorConst.ConnectorType.Tool
 
-@export var preset_data : UiEditorConst.EnumPresetData = UiEditorConst.EnumPresetData.Nothing
+#@export var preset_data : UiEditorConst.EnumPresetData = UiEditorConst.EnumPresetData.Nothing
+
+@export var option_button_category : UiEditorConst.OptionButtonCategoryEnum = UiEditorConst.OptionButtonCategoryEnum.Nothing

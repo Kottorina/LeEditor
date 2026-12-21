@@ -35,7 +35,15 @@ const DelNode : String = "DelNode"
 
 # Категория Нода В Ui
 enum EnumAddNodeCategory {
-Tool,Dialogue,Audio,Cutscene2d, MainController
+Tool,
+Dialogue,
+Audio,
+Cutscene2d, 
+MainController,
+Match,
+Logic,
+
+
 
 }
 const UiAddNodeCategory : Dictionary = {
@@ -44,7 +52,8 @@ EnumAddNodeCategory.Dialogue : "Dialogue",
 EnumAddNodeCategory.Audio : "Audio",
 
 EnumAddNodeCategory.MainController : "MainController: ",
-
+EnumAddNodeCategory.Match : "Match: ",
+EnumAddNodeCategory.Logic : "Logic: ",
 }
 
 # Title Самого EditorGraphNode
@@ -70,6 +79,11 @@ GraphNodeType.MainControllerReady : "Main Controller Ready",
 
 GraphNodeType.AudioStart : "Audio Start",
 
+GraphNodeType.VariablePlus : "VariablePlus",
+GraphNodeType.VariableMinus : "VariableMinus",
+GraphNodeType.VariableDivision : "VariableDivision",
+GraphNodeType.VariableMultiplication : "VariableMultiplication",
+
 }
 
 # Title Слоя EditorGraphNode
@@ -91,14 +105,14 @@ EnumGraphNodeLayer.DialogueLine : "Dialogue Line",
 EnumGraphNodeLayer.DialogueChoiseLine : "Dialogue Choise Line",
 }
 
-enum EnumPresetData {
+enum OptionButtonCategoryEnum {
 Nothing,
+LocalGlobalVariable,
 Direction,
 }
+
+
 const UiSplitChar : String = "/" ## "/" Разделители Для OptionButton
-const UiPresetData : Dictionary = {
-EnumPresetData.Direction : (  "<-- Omnidir -->" + UiSplitChar + "--> Right -->" + UiSplitChar + "<-- Left <--" ),
-}
 ## // 
 
 const Del : String = "Del"

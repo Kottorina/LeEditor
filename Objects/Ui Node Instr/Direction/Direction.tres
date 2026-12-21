@@ -12,7 +12,7 @@ is_left = true
 left_connector_type = 0
 is_right = true
 right_connector_type = 0
-preset_data = 1
+option_button_category = 2
 metadata/_custom_type_script = "uid://d00teglne7h5j"
 
 [resource]

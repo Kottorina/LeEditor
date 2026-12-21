@@ -94,8 +94,10 @@ func GetActualScene() -> LeSceneFile:
 						
 						var dir_data = from_node_name_to_node_data_dict[dir_node.name]
 						if dir_data:
-							var dir_value : int = dir_data.GetData(EditorConst.ui_graph_node_direction_data_key)
-							if dir_value:
+							var dir_name : String = dir_data.GetData(EditorConst.ui_graph_node_direction_data_key)
+							if dir_name:
+								## Да. Все Типизированно Выше И Должно Работать.
+								var dir_value = EditorConst.UiDirection.keys().find(dir_name)
 								match dir_value:
 									0:
 										dir_direction = EditorConst.Direction.omnidir
@@ -120,8 +122,10 @@ func GetActualScene() -> LeSceneFile:
 
 						var dir_data = from_node_name_to_node_data_dict[dir_node.name]
 						if dir_data:
-							var dir_value : int = dir_data.GetData(EditorConst.ui_graph_node_direction_data_key)
-							if dir_value:
+							## Да. Все Типизированно Выше И Должно Работать.
+							var dir_name : String = dir_data.GetData(EditorConst.ui_graph_node_direction_data_key)
+							if dir_name:
+								var dir_value = EditorConst.UiDirection.keys().find(dir_name)
 								match dir_value:
 									0:
 										dir_direction = EditorConst.Direction.omnidir
@@ -221,7 +225,7 @@ func GetValueFromNodeAndType(node_type : EditorConst.BodyNode, ui_node : Control
 		EditorConst.BodyNode.CheckBox_:
 			return ui_node.button_pressed
 		EditorConst.BodyNode.OptionButton_:
-			return ui_node.selected
+			return ui_node.get_item_text(ui_node.get_selected())
 			
 	return
 

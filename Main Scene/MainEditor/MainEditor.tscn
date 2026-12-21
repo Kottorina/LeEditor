@@ -28,15 +28,17 @@
 [ext_resource type="Script" uid="uid://byhfq6bor2k7h" path="res://addons/LeEditor/Custom Class/System/VariableSpace/VariableSpaceSystem.gd" id="26_12x4t"]
 [ext_resource type="Script" uid="uid://wo5woengjmpg" path="res://addons/LeEditor/Custom Class/System/Console/Console.gd" id="26_m3ly3"]
 [ext_resource type="Script" uid="uid://cwpdpksqkb83k" path="res://addons/LeEditor/Custom Class/Router.gd" id="26_tey8d"]
+[ext_resource type="Script" uid="uid://v17vskqughh5" path="res://addons/LeEditor/Custom Class/System/Graph Ui/UiNodeOptionButtonManager.gd" id="27_padh7"]
 [ext_resource type="Script" uid="uid://byu7aaoexmvia" path="res://addons/LeEditor/Custom Class/System/VariableSpace/VariableSpaceUi.gd" id="27_qa5w3"]
 
-[node name="MainEditor" type="Node" unique_id=169194402 node_paths=PackedStringArray("main_router", "export_data_system", "import_data_system", "file_finder_system", "system_ar", "system_ui_ar", "FileNameLab")]
+[node name="MainEditor" type="Node" unique_id=169194402 node_paths=PackedStringArray("main_router", "export_data_system", "import_data_system", "file_finder_system", "system_ar", "load_system_ar", "system_ui_ar", "FileNameLab")]
 script = ExtResource("1_t6pu0")
 main_router = NodePath("MainRouter")
 export_data_system = NodePath("All System/ExportDataSystem")
 import_data_system = NodePath("All System/ImportDataSystem")
 file_finder_system = NodePath("All System/FileFinder")
-system_ar = [NodePath("All System/UiNodeManager"), NodePath("All System/ImportDataSystem/ImportUiSystem"), NodePath("All System/ImportDataSystem"), NodePath("CanvasLayer/VBoxContainer/UpPanel/UpPanel/UpPanel/FileUi"), NodePath("CanvasLayer/VBoxContainer/HSplitContainer/GraphManager"), NodePath("All System/ExportDataSystem/ExportWindow"), NodePath("All System/UiNodeManager/AddNodePopupManager"), NodePath("All System/SceneManager"), NodePath("All System/LayerManager"), NodePath("All System/UiNodeManager/UiNodeMaker"), NodePath("All System/SceneManager/SceneSaver"), NodePath("All System/ExportDataSystem"), NodePath("MainRouter"), NodePath("All System/VariableSpaceSystem/VariableSpaceUi"), NodePath("All System/VariableSpaceSystem")]
+system_ar = [NodePath("All System/VariableSpaceSystem/VariableSpaceUi"), NodePath("All System/VariableSpaceSystem"), NodePath("All System/UiNodeManager/UiNodeOptionButtonManager"), NodePath("All System/UiNodeManager"), NodePath("All System/ImportDataSystem/ImportUiSystem"), NodePath("All System/ImportDataSystem"), NodePath("CanvasLayer/VBoxContainer/UpPanel/UpPanel/UpPanel/FileUi"), NodePath("CanvasLayer/VBoxContainer/HSplitContainer/GraphManager"), NodePath("All System/ExportDataSystem/ExportWindow"), NodePath("All System/UiNodeManager/AddNodePopupManager"), NodePath("All System/SceneManager"), NodePath("All System/LayerManager"), NodePath("All System/UiNodeManager/UiNodeMaker"), NodePath("All System/SceneManager/SceneSaver"), NodePath("All System/ExportDataSystem"), NodePath("MainRouter")]
+load_system_ar = [NodePath("All System/VariableSpaceSystem")]
 system_ui_ar = [NodePath("CanvasLayer/VBoxContainer/HSplitContainer"), NodePath("CanvasLayer/VBoxContainer/HSplitContainer/RightField"), NodePath("CanvasLayer/VBoxContainer/HSplitContainer/RightField/VariableSpaceUi/MarginContainer/VBoxContainer/VariableSpaceTabContainer")]
 FileNameLab = NodePath("CanvasLayer/VBoxContainer/UpPanel/UpPanel/UpPanel/FileName")
 empty_graph_node_instr = ExtResource("3_m4bvh")
@@ -322,21 +324,28 @@ ui_node_manager = NodePath("../../UiNodeManager")
 graph_manager = NodePath("../../../CanvasLayer/VBoxContainer/HSplitContainer/GraphManager")
 main_editor = NodePath("../../..")
 
-[node name="UiNodeManager" type="Node" parent="All System" unique_id=571810204 node_paths=PackedStringArray("main_editor", "add_node_popup_manager", "ui_node_maker")]
+[node name="UiNodeManager" type="Node" parent="All System" unique_id=571810204 node_paths=PackedStringArray("main_editor", "add_node_popup_manager", "ui_node_maker", "ui_node_option_button_manager")]
 script = ExtResource("15_t6pu0")
 main_editor = NodePath("../..")
 add_node_popup_manager = NodePath("AddNodePopupManager")
 ui_node_maker = NodePath("UiNodeMaker")
+ui_node_option_button_manager = NodePath("UiNodeOptionButtonManager")
 
-[node name="UiNodeMaker" type="Node" parent="All System/UiNodeManager" unique_id=1702566408 node_paths=PackedStringArray("graph_manager", "main_editor")]
+[node name="UiNodeMaker" type="Node" parent="All System/UiNodeManager" unique_id=1702566408 node_paths=PackedStringArray("graph_manager", "main_editor", "ui_node_option_button_manager")]
 script = ExtResource("19_tey8d")
 graph_manager = NodePath("../../../CanvasLayer/VBoxContainer/HSplitContainer/GraphManager")
 main_editor = NodePath("../../..")
+ui_node_option_button_manager = NodePath("../UiNodeOptionButtonManager")
 
 [node name="AddNodePopupManager" type="Node" parent="All System/UiNodeManager" unique_id=1905218730 node_paths=PackedStringArray("graph_manager", "ui_node_manager")]
 script = ExtResource("22_m4bvh")
 graph_manager = NodePath("../../../CanvasLayer/VBoxContainer/HSplitContainer/GraphManager")
 ui_node_manager = NodePath("..")
+
+[node name="UiNodeOptionButtonManager" type="Node" parent="All System/UiNodeManager" unique_id=15870605 node_paths=PackedStringArray("main_editor")]
+script = ExtResource("27_padh7")
+main_editor = NodePath("../../..")
+metadata/_custom_type_script = "uid://v17vskqughh5"
 
 [node name="FileFinder" type="Node" parent="All System" unique_id=129494713]
 script = ExtResource("26_6v83k")

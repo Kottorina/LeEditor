@@ -1,9 +1,11 @@
 extends EditorSystem
 class_name UiNodeMaker
 
-@export_group("Managers")
+@export_group("System")
 @export var graph_manager : GraphManager
 @export var main_editor : MainEditor
+@export var ui_node_option_button_manager : UiNodeOptionButtonManager
+
 
 var id_to_editor_graph_node_dict : Dictionary
 
@@ -25,8 +27,8 @@ func MakeNewGraphNode(
 	graph_node_data : GraphNodeData = null
 	) -> int:
 	
-	if ! graph_manager:
-		push_error("graph_manager Is Null")
+	if ! graph_manager or ! ui_node_option_button_manager:
+		push_error("MakeNewGraphNode ERROR")
 		return NullId
 	
 	var new_graph_node := EditorGraphNode.new()
@@ -126,21 +128,27 @@ func MakeNewGraphNode(
 				var label = Label.new()
 				label.text = title_layer_node
 				
-				active_node = OptionButton.new()
-				if layer.preset_data != UiEditorConst.EnumPresetData.Nothing:
-					if UiEditorConst.UiPresetData.has(layer.preset_data):
-						for str in UiEditorConst.UiPresetData[layer.preset_data].split(UiEditorConst.UiSplitChar):
-							active_node.add_item(str)
-				
+				active_node = ui_node_option_button_manager.GetOptionButtonFromCategory(
+					layer.option_button_category
+					)
 				new_graph_node.add_child(child_node)
 				child_node.add_child(label)
 				child_node.add_child(active_node)
-				if graph_node_data != null:
-					var data = graph_node_data.GetData(layer.body_data_key)
-					if data != null:
-						active_node.select(data)
-					else:
-						push_warning("Data Is Null")
+				
+				var data : Variant
+				if graph_node_data:
+					data = graph_node_data.GetData(layer.body_data_key)
+				var ind = ui_node_option_button_manager.GetIndexFromData(
+					data,
+					active_node,
+					)
+				print(data," ", ind)
+				active_node.select(ind)
+				
+				if active_node is OptionButton:
+					new_graph_node.option_button_ar.append(active_node)
+				else:
+					push_error("active_node Is Not OptionButton")
 			
 		new_graph_node.set_slot(
 			port_ind,

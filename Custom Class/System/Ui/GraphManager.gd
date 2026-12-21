@@ -113,16 +113,22 @@ func CopySelectedNode() -> void:
 		editor_graph_node.selected = SelectedNewNode
 
 func DelSelectedNode() -> void:
+	var del_node_ar : Array[Node]
+	
 	for node in GetAllSelectedNode():
 		for connection in get_connection_list_from_node(node.name):
 			if connection[FromNode] == node.name:
 				var dir_node : EditorGraphNode = get_node( NodePath(connection[ToNode]) ) 
 				if dir_node.instruction_key == direction_instruction_key:
-					dir_node.queue_free()
+					del_node_ar.append(dir_node)
 			elif connection[ToNode] == node.name:
 				var dir_node : EditorGraphNode = get_node( NodePath(connection[FromNode]) ) 
 				if dir_node.instruction_key == direction_instruction_key:
-					dir_node.queue_free()
+					del_node_ar.append(dir_node)
+		del_node_ar.append(node)
+	
+	for node in del_node_ar:
+		ui_node_manager.DelEditorGraphNode(node)
 		node.queue_free()
 
 const PortNull : int = 0

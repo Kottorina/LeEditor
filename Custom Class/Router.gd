@@ -10,6 +10,9 @@ signal ClearImportLink ## ImportDataSystem
 
 signal LoadScene(LeFile) ## SceneManager
 
+signal AppendLocalGlobalVariable(String) ## VariableSpaceSystem
+signal EraseLocalGlobalVariable(String) ## VariableSpaceSystem
+
 @export var console : Console
 
 func StartBake() -> void:

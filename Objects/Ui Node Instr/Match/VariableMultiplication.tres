@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="GraphNodeMainInstr" format=3 uid="uid://bjmbwurqswpvu"]
+
+[ext_resource type="Script" uid="uid://d00teglne7h5j" path="res://addons/LeEditor/Custom Class/GraphNode/UiInstr/GraphNodeLayerInstr.gd" id="1_0u3ue"]
+[ext_resource type="Script" uid="uid://c326de6spyr3y" path="res://addons/LeEditor/Custom Class/GraphNode/UiInstr/GraphNodeMainInstr.gd" id="2_jcaoa"]
+
+[resource]
+script = ExtResource("2_jcaoa")
+type = 44
+ui_category = 5
+metadata/_custom_type_script = "uid://c326de6spyr3y"

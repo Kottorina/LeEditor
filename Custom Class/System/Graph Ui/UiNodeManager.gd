@@ -1,10 +1,11 @@
 extends Node
 class_name UiNodeManager
 
-@export_group("Managers")
+@export_group("Systems")
 @export var main_editor : MainEditor
 @export var add_node_popup_manager : AddNodePopupManager
 @export var ui_node_maker : UiNodeMaker
+@export var ui_node_option_button_manager : UiNodeOptionButtonManager
 
 var graph_node_main_inst_dict : Dictionary ## Общие Инструкции
 var layer_graph_node_main_inst_dict : Dictionary ## Временные Инструкции Из Слоя
@@ -247,3 +248,12 @@ func FromIdAndCoordMakeNewUiNode(id : int, coord : Vector2 = Vector2.ZERO) -> vo
 	else:
 		push_error("ui_node Is Not GraphNodeMainInstr")
 		return
+
+func DelEditorGraphNode( node : EditorGraphNode ) -> void:
+	
+	if ! ui_node_option_button_manager:
+		push_error("DelEditorGraphNode Is Null")
+		return
+	
+	for option_button in node.option_button_ar:
+		ui_node_option_button_manager.DelOptionButton(option_button)

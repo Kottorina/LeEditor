@@ -34,8 +34,6 @@ func StartBake() -> void:
 		
 		space_to_variable_array_dict[space] = [] as Array[String]
 	
-	if ! main_editor.main_router.LoadEditorSave.is_connected(StartLoadEditorSave):
-		main_editor.main_router.LoadEditorSave.connect(StartLoadEditorSave)
 	if ! main_editor.main_router.SaveEditorSave.is_connected(StartSaveCurrentData):
 		main_editor.main_router.SaveEditorSave.connect(StartSaveCurrentData)
 	
@@ -70,12 +68,7 @@ func StartSaveCurrentData() -> void:
 		)
 	
 
-func StartLoadEditorSave() -> void:
-	if  ! main_editor:
-		push_error("StartBake ERROR") 
-		return
-	
-	var editor_save : LeFileSystem = main_editor.GetActualEditorSave()
+func StartLoadSave( editor_save : LeFileSystem ) -> void:
 	if ! editor_save:
 		push_error("editor_save Is Null")
 		return
@@ -152,6 +145,13 @@ func AddNewVariable( space_id : int, var_text : String ) -> String:
 		return str(err)
 	
 	variable_ar.append(var_text)
+	
+	var space : int = id_to_space_dict[space_id]
+	var space_name : String = VariableSpaceConst.SpaceDict[space]
+	main_editor.main_router.AppendLocalGlobalVariable.emit(
+		space_name + UiEditorConst.UiSplitChar + var_text
+		)
+	
 	return str(Error.OK)
 
 
@@ -210,6 +210,13 @@ func DelVariable( space_id : int, var_text : String ) -> Error:
 			return variable_ar[ErrorcInd]
 	variable_space_ui.DelVariableItem( space_id, var_text )
 	variable_ar.erase(var_text)
+	
+	var space : int = id_to_space_dict[space_id]
+	var space_name : String = VariableSpaceConst.SpaceDict[space]
+	main_editor.main_router.EraseLocalGlobalVariable.emit(
+		space_name + UiEditorConst.UiSplitChar + var_text
+		)
+	
 	return Error.OK
 	
 
