@@ -84,7 +84,7 @@ func AppendImportLink( link : ImportLink) -> void:
 	var new_graph_node_main_instr := GraphNodeMainInstr.new()
 	new_graph_node_main_instr.type = EditorConst.GraphNodeType.MakeImportLink
 	new_graph_node_main_instr.instruction_key = unic_instruction_key
-	new_graph_node_main_instr.ui_category = UiEditorConst.EnumAddNodeCategory.Tool
+	new_graph_node_main_instr.ui_category = UiEditorConst.EnumAddNodeCategory.Link
 				
 	new_graph_node_main_instr.is_custom_title = IsConstLayerTrue
 	new_graph_node_main_instr.custom_title = link.name_obj
@@ -137,7 +137,7 @@ func UpdateLayerGraphNodeMainInstrDict() -> void:
 				var new_graph_node_main_instr := GraphNodeMainInstr.new()
 				new_graph_node_main_instr.type = EditorConst.GraphNodeType.MakeStepLink
 				new_graph_node_main_instr.instruction_key = unic_instruction_key
-				new_graph_node_main_instr.ui_category = UiEditorConst.EnumAddNodeCategory.Tool
+				new_graph_node_main_instr.ui_category = UiEditorConst.EnumAddNodeCategory.Link
 				
 				new_graph_node_main_instr.is_custom_title = IsConstLayerTrue
 				new_graph_node_main_instr.custom_title = unic_instruction_key

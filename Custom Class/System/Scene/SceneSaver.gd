@@ -214,6 +214,8 @@ func FromGraphNodeToGraphNodeData( graph_node : EditorGraphNode) -> GraphNodeDat
 	
 	return new_graph_data
 
+const NULL_GET_SELECTED := -1
+
 func GetValueFromNodeAndType(node_type : EditorConst.BodyNode, ui_node : Control) -> Variant:
 	match node_type:
 		EditorConst.BodyNode.Label_:
@@ -225,7 +227,10 @@ func GetValueFromNodeAndType(node_type : EditorConst.BodyNode, ui_node : Control
 		EditorConst.BodyNode.CheckBox_:
 			return ui_node.button_pressed
 		EditorConst.BodyNode.OptionButton_:
-			return ui_node.get_item_text(ui_node.get_selected())
+			## ui_node - Is OptionButton
+			var selected : int = ui_node.get_selected()
+			if selected != NULL_GET_SELECTED:
+				return ui_node.get_item_text(selected)
 			
 	return
 

@@ -42,7 +42,7 @@ Cutscene2d,
 MainController,
 Match,
 Logic,
-
+Link
 
 
 }
@@ -54,6 +54,7 @@ EnumAddNodeCategory.Audio : "Audio",
 EnumAddNodeCategory.MainController : "MainController: ",
 EnumAddNodeCategory.Match : "Match: ",
 EnumAddNodeCategory.Logic : "Logic: ",
+EnumAddNodeCategory.Link : "Link: ",
 }
 
 # Title Самого EditorGraphNode
@@ -83,6 +84,8 @@ GraphNodeType.VariablePlus : "VariablePlus",
 GraphNodeType.VariableMinus : "VariableMinus",
 GraphNodeType.VariableDivision : "VariableDivision",
 GraphNodeType.VariableMultiplication : "VariableMultiplication",
+GraphNodeType.VariableSet : "Variable Set",
+GraphNodeType.VariableSetOrLoad : "Variable Set Or Load",
 
 }
 
@@ -91,7 +94,23 @@ enum EnumGraphNodeLayer {
 ToolConnector,AudioConnector,DialogueConnector,
 
 DialogueDirection,
-DialogueCharacter, DialogueLine, DialogueChoiseLine
+DialogueCharacter, DialogueLine, DialogueChoiseLine,
+q1,
+q2,
+q3,
+q4,
+q5,
+q6,
+q7,
+q8,
+q9,
+Plus,
+Minus,
+Multiplication,
+Division,
+Variable,
+Value,
+Set,
 }
 const UiGraphNodeLayer : Dictionary = {
 EnumGraphNodeLayer.ToolConnector : "Tool Connector",
@@ -103,6 +122,17 @@ EnumGraphNodeLayer.DialogueDirection : "",
 EnumGraphNodeLayer.DialogueCharacter : "Dialogue Character",
 EnumGraphNodeLayer.DialogueLine : "Dialogue Line",
 EnumGraphNodeLayer.DialogueChoiseLine : "Dialogue Choise Line",
+
+EnumGraphNodeLayer.Plus : "Plus",
+EnumGraphNodeLayer.Minus : "Minus",
+EnumGraphNodeLayer.Multiplication : "Multiplication",
+EnumGraphNodeLayer.Division : "Division",
+EnumGraphNodeLayer.Set : "Set: ",
+
+EnumGraphNodeLayer.Variable : "Variable: ",
+EnumGraphNodeLayer.Value : "Value: ",
+
+
 }
 
 enum OptionButtonCategoryEnum {

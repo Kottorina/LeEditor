@@ -17,7 +17,11 @@ var editor_data : LeFileSystem
 @export var export_data_system : ExportDataSystem
 @export var import_data_system : ImportDataSystem
 @export var file_finder_system : FileFinder
-@export var system_ar : Array[Node] # Определяет Порядок Загрузки, В Случае Изменения - Дебажить!
+## Определяет Порядок Запекания, В Случае Изменения - Дебажить!
+@export var system_ar : Array[Node] 
+## Определяет Порядок Загрузки, В Случае Изменения - Дебажить!
+@export var load_system_ar : Array[Node]
+
 ## Для Дополнительных Ui нодов, 
 @export var system_ui_ar : Array[Control] 
 
@@ -65,6 +69,16 @@ func BakeSystem( current_system_ar : Array ) -> void:
 				cal.call() ## is_valid() Has A Bug
 			else:
 				print(system.name," Dont Have Func ",EditorSystem.StartBake_F)
+func LoadSystem( current_system_ar : Array ) -> void:
+	var actual_save : LeFileSystem = GetActualEditorSave()
+	
+	for system  in current_system_ar:
+		if system: 
+			var cal := Callable(system,EditorSystem.StartLoadSave_F).bind(actual_save)
+			if cal.is_valid():
+				cal.call() ## is_valid() Has A Bug
+			else:
+				print(system.name," Dont Have Func ",EditorSystem.StartBake_F)
 
 func GetActulaSavePath() -> String:
 	var path_to_editor_data := GetSettingValue(SettingData.PathToEditorData)
@@ -91,6 +105,7 @@ func LoadEditorData( path : String ) -> void:
 			editor_data = load_node
 			SetSettingValue(SettingData.PathToEditorData,path) 
 			
+			LoadSystem(load_system_ar)
 			main_router.LoadEditorSave.emit()
 			return
 	push_warning("Load LeFileSystem ERROR")

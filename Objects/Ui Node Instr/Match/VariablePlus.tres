@@ -11,13 +11,20 @@ metadata/_custom_type_script = "uid://d00teglne7h5j"
 
 [sub_resource type="Resource" id="Resource_8vk6x"]
 script = ExtResource("1_hucr1")
+title = 20
 body_node = 4
 body_data_key = 1
 option_button_category = 1
 metadata/_custom_type_script = "uid://d00teglne7h5j"
 
+[sub_resource type="Resource" id="Resource_cpm7l"]
+script = ExtResource("1_hucr1")
+title = 18
+metadata/_custom_type_script = "uid://d00teglne7h5j"
+
 [sub_resource type="Resource" id="Resource_hucr1"]
 script = ExtResource("1_hucr1")
+title = 21
 body_node = 1
 body_data_key = 2
 metadata/_custom_type_script = "uid://d00teglne7h5j"
@@ -26,5 +33,5 @@ metadata/_custom_type_script = "uid://d00teglne7h5j"
 script = ExtResource("2_2prin")
 type = 41
 ui_category = 5
-layer_instr_ar = Array[ExtResource("1_hucr1")]([SubResource("Resource_qa5w3"), SubResource("Resource_8vk6x"), SubResource("Resource_hucr1")])
+layer_instr_ar = Array[ExtResource("1_hucr1")]([SubResource("Resource_qa5w3"), SubResource("Resource_8vk6x"), SubResource("Resource_cpm7l"), SubResource("Resource_hucr1")])
 metadata/_custom_type_script = "uid://c326de6spyr3y"

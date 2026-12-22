@@ -5,7 +5,8 @@ class_name GraphNodeConstants
 #Label
 const LABEL_HORIZONTAL_ALIGNMENT = HORIZONTAL_ALIGNMENT_CENTER
 #SpinBox
-const SPINBOX_BASE_STEP : float = 0.01
+const SPINBOX_FLOAT_STEP : float = 0.01
+const SPINBOX_INT_STEP : float = 1
 #TextEdit
 const TEXT_FIT_CONTENT_HEIGHT : bool = true
 const TEXT_FIT_CONTENT_WIDTH : bool = true

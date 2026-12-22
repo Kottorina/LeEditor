@@ -66,9 +66,30 @@ func MakeNewGraphNode(
 				new_graph_node.add_child(child_node)
 				var label = Label.new()
 				label.text = title_layer_node
+				label.set_h_size_flags(Control.SIZE_EXPAND_FILL)
 				
 				active_node = SpinBox.new()
-				active_node.step = GraphNodeConstants.SPINBOX_BASE_STEP
+				active_node.step = GraphNodeConstants.SPINBOX_INT_STEP
+				
+				child_node.add_child(label)
+				child_node.add_child(active_node)
+				
+				if graph_node_data != null:
+					var data = graph_node_data.GetData(layer.body_data_key)
+					if data != null:
+						active_node.value = data
+					else:
+						push_warning("Data Is Null")
+			EditorConst.BodyNode.SpinBoxFloat_:
+				child_node = HBoxContainer.new()
+				
+				new_graph_node.add_child(child_node)
+				var label = Label.new()
+				label.text = title_layer_node
+				label.set_h_size_flags(Control.SIZE_EXPAND_FILL)
+				
+				active_node = SpinBox.new()
+				active_node.step = GraphNodeConstants.SPINBOX_FLOAT_STEP
 				
 				child_node.add_child(label)
 				child_node.add_child(active_node)
@@ -84,6 +105,7 @@ func MakeNewGraphNode(
 				
 				var label = Label.new()
 				label.text = title_layer_node
+				label.set_h_size_flags(Control.SIZE_EXPAND_FILL)
 				
 				active_node = TextEdit.new()
 				active_node.scroll_fit_content_height = GraphNodeConstants.TEXT_FIT_CONTENT_HEIGHT
@@ -107,6 +129,7 @@ func MakeNewGraphNode(
 				
 				var label = Label.new()
 				label.text = title_layer_node
+				label.set_h_size_flags(Control.SIZE_EXPAND_FILL)
 				
 				active_node = CheckBox.new()
 				
@@ -127,6 +150,7 @@ func MakeNewGraphNode(
 				
 				var label = Label.new()
 				label.text = title_layer_node
+				label.set_h_size_flags(Control.SIZE_EXPAND_FILL)
 				
 				active_node = ui_node_option_button_manager.GetOptionButtonFromCategory(
 					layer.option_button_category
@@ -142,7 +166,6 @@ func MakeNewGraphNode(
 					data,
 					active_node,
 					)
-				print(data," ", ind)
 				active_node.select(ind)
 				
 				if active_node is OptionButton:

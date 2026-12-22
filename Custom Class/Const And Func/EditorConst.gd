@@ -81,7 +81,13 @@ VariablePlus,
 VariableMinus,
 VariableDivision,
 VariableMultiplication,
-
+VariableSet,
+VariableSetOrLoad,
+Variable0,
+Variable1,
+Variable2,
+Variable3,
+Variable4,
 }
 
 enum ConnectorType {
@@ -105,7 +111,7 @@ ConnectorType.Dialogue : 3,
 }
 
 enum BodyNode {
-Label_,SpinBox_,TextEdit_,CheckBox_,OptionButton_
+Label_,SpinBox_,TextEdit_,CheckBox_,OptionButton_,SpinBoxFloat_
 }
 
 enum Direction {

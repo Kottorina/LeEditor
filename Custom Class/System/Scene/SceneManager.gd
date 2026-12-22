@@ -266,13 +266,23 @@ func LoadSceneFromInd(ind : int) -> void:
 			pass # Если понадобиться обработка конкретных ошибок
 		push_error("ItemSelected: scene_file Is ObjectIdNotFind Or ERROR")
 		scene_file = LeSceneFile.new()
+		
+		main_editor.main_router.LoadScene.emit(scene_file)
+		## КОСТЫЛЬ ДЛЯ ПОДГРУЗКИ ДАННЫХ
+		await get_tree().process_frame
+		
 		AddNewScene(scene_file)
 	elif scene_file is LeSceneFile:
+		
+		main_editor.main_router.LoadScene.emit(scene_file)
+		## КОСТЫЛЬ ДЛЯ ПОДГРУЗКИ ДАННЫХ
+		await get_tree().process_frame
+		
 		scene_loader.LoadScene(scene_file)
 		rename_text_edit.text = scene_file.scene_name
 	else:
 		push_error("ItemSelected: scene_file Is Not LeSceneFile")
 	
-	main_editor.main_router.LoadScene.emit(scene_file)
+	
 	
 const NullRenameText := ""

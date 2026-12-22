@@ -48,7 +48,7 @@ func EraseLocalGlobalVariable( variable : String ) -> void:
 func UpdateOptionButtonFromCategory( category : UiEditorConst.OptionButtonCategoryEnum ) -> void:
 	
 	if ! category_to_option_button_array_dict.has(category):
-		push_error("category_to_option_button_array_dict Not Has category")
+		#push_warning("category_to_option_button_array_dict Not Has category")
 		return
 	
 	for option_button : OptionButton in category_to_option_button_array_dict[
