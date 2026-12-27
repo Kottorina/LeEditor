@@ -231,7 +231,22 @@ func GetValueFromNodeAndType(node_type : EditorConst.BodyNode, ui_node : Control
 			var selected : int = ui_node.get_selected()
 			if selected != NULL_GET_SELECTED:
 				return ui_node.get_item_text(selected)
-			
+		EditorConst.BodyNode.SpinBoxFloat_:
+			return ui_node.value
+		EditorConst.BodyNode.Vector2Int:
+			var data : Array
+			data.append( ui_node.get_node(UiEditorConst.UiNodeFirst).value )
+			data.append( ui_node.get_node(UiEditorConst.UiNodeSecond).value )
+			print(data)
+			return data
+		EditorConst.BodyNode.Vector2Float:
+			var data : Array
+			data.append( ui_node.get_node(UiEditorConst.UiNodeFirst).value )
+			data.append( ui_node.get_node(UiEditorConst.UiNodeSecond).value )
+			print(data)
+			return data
+		_:
+			push_error("Not Has EditorConst.BodyNode: ",node_type)
 	return
 
 func GetValidLinkNameArray( 

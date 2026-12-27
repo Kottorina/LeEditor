@@ -3,11 +3,26 @@
 [ext_resource type="Script" uid="uid://d00teglne7h5j" path="res://addons/LeEditor/Custom Class/GraphNode/UiInstr/GraphNodeLayerInstr.gd" id="1_hu7i2"]
 [ext_resource type="Script" uid="uid://c326de6spyr3y" path="res://addons/LeEditor/Custom Class/GraphNode/UiInstr/GraphNodeMainInstr.gd" id="2_t6fcw"]
 
+[sub_resource type="Resource" id="Resource_6xnsc"]
+script = ExtResource("1_hu7i2")
+title = 32
+body_node = 2
+body_data_key = 1
+metadata/_custom_type_script = "uid://d00teglne7h5j"
+
+[sub_resource type="Resource" id="Resource_a61gq"]
+script = ExtResource("1_hu7i2")
+title = 31
+body_node = 3
+body_data_key = 2
+metadata/_custom_type_script = "uid://d00teglne7h5j"
+
 [resource]
 resource_name = "Cutscene2dDelImage"
 script = ExtResource("2_t6fcw")
-type = 19
+type = 60
 ui_category = 3
+layer_instr_ar = Array[ExtResource("1_hu7i2")]([SubResource("Resource_6xnsc"), SubResource("Resource_a61gq")])
 save_data = {
 "type": "Empty",
 "ui_category": "Tool"

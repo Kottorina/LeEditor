@@ -14,7 +14,10 @@ func LoadScene( scene : LeSceneFile ) -> void:
 		push_error("Load Error")
 		return
 	
-	graph_manager.ClearField()
+	var err := graph_manager.ClearField()
+	if err != OK:
+		push_error("graph_manager.ClearField() ERRORCODE: ",err)
+		return
 	
 	var graph_data_to_id_dict : Dictionary
 	for node_data in scene.graph_node_data_ar:

@@ -185,9 +185,16 @@ func _gui_input(event: InputEvent) -> void:
 			main_free_popup.popup()
 			accept_event()
 
-func ClearField() -> void:
+func ClearField() -> Error:
+	
+	if ! ui_node_manager:
+		push_error("ClearField ERROR")
+		return Error.FAILED
+	
 	for node in GetAllEditorGraphNode():
+		ui_node_manager.DelEditorGraphNode(node)
 		node.queue_free()
+	return Error.OK
 
 func GetAllEditorGraphNode() -> Array[EditorGraphNode]:
 	var editor_graph_node_ar : Array[EditorGraphNode]

@@ -133,12 +133,25 @@ func LoadLocalVariableSpace( le_file : LeSceneFile ) -> void:
 	
 	await ClearSpace(VariableSpaceConst.SpaceEnum.VariableLocal)
 	
-	var space_id = space_to_id_dict[
+	var local_variable_space_id = space_to_id_dict[
 		VariableSpaceConst.SpaceEnum.VariableLocal
 		]
-	var variable_ar : Array = le_file.variable_space
-	for var_text in variable_ar:
-		AddNewVariable(space_id,var_text)
+	var local_variable_variable_ar : Array = le_file.variable_space
+	for var_text in local_variable_variable_ar:
+		AddNewVariable(local_variable_space_id,var_text)
+
+	if ! space_to_id_dict.has(VariableSpaceConst.SpaceEnum.SignalLocal):
+		push_warning("space_to_id_dict Not Has global_space")
+		return
+	
+	await ClearSpace(VariableSpaceConst.SpaceEnum.SignalLocal)
+	
+	var local_signal_space_id = space_to_id_dict[
+		VariableSpaceConst.SpaceEnum.SignalLocal
+		]
+	var local_signal_variable_ar : Array = le_file.signal_space
+	for var_text in local_signal_variable_ar:
+		AddNewVariable(local_signal_space_id,var_text)
 
 func ClearSpace( space_enum : VariableSpaceConst.SpaceEnum ) -> void:
 	if ! space_to_variable_array_dict.has(space_enum) or ! space_to_id_dict.has(space_enum):
@@ -170,9 +183,12 @@ func AddNewVariable( space_id : int, var_text : String ) -> String:
 	
 	var space : int = id_to_space_dict[space_id]
 	var space_name : String = VariableSpaceConst.SpaceDict[space]
-	main_editor.main_router.AppendLocalGlobalVariable.emit(
-		space_name + UiEditorConst.UiSplitChar + var_text
-		)
+	var variable_cont := VariableCont.new()
+	
+	variable_cont.space_enum = space
+	variable_cont.variable_text = (space_name + UiEditorConst.UiSplitChar + var_text)
+	
+	main_editor.main_router.AppendVariableCont.emit(variable_cont)
 	
 	return str(Error.OK)
 
@@ -235,9 +251,12 @@ func DelVariable( space_id : int, var_text : String ) -> Error:
 	
 	var space : int = id_to_space_dict[space_id]
 	var space_name : String = VariableSpaceConst.SpaceDict[space]
-	main_editor.main_router.EraseLocalGlobalVariable.emit(
-		space_name + UiEditorConst.UiSplitChar + var_text
-		)
+	var variable_cont := VariableCont.new()
+	
+	variable_cont.space_enum = space
+	variable_cont.variable_text = (space_name + UiEditorConst.UiSplitChar + var_text)
+	
+	main_editor.main_router.EraseVariableCont.emit(variable_cont)
 	
 	return Error.OK
 	

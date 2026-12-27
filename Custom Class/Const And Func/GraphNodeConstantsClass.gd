@@ -7,6 +7,10 @@ const LABEL_HORIZONTAL_ALIGNMENT = HORIZONTAL_ALIGNMENT_CENTER
 #SpinBox
 const SPINBOX_FLOAT_STEP : float = 0.01
 const SPINBOX_INT_STEP : float = 1
+const SPINBOX_MIN_VALUE_DEFAULT := -10000
+const SPINBOX_MAX_VALUE_DEFAULT := 10000
+const BaseSelectAllOnFocusSpinBox := true
+
 #TextEdit
 const TEXT_FIT_CONTENT_HEIGHT : bool = true
 const TEXT_FIT_CONTENT_WIDTH : bool = true

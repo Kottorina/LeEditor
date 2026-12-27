@@ -52,8 +52,7 @@ func MakeNewGraphNode(
 	var port_ind = 0
 	for layer : GraphNodeLayerInstr in ui_node_main_instr.layer_instr_ar:
 		
-		var child_node : Control ## КОНТЕЙНЕР
-		var active_node : Control ## НОД ДЛЯ ВВОДА ДАННЫХ
+		var active_node := Control.new() ## НОД ДЛЯ ВВОДА ДАННЫХ
 		
 		var title_layer_node : String
 		if layer.is_custom_title:
@@ -61,26 +60,27 @@ func MakeNewGraphNode(
 		else:
 			title_layer_node = UiEditorConst.UiGraphNodeLayer[layer.title]
 		
+		var main_cont = HBoxContainer.new()
+		new_graph_node.add_child(main_cont)
+		
+		var label = Label.new()
+		label.text = title_layer_node
+		label.set_h_size_flags(Control.SIZE_EXPAND_FILL)
+		
+		main_cont.add_child(label)
+		
 		match layer.body_node:
 			EditorConst.BodyNode.Label_:
-				active_node = Label.new()
-				active_node.horizontal_alignment = GraphNodeConstants.LABEL_HORIZONTAL_ALIGNMENT
-				active_node.text = title_layer_node
-				new_graph_node.add_child(active_node)
+				pass
 			
 			EditorConst.BodyNode.SpinBox_:
-				child_node = HBoxContainer.new()
-				
-				new_graph_node.add_child(child_node)
-				var label = Label.new()
-				label.text = title_layer_node
-				label.set_h_size_flags(Control.SIZE_EXPAND_FILL)
 				
 				active_node = SpinBox.new()
 				active_node.step = GraphNodeConstants.SPINBOX_INT_STEP
+				active_node.select_all_on_focus = GraphNodeConstants.BaseSelectAllOnFocusSpinBox
 				
-				child_node.add_child(label)
-				child_node.add_child(active_node)
+				active_node.min_value = GraphNodeConstants.SPINBOX_MIN_VALUE_DEFAULT
+				active_node.max_value = GraphNodeConstants.SPINBOX_MAX_VALUE_DEFAULT
 				
 				if graph_node_data != null:
 					var data = graph_node_data.GetData(layer.body_data_key)
@@ -89,18 +89,13 @@ func MakeNewGraphNode(
 					else:
 						push_warning("Data Is Null")
 			EditorConst.BodyNode.SpinBoxFloat_:
-				child_node = HBoxContainer.new()
-				
-				new_graph_node.add_child(child_node)
-				var label = Label.new()
-				label.text = title_layer_node
-				label.set_h_size_flags(Control.SIZE_EXPAND_FILL)
 				
 				active_node = SpinBox.new()
 				active_node.step = GraphNodeConstants.SPINBOX_FLOAT_STEP
+				active_node.select_all_on_focus = GraphNodeConstants.BaseSelectAllOnFocusSpinBox
 				
-				child_node.add_child(label)
-				child_node.add_child(active_node)
+				active_node.min_value = GraphNodeConstants.SPINBOX_MIN_VALUE_DEFAULT
+				active_node.max_value = GraphNodeConstants.SPINBOX_MAX_VALUE_DEFAULT
 				
 				if graph_node_data != null:
 					var data = graph_node_data.GetData(layer.body_data_key)
@@ -109,20 +104,11 @@ func MakeNewGraphNode(
 					else:
 						push_warning("Data Is Null")
 			EditorConst.BodyNode.TextEdit_:
-				child_node = HBoxContainer.new()
-				
-				var label = Label.new()
-				label.text = title_layer_node
-				label.set_h_size_flags(Control.SIZE_EXPAND_FILL)
 				
 				active_node = TextEdit.new()
 				active_node.scroll_fit_content_height = GraphNodeConstants.TEXT_FIT_CONTENT_HEIGHT
 				active_node.scroll_fit_content_width = GraphNodeConstants.TEXT_FIT_CONTENT_WIDTH
 				active_node.custom_minimum_size.x = GraphNodeConstants.TEXT_MINIMUM_SIZE_X
-				
-				new_graph_node.add_child(child_node)
-				child_node.add_child(label)
-				child_node.add_child(active_node)
 				if graph_node_data != null:
 					var data = graph_node_data.GetData(layer.body_data_key)
 					if data != null:
@@ -133,17 +119,8 @@ func MakeNewGraphNode(
 					else:
 						push_warning("Data Is Null")
 			EditorConst.BodyNode.CheckBox_:
-				child_node = HBoxContainer.new()
-				
-				var label = Label.new()
-				label.text = title_layer_node
-				label.set_h_size_flags(Control.SIZE_EXPAND_FILL)
-				
+
 				active_node = CheckBox.new()
-				
-				new_graph_node.add_child(child_node)
-				child_node.add_child(label)
-				child_node.add_child(active_node)
 				if graph_node_data != null:
 					var data = graph_node_data.GetData(layer.body_data_key)
 					if data != null:
@@ -154,18 +131,10 @@ func MakeNewGraphNode(
 					else:
 						push_warning("Data Is Null")
 			EditorConst.BodyNode.OptionButton_:
-				child_node = HBoxContainer.new()
-				
-				var label = Label.new()
-				label.text = title_layer_node
-				label.set_h_size_flags(Control.SIZE_EXPAND_FILL)
-				
+
 				active_node = ui_node_option_button_manager.GetOptionButtonFromCategory(
 					layer.option_button_category
 					)
-				new_graph_node.add_child(child_node)
-				child_node.add_child(label)
-				child_node.add_child(active_node)
 				
 				var data : Variant
 				if graph_node_data:
@@ -181,6 +150,83 @@ func MakeNewGraphNode(
 				else:
 					push_error("active_node Is Not OptionButton")
 			
+			EditorConst.BodyNode.Vector2Int:
+				active_node = HBoxContainer.new()
+				
+				var first_node := SpinBox.new()
+				first_node.step = GraphNodeConstants.SPINBOX_INT_STEP
+				first_node.select_all_on_focus = GraphNodeConstants.BaseSelectAllOnFocusSpinBox
+				
+				first_node.min_value = GraphNodeConstants.SPINBOX_MIN_VALUE_DEFAULT
+				first_node.max_value = GraphNodeConstants.SPINBOX_MAX_VALUE_DEFAULT
+				
+				first_node.name = UiEditorConst.UiNodeFirst
+				var second_node := SpinBox.new()
+				second_node.step = GraphNodeConstants.SPINBOX_INT_STEP
+				second_node.select_all_on_focus = GraphNodeConstants.BaseSelectAllOnFocusSpinBox
+				
+				second_node.min_value = GraphNodeConstants.SPINBOX_MIN_VALUE_DEFAULT
+				second_node.max_value = GraphNodeConstants.SPINBOX_MAX_VALUE_DEFAULT
+				
+				second_node.name = UiEditorConst.UiNodeSecond
+				active_node.add_child(first_node)
+				active_node.add_child(second_node)
+				
+				if graph_node_data != null:
+					var data = graph_node_data.GetData(layer.body_data_key)
+					if data is Array:
+						if data.size() == UI_TWO_SIZE: 
+							first_node.value = data[FIRST_DATA_AR]
+							second_node.value = data[SECOND_DATA_AR]
+				
+			EditorConst.BodyNode.Vector2Float:
+				active_node = HBoxContainer.new()
+				
+				var first_node := SpinBox.new()
+				first_node.step = GraphNodeConstants.SPINBOX_INT_STEP
+				first_node.select_all_on_focus = GraphNodeConstants.BaseSelectAllOnFocusSpinBox
+				
+				first_node.min_value = GraphNodeConstants.SPINBOX_MIN_VALUE_DEFAULT
+				first_node.max_value = GraphNodeConstants.SPINBOX_MAX_VALUE_DEFAULT
+				
+				first_node.name = UiEditorConst.UiNodeFirst
+				var second_node := SpinBox.new()
+				second_node.step = GraphNodeConstants.SPINBOX_INT_STEP
+				second_node.select_all_on_focus = GraphNodeConstants.BaseSelectAllOnFocusSpinBox
+				
+				second_node.min_value = GraphNodeConstants.SPINBOX_MIN_VALUE_DEFAULT
+				second_node.max_value = GraphNodeConstants.SPINBOX_MAX_VALUE_DEFAULT
+				
+				second_node.name = UiEditorConst.UiNodeSecond
+				active_node.add_child(first_node)
+				active_node.add_child(second_node)
+				
+				if graph_node_data != null:
+					var data = graph_node_data.GetData(layer.body_data_key)
+					if data is Array:
+						if data.size() == UI_TWO_SIZE: 
+							first_node.value = data[FIRST_DATA_AR]
+							second_node.value = data[SECOND_DATA_AR]
+				
+			EditorConst.BodyNode.ProgressHundred:
+				active_node = SpinBox.new()
+				active_node.step = GraphNodeConstants.SPINBOX_FLOAT_STEP
+				active_node.select_all_on_focus = GraphNodeConstants.BaseSelectAllOnFocusSpinBox
+				
+				active_node.min_value = GraphNodeConstants.SPINBOX_MIN_VALUE_DEFAULT
+				active_node.max_value = GraphNodeConstants.SPINBOX_MAX_VALUE_DEFAULT
+				
+				if graph_node_data != null:
+					var data = graph_node_data.GetData(layer.body_data_key)
+					if data != null:
+						active_node.value = data
+					else:
+						push_warning("Data Is Null")
+			_:
+				push_error("Not Has: ",layer.body_node)
+		
+		main_cont.add_child(active_node)
+		
 		new_graph_node.set_slot(
 			port_ind,
 			layer.is_left,
@@ -207,6 +253,10 @@ func MakeNewGraphNode(
 	var id = GetFreeId()
 	id_to_editor_graph_node_dict[id] = new_graph_node
 	return id
+
+const UI_TWO_SIZE := 2
+const FIRST_DATA_AR := 0
+const SECOND_DATA_AR := 1
 
 func FromIdToEditorGraphNode(id : int) -> EditorGraphNode:
 	if id_to_editor_graph_node_dict.has(id):

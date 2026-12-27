@@ -3,9 +3,22 @@
 [ext_resource type="Script" uid="uid://d00teglne7h5j" path="res://addons/LeEditor/Custom Class/GraphNode/UiInstr/GraphNodeLayerInstr.gd" id="1_bec04"]
 [ext_resource type="Script" uid="uid://c326de6spyr3y" path="res://addons/LeEditor/Custom Class/GraphNode/UiInstr/GraphNodeMainInstr.gd" id="2_a7gdd"]
 
+[sub_resource type="Resource" id="Resource_58ak8"]
+script = ExtResource("1_bec04")
+title = 28
+body_node = 4
+body_data_key = 1
+is_left = true
+is_right = true
+option_button_category = 3
+metadata/_custom_type_script = "uid://d00teglne7h5j"
+
 [resource]
 resource_name = "SignalEmit"
 script = ExtResource("2_a7gdd")
+type = 56
+ui_category = 8
+layer_instr_ar = Array[ExtResource("1_bec04")]([SubResource("Resource_58ak8")])
 save_data = {
 "type": "Empty",
 "ui_category": "Tool"

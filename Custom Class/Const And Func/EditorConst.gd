@@ -52,12 +52,12 @@ Dialogue5,
 MakeStepLink,
 MakeImportLink,
 
-Cutscene2dDelImage,
-Cutscene2dMoveToPosition,
-Cutscene2dNewImage,
-Cutscene2dSettings,
-Cutscene2dStart,
-Cutscene2dSetBackgroundImage,
+v0,
+v1,
+v2,
+v3,
+v4,
+v5,
 
 MainControllerReady,
 MainController1,
@@ -92,6 +92,30 @@ VariableGreater,
 VariableLess,
 VariableEqual,
 VariableNotEqual,
+
+SignalEmit,
+SignalAwait,
+SignalAwaitTime,
+Signal1,
+
+Cutscene2DStartCutscene,
+Cutscene2DEndCutscene,
+Cutscene2DCreateObject,
+Cutscene2DDeleteObject,
+Cutscene2DChangePositionObject,
+Cutscene2DChangeGlobalPositionObject,
+Cutscene2DChangeTransparentObject,
+Cutscene2DChangeSizeObject,
+Cutscene2DSetBackground,
+Cutscene2DChangeRotationObject,
+Cutscene2D1,
+Cutscene2D2,
+Cutscene2D3,
+Cutscene2D4,
+Cutscene2D5,
+Cutscene2D6,
+Cutscene2D7,
+
 }
 
 enum ConnectorType {
@@ -115,7 +139,10 @@ ConnectorType.Dialogue : 3,
 }
 
 enum BodyNode {
-Label_,SpinBox_,TextEdit_,CheckBox_,OptionButton_,SpinBoxFloat_
+Label_,SpinBox_,TextEdit_,CheckBox_,OptionButton_,SpinBoxFloat_,
+
+Vector2Int,Vector2Float, ProgressHundred
+
 }
 
 enum Direction {

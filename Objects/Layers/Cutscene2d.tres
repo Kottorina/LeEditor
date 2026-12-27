@@ -1,8 +1,26 @@
 [gd_resource type="Resource" script_class="EditorLayer" format=3 uid="uid://byfp00jjdhkav"]
 
+[ext_resource type="Resource" uid="uid://c1frip0wkrr3o" path="res://addons/LeEditor/Objects/Baker Rule/Cutscene2d.tres" id="1_nlwl2"]
 [ext_resource type="Script" uid="uid://dyh1823n402rk" path="res://addons/LeEditor/Custom Class/EditorLayer.gd" id="1_tauan"]
 [ext_resource type="Script" uid="uid://c326de6spyr3y" path="res://addons/LeEditor/Custom Class/GraphNode/UiInstr/GraphNodeMainInstr.gd" id="1_w5os1"]
+[ext_resource type="Resource" uid="uid://bytsx6t3hu1td" path="res://addons/LeEditor/Objects/Ui Node Instr/Cutscene2D/Cutscene2DStartCutscene.tres" id="2_nqf8h"]
+[ext_resource type="Resource" uid="uid://chdxc7srg1bmr" path="res://addons/LeEditor/Objects/Ui Node Instr/Cutscene2D/Cutscene2DEndCutscene.tres" id="3_nlwl2"]
+[ext_resource type="Resource" uid="uid://bbi8xujrutwep" path="res://addons/LeEditor/Objects/Ui Node Instr/Cutscene2D/Cutscene2DCreateObject.tres" id="4_u7vx5"]
+[ext_resource type="Resource" uid="uid://bw6qiwjy5bw2q" path="res://addons/LeEditor/Objects/Ui Node Instr/Cutscene2D/Cutscene2DDeleteObject.tres" id="5_q4dd1"]
+[ext_resource type="Resource" uid="uid://f155clssxc7i" path="res://addons/LeEditor/Objects/Ui Node Instr/Cutscene2D/Cutscene2DChangeTransparentObject.tres" id="6_on36k"]
+[ext_resource type="Resource" uid="uid://omtab3qntwis" path="res://addons/LeEditor/Objects/Ui Node Instr/Cutscene2D/Cutscene2DChangeSizeObject.tres" id="7_5lhxg"]
+[ext_resource type="Resource" uid="uid://cmsxjrm6mfchw" path="res://addons/LeEditor/Objects/Ui Node Instr/Cutscene2D/Cutscene2DChangeRotationObject.tres" id="7_u7vx5"]
+[ext_resource type="Resource" uid="uid://b2dnx3g7xs63h" path="res://addons/LeEditor/Objects/Ui Node Instr/Cutscene2D/Cutscene2DChangePositionObject.tres" id="8_wsgnq"]
+[ext_resource type="Resource" uid="uid://ck72k3pwxfw3a" path="res://addons/LeEditor/Objects/Ui Node Instr/Cutscene2D/Cutscene2DChangeGlobalPositionObject.tres" id="9_g03f6"]
+[ext_resource type="Resource" uid="uid://dfrvnu4tbneh5" path="res://addons/LeEditor/Objects/Ui Node Instr/Cutscene2D/Cutscene2DSetBackground.tres" id="10_fuu2t"]
+[ext_resource type="Resource" uid="uid://cnr7avk0ii8wd" path="res://addons/LeEditor/Objects/Layers/Audio.tres" id="12_hp6b6"]
+[ext_resource type="Resource" uid="uid://1y3r60woxs7a" path="res://addons/LeEditor/Objects/Layers/Dialogue.tres" id="13_wklyc"]
 
 [resource]
 script = ExtResource("1_tauan")
+baker_rule = ExtResource("1_nlwl2")
+graph_node_instr_ar = Array[ExtResource("1_w5os1")]([ExtResource("2_nqf8h"), ExtResource("3_nlwl2"), ExtResource("4_u7vx5"), ExtResource("5_q4dd1"), ExtResource("7_u7vx5"), ExtResource("6_on36k"), ExtResource("7_5lhxg"), ExtResource("8_wsgnq"), ExtResource("9_g03f6"), ExtResource("10_fuu2t")])
+self_import_editor_layer_start_data = true
+import_editor_layer_start_data = Array[ExtResource("1_tauan")]([ExtResource("12_hp6b6"), ExtResource("13_wklyc")])
+import_file_group = Array[int]([1])
 metadata/_custom_type_script = "uid://dyh1823n402rk"

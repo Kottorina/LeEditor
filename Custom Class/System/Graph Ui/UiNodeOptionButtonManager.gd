@@ -9,41 +9,87 @@ func StartBake() -> void:
 		push_error("StartBake ERROR")
 		return
 	
+	for category in VariableSpaceConst.SpaceEnum.values():
+		var base_data_ar : Array[String]
+		category_to_array_dict[category] = base_data_ar
+	
 	for dir_str in EditorConst.UiDirection.keys():
-		item_ar_direction.append(dir_str)
-	category_to_array_dict[
+		category_to_array_dict[
 		UiEditorConst.OptionButtonCategoryEnum.Direction
-		] = item_ar_direction
-	category_to_array_dict[
-		UiEditorConst.OptionButtonCategoryEnum.LocalGlobalVariable
-		]= item_ar_local_global
+		].append(dir_str)
 	
 	if ! main_editor.main_router.LoadScene.is_connected(LoadScene):
 		main_editor.main_router.LoadScene.connect(LoadScene)
 	
-	if ! main_editor.main_router.AppendLocalGlobalVariable.is_connected(
-		AppendLocalGlobalVariable
+	if ! main_editor.main_router.AppendVariableCont.is_connected(
+		AppendVariableCont
 		):
-		main_editor.main_router.AppendLocalGlobalVariable.connect(
-			AppendLocalGlobalVariable
+		main_editor.main_router.AppendVariableCont.connect(
+			AppendVariableCont
 			)
-	if ! main_editor.main_router.EraseLocalGlobalVariable.is_connected(
-		EraseLocalGlobalVariable
+	if ! main_editor.main_router.EraseVariableCont.is_connected(
+		EraseVariableCont
 		):
-		main_editor.main_router.EraseLocalGlobalVariable.connect(
-			EraseLocalGlobalVariable
+		main_editor.main_router.EraseVariableCont.connect(
+			EraseVariableCont
 			)
 
+func GetCategoryFromSpaceEmum( space_enum : VariableSpaceConst.SpaceEnum ) -> int:
+	
+	var cetegory := NullIndex
+	
+	match space_enum:
+		VariableSpaceConst.SpaceEnum.VariableLocal:
+			cetegory = UiEditorConst.OptionButtonCategoryEnum.LocalGlobalVariable
+		VariableSpaceConst.SpaceEnum.VariableGlobal:
+			cetegory = UiEditorConst.OptionButtonCategoryEnum.LocalGlobalVariable
+		VariableSpaceConst.SpaceEnum.SignalLocal:
+			cetegory = UiEditorConst.OptionButtonCategoryEnum.LocalGlobalSignal
+		VariableSpaceConst.SpaceEnum.SignalGlobal:
+			cetegory = UiEditorConst.OptionButtonCategoryEnum.LocalGlobalSignal
+	
+	return cetegory
+	
 
+func AppendVariableCont( variable_cont : VariableCont ) -> void:
+	#print(variable)
+	var cetegory := GetCategoryFromSpaceEmum(variable_cont.space_enum)
+	if cetegory == NullIndex:
+		push_error("Return NullVariableArray")
+		return 
+	
+	if not category_to_array_dict.has(
+		cetegory
+		):
+		push_error("category_to_array_dict Not Has ",cetegory)
+		return 
+	
+	var variable_ar = category_to_array_dict[cetegory]
+	if variable_ar.has(variable_cont.variable_text):
+		push_error("variable_ar Has (variable_cont.variable_text)")
+		return
+	
+	variable_ar.append(variable_cont.variable_text)
+	
+	UpdateOptionButtonFromCategory(cetegory)
 
-func AppendLocalGlobalVariable( variable : String ) -> void:
+func EraseVariableCont( variable_cont : VariableCont ) -> void:
 	#print(variable)
-	item_ar_local_global.append(variable)
-	UpdateOptionButtonFromCategory(UiEditorConst.OptionButtonCategoryEnum.LocalGlobalVariable)
-func EraseLocalGlobalVariable( variable : String ) -> void:
-	#print(variable)
-	item_ar_local_global.erase(variable)
-	UpdateOptionButtonFromCategory(UiEditorConst.OptionButtonCategoryEnum.LocalGlobalVariable)
+	var cetegory := GetCategoryFromSpaceEmum(variable_cont.space_enum)
+	if cetegory == NullIndex:
+		push_error("Return NullVariableArray")
+		return 
+	
+	if not category_to_array_dict.has(
+		cetegory
+		):
+		push_error("category_to_array_dict Not Has ",cetegory)
+		return 
+	
+	var variable_ar = category_to_array_dict[cetegory]
+	variable_ar.erase(variable_cont.variable_text)
+	
+	UpdateOptionButtonFromCategory(cetegory)
 
 func UpdateOptionButtonFromCategory( category : UiEditorConst.OptionButtonCategoryEnum ) -> void:
 	
@@ -54,7 +100,12 @@ func UpdateOptionButtonFromCategory( category : UiEditorConst.OptionButtonCatego
 	for option_button : OptionButton in category_to_option_button_array_dict[
 		category
 		]:
-		var buffer := option_button.get_item_text(option_button.get_selected())
+		
+		var ind_option_button := option_button.get_selected()
+		
+		var buffer : String
+		if ind_option_button != NullIndex:
+			buffer = option_button.get_item_text(ind_option_button)
 		
 		if ! category_to_array_dict.has(category):
 			push_error("category_to_array_dict Not Has category")
@@ -75,24 +126,17 @@ func UpdateOptionButtonFromCategory( category : UiEditorConst.OptionButtonCatego
 func LoadScene( scene : LeFile ) -> void:
 	option_button_to_array_dict.clear()
 
-var item_ar_null : Array[String]
-var item_ar_direction : Array[String]
-var item_ar_local_global : Array[String]
+const NULL_ITEM_AR : Array[String] = []
 
 func GetItemArrayFromCategory( category : UiEditorConst.OptionButtonCategoryEnum ) -> Array[String]:
+	if not category_to_array_dict.has(
+		category
+		):
+		push_error("category_to_array_dict Not Has ",category)
+		return NULL_ITEM_AR
 	
-	match category:
-		UiEditorConst.OptionButtonCategoryEnum.Nothing:
-			return item_ar_null
-		UiEditorConst.OptionButtonCategoryEnum.LocalGlobalVariable:
-			return item_ar_local_global
-		UiEditorConst.OptionButtonCategoryEnum.Direction:
-			return item_ar_direction
-		_:
-			push_warning("category ERROR: ",category)
-			return item_ar_null
-	
-	return item_ar_null
+	var variable_ar = category_to_array_dict[category]
+	return variable_ar
 
 ## UiEditorConst.OptionButtonCategoryEnum -> Array[String]
 var category_to_array_dict : Dictionary

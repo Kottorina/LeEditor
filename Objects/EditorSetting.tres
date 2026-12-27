@@ -1,12 +1,12 @@
-[gd_resource type="Resource" script_class="SettingData" format=3 uid="uid://d3s52rwbkcd2r"]
+[gd_resource type="Resource" script_class="SettingData" format=3 uid="uid://t4748u33mmo4"]
 
 [ext_resource type="Script" uid="uid://d4nkvqoglldsg" path="res://addons/LeEditor/Custom Class/EditorSetting.gd" id="1_nitep"]
 
 [resource]
 script = ExtResource("1_nitep")
 data = {
-"VariableSpaceTabContainercurrent_tab": 1,
-"curent_layer": 3,
+"VariableSpaceTabContainercurrent_tab": 2,
+"curent_layer": 1,
 "import_varsplit_offset": 229,
 "is_auto_export": false,
 "is_quick_export": true,

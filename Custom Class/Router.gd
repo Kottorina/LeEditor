@@ -10,8 +10,8 @@ signal ClearImportLink ## ImportDataSystem
 
 signal LoadScene(LeFile) ## SceneManager
 
-signal AppendLocalGlobalVariable(String) ## VariableSpaceSystem
-signal EraseLocalGlobalVariable(String) ## VariableSpaceSystem
+signal AppendVariableCont(VariableCont) ## VariableSpaceSystem
+signal EraseVariableCont(VariableCont) ## VariableSpaceSystem
 
 @export var console : Console
 

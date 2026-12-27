@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="GraphNodeMainInstr" format=3 uid="uid://cwcnl5ksgk7bt"]
+
+[ext_resource type="Script" uid="uid://d00teglne7h5j" path="res://addons/LeEditor/Custom Class/GraphNode/UiInstr/GraphNodeLayerInstr.gd" id="1_rmtpw"]
+[ext_resource type="Script" uid="uid://c326de6spyr3y" path="res://addons/LeEditor/Custom Class/GraphNode/UiInstr/GraphNodeMainInstr.gd" id="2_rpe6o"]
+
+[sub_resource type="Resource" id="Resource_uy3ml"]
+script = ExtResource("1_rmtpw")
+title = 29
+is_left = true
+is_right = true
+metadata/_custom_type_script = "uid://d00teglne7h5j"
+
+[sub_resource type="Resource" id="Resource_4hc3u"]
+script = ExtResource("1_rmtpw")
+title = 30
+body_node = 5
+body_data_key = 1
+metadata/_custom_type_script = "uid://d00teglne7h5j"
+
+[resource]
+resource_name = "SignalAwait"
+script = ExtResource("2_rpe6o")
+type = 58
+ui_category = 8
+layer_instr_ar = Array[ExtResource("1_rmtpw")]([SubResource("Resource_uy3ml"), SubResource("Resource_4hc3u")])
+save_data = {
+"type": "Empty",
+"ui_category": "Tool"
+}
+metadata/_custom_type_script = "uid://c326de6spyr3y"

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="BakerRule" format=3 uid="uid://c1frip0wkrr3o"]
+
+[ext_resource type="Script" uid="uid://drl3b8lwuwb1d" path="res://addons/LeEditor/Custom Class/Export/Bakers/MakeStepRule.gd" id="1_8kfk2"]
+[ext_resource type="Script" uid="uid://bqes3c4ktelue" path="res://addons/LeEditor/Custom Class/Export/Bakers/BakerRule.gd" id="2_eknp4"]
+[ext_resource type="Resource" uid="uid://bytsx6t3hu1td" path="res://addons/LeEditor/Objects/Ui Node Instr/Cutscene2D/Cutscene2DStartCutscene.tres" id="3_eknp4"]
+
+[resource]
+script = ExtResource("2_eknp4")
+start_node_preset = ExtResource("3_eknp4")
+metadata/_custom_type_script = "uid://bqes3c4ktelue"

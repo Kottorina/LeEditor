@@ -2,6 +2,10 @@
 extends EditorConst
 class_name UiEditorConst
 
+# / Имена Нодов В Древе Сцены
+const UiNodeFirst := "FirstNode"
+const UiNodeSecond := "SecondNode"
+
 # /
 const Empty : String = "Is Empty"
 
@@ -42,7 +46,8 @@ Cutscene2d,
 MainController,
 Match,
 Logic,
-Link
+Link,
+Signal,
 
 
 }
@@ -55,6 +60,9 @@ EnumAddNodeCategory.MainController : "MainController: ",
 EnumAddNodeCategory.Match : "Match: ",
 EnumAddNodeCategory.Logic : "Logic: ",
 EnumAddNodeCategory.Link : "Link: ",
+
+EnumAddNodeCategory.Signal : "Signal",
+EnumAddNodeCategory.Cutscene2d : "Cutscene 2D",
 }
 
 # Title Самого EditorGraphNode
@@ -92,6 +100,20 @@ GraphNodeType.VariableLess : "Less",
 GraphNodeType.VariableEqual : "Equal",
 GraphNodeType.VariableNotEqual : "Not Equal",
 
+GraphNodeType.SignalEmit : "Signal Emit",
+GraphNodeType.SignalAwait : "Signal Await",
+GraphNodeType.SignalAwaitTime : "Signal Await Time",
+
+GraphNodeType.Cutscene2DStartCutscene : "Start Cutscene",
+GraphNodeType.Cutscene2DEndCutscene : "End Cutscene",
+GraphNodeType.Cutscene2DCreateObject : "Create Object",
+GraphNodeType.Cutscene2DDeleteObject : "Delete Object",
+GraphNodeType.Cutscene2DChangePositionObject : "Change Position Object",
+GraphNodeType.Cutscene2DChangeGlobalPositionObject : "Change Global Position Object",
+GraphNodeType.Cutscene2DChangeTransparentObject : "Change Transparent Object",
+GraphNodeType.Cutscene2DChangeSizeObject : "Change Size Object",
+GraphNodeType.Cutscene2DSetBackground : "Set Background",
+GraphNodeType.Cutscene2DChangeRotationObject : "Change Rotation Object",
 }
 
 # Title Слоя EditorGraphNode
@@ -107,7 +129,7 @@ q4,
 q5,
 q6,
 q7,
-q8,
+Time,
 q9,
 Plus,
 Minus,
@@ -120,6 +142,17 @@ Greater,
 Less,
 Equal,
 NotEqual,
+
+Await,
+Emit,
+Pause,
+AwaitTime,
+
+IsReady,
+CutsceneName,
+NewGlobalPosition
+
+
 }
 const UiGraphNodeLayer : Dictionary = {
 EnumGraphNodeLayer.ToolConnector : "Tool Connector",
@@ -131,6 +164,8 @@ EnumGraphNodeLayer.DialogueDirection : "",
 EnumGraphNodeLayer.DialogueCharacter : "Dialogue Character",
 EnumGraphNodeLayer.DialogueLine : "Dialogue Line",
 EnumGraphNodeLayer.DialogueChoiseLine : "Dialogue Choise Line",
+
+EnumGraphNodeLayer.Time : "Time",
 
 EnumGraphNodeLayer.Plus : "Plus",
 EnumGraphNodeLayer.Minus : "Minus",
@@ -146,12 +181,22 @@ EnumGraphNodeLayer.Less : "Less",
 EnumGraphNodeLayer.Equal : "Equal",
 EnumGraphNodeLayer.NotEqual : "Not Equal",
 
+EnumGraphNodeLayer.Await : "Await Signal: ",
+EnumGraphNodeLayer.Emit : "Emit Signal: ",
+EnumGraphNodeLayer.AwaitTime : "Await Time: ", 
+
+EnumGraphNodeLayer.Pause : "Pause",
+
+EnumGraphNodeLayer.IsReady : "Is Ready",
+EnumGraphNodeLayer.CutsceneName : "Cutscene Name",
+EnumGraphNodeLayer.NewGlobalPosition : "New Global Position",
 }
 
 enum OptionButtonCategoryEnum {
 Nothing,
 LocalGlobalVariable,
 Direction,
+LocalGlobalSignal,
 }
 
 
