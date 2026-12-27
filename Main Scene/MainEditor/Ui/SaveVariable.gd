@@ -6,8 +6,6 @@ extends Node
 @export var save_unic_name : String
 @export var variable_name : String
 
-
-
 const SaveTime := 1
 
 func StartBake() -> void:

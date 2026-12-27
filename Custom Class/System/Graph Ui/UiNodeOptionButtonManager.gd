@@ -150,7 +150,7 @@ func GetIndexFromData( data : Variant, option_button : OptionButton ) -> int:
 		return NullIndex
 	
 	var ind := valid_data_ar.find(data)
-	print(ind," ",valid_data_ar)
+	#print(ind," ",valid_data_ar)
 	
 	return ind
 

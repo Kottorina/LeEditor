@@ -55,10 +55,20 @@ func StartSaveCurrentData() -> void:
 	if ! variable_space_file:
 		push_error("variable_space_file Is Null")
 		variable_space_file = LeFile.new()
-		
-	variable_space_file.data = space_to_variable_array_dict[
-		VariableSpaceConst.SpaceEnum.Global
-		]
+	
+	var save_data : Dictionary
+	save_data[
+		VariableSpaceConst.SpaceEnum.VariableGlobal
+		] = space_to_variable_array_dict[
+			VariableSpaceConst.SpaceEnum.VariableGlobal
+			]
+	save_data[
+		VariableSpaceConst.SpaceEnum.SignalGlobal
+		] = space_to_variable_array_dict[
+			VariableSpaceConst.SpaceEnum.SignalGlobal
+			]
+	
+	variable_space_file.data = save_data
 	
 	editor_save.AddObjInArray(
 		EditorLeFileConst.TechCategoryInEditorSaveData,
@@ -78,20 +88,32 @@ func StartLoadSave( editor_save : LeFileSystem ) -> void:
 		push_error("variable_space_file Is Null")
 		return
 	
-	if not variable_space_file.data is Array:
+	if not variable_space_file.data is Dictionary:
 		push_error("variable_space_file.data Is Not Dictionary")
 		return
 	
-	if ! space_to_id_dict.has(VariableSpaceConst.SpaceEnum.Global):
-		push_warning("space_to_id_dict Not Has global_space")
-		return
+	var save_file = variable_space_file.data
+	for category in save_file.keys():
+		
+		if ! space_to_id_dict.has(category):
+			push_warning("space_to_id_dict Not Has global_space")
+			continue
+		
+		var space_id = space_to_id_dict[category]
+		if ! save_file[category] is Array[String]:
+			push_error("save_file[category] Is Not Array[String]")
+			continue
+		for variable : String in save_file[category]:
+			AddNewVariable(space_id,variable)
 	
-	var global_space_id = space_to_id_dict[
-		VariableSpaceConst.SpaceEnum.Global
-		]
-	var global_variable_ar : Array = variable_space_file.data
-	for var_text in global_variable_ar:
-		AddNewVariable(global_space_id,var_text)
+
+	#
+	#var global_space_id = space_to_id_dict[
+		#VariableSpaceConst.SpaceEnum.Global
+		#]
+	#var global_variable_ar : Array = variable_space_file.data
+	#for var_text in global_variable_ar:
+		#AddNewVariable(global_space_id,var_text)
 
 func LoadVariableSpaceFile( editor_save : LeFileSystem ) -> LeFile:
 	var variable_space_file = editor_save.GetObjectFromId(
@@ -105,14 +127,14 @@ func LoadVariableSpaceFile( editor_save : LeFileSystem ) -> LeFile:
 
 func LoadLocalVariableSpace( le_file : LeSceneFile ) -> void:
 	
-	if ! space_to_id_dict.has(VariableSpaceConst.SpaceEnum.Local):
+	if ! space_to_id_dict.has(VariableSpaceConst.SpaceEnum.VariableLocal):
 		push_warning("space_to_id_dict Not Has global_space")
 		return
 	
-	await ClearSpace(VariableSpaceConst.SpaceEnum.Local)
+	await ClearSpace(VariableSpaceConst.SpaceEnum.VariableLocal)
 	
 	var space_id = space_to_id_dict[
-		VariableSpaceConst.SpaceEnum.Local
+		VariableSpaceConst.SpaceEnum.VariableLocal
 		]
 	var variable_ar : Array = le_file.variable_space
 	for var_text in variable_ar:

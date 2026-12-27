@@ -9,3 +9,4 @@ class_name LeSceneFile
 @export var full_link : Dictionary
 
 @export var variable_space : Array[String]
+@export var signal_space : Array[String]

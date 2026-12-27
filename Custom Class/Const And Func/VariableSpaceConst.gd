@@ -3,6 +3,8 @@ class_name VariableSpaceConst
 
 const UiLocalVariableName := 'Local'
 const UiGlobalVariableName := 'Global'
+
+
 const UiEnterButtonText := "Enter"
 const UiUpButton := "↑"
 const UiDownButton := "↓"
@@ -15,11 +17,15 @@ const NullContainerId := -1
 const NullText := ""
 
 enum SpaceEnum {
-Local, 
-Global
+VariableLocal, 
+VariableGlobal,
+SignalLocal,
+SignalGlobal,
 }
 
 const SpaceDict := {
-SpaceEnum.Local : UiLocalVariableName,
-SpaceEnum.Global : UiGlobalVariableName,
+SpaceEnum.VariableLocal : 'Variable Local',
+SpaceEnum.VariableGlobal : 'Variable Global',
+SpaceEnum.SignalLocal : "Signal Local",
+SpaceEnum.SignalGlobal : "Signal Global",
 }

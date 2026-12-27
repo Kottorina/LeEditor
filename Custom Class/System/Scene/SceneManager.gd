@@ -152,7 +152,10 @@ func GetSaveContainer() -> SaveContainer:
 	
 	## Сохраняем Локальные Переменные
 	actual_scene.variable_space = variable_space_system.GetVariableFromEnum(
-		VariableSpaceConst.SpaceEnum.Local
+		VariableSpaceConst.SpaceEnum.VariableLocal
+		)
+	actual_scene.signal_space = variable_space_system.GetVariableFromEnum(
+		VariableSpaceConst.SpaceEnum.SignalLocal
 		)
 	
 	var from_file_metadata = local_file_system.GetObjectFromId(

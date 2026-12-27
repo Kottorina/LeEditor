@@ -194,7 +194,6 @@ layout_mode = 2
 [node name="VariableSpaceTabContainer" type="TabContainer" parent="CanvasLayer/VBoxContainer/HSplitContainer/RightField/VariableSpaceUi/MarginContainer/VBoxContainer" unique_id=1527171820 node_paths=PackedStringArray("main_edit", "main_router")]
 layout_mode = 2
 size_flags_vertical = 3
-clip_tabs = false
 script = ExtResource("9_v853t")
 main_edit = NodePath("../../../../../../../..")
 main_router = NodePath("../../../../../../../../MainRouter")
