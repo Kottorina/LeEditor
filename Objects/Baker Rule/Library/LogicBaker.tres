@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="BakerRule" format=3 uid="uid://vj6x1rhs3003"]
+
+[ext_resource type="Script" uid="uid://drl3b8lwuwb1d" path="res://addons/LeEditor/Custom Class/Export/Bakers/MakeStepRule.gd" id="1_6albx"]
+[ext_resource type="Script" uid="uid://bqes3c4ktelue" path="res://addons/LeEditor/Custom Class/Export/Bakers/BakerRule.gd" id="2_qm4fl"]
+
+[sub_resource type="Resource" id="Resource_3uin4"]
+script = ExtResource("1_6albx")
+graph_node_type = 52
+step_type = 23
+metadata/_custom_type_script = "uid://drl3b8lwuwb1d"
+
+[sub_resource type="Resource" id="Resource_qq1wh"]
+script = ExtResource("1_6albx")
+graph_node_type = 53
+step_type = 24
+metadata/_custom_type_script = "uid://drl3b8lwuwb1d"
+
+[sub_resource type="Resource" id="Resource_8fuky"]
+script = ExtResource("1_6albx")
+graph_node_type = 54
+step_type = 25
+metadata/_custom_type_script = "uid://drl3b8lwuwb1d"
+
+[sub_resource type="Resource" id="Resource_xn4jb"]
+script = ExtResource("1_6albx")
+graph_node_type = 55
+step_type = 26
+metadata/_custom_type_script = "uid://drl3b8lwuwb1d"
+
+[resource]
+resource_name = "AudioBaker"
+script = ExtResource("2_qm4fl")
+make_step_ar = Array[ExtResource("1_6albx")]([SubResource("Resource_3uin4"), SubResource("Resource_qq1wh"), SubResource("Resource_8fuky"), SubResource("Resource_xn4jb")])
+save_data = {
+0: ["Empty", "START_DIALOGUE"]
+}
+metadata/_custom_type_script = "uid://bqes3c4ktelue"

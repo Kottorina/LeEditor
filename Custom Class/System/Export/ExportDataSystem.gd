@@ -12,14 +12,27 @@ class_name ExportDataSystem
 
 const F_Export : String = "Export"
 
-var layer_ar : Array # EditorLayer
+var layer_ar : Array[EditorLayer] 
+var baker_rule_ar_libarary : Array[BakerRule]
 func StartBake() -> void:
 	if ! main_editor:
 		push_error("Export ERROR")
 		return 
 	
-	layer_ar = main_editor.GetArEditorlayers()
+	var pre_layer_ar = main_editor.GetArEditorlayers()
+	for layer in pre_layer_ar:
+		if ! layer is EditorLayer:
+			push_error("layer Is Not EditorLayer")
+			return
+		layer_ar.append(layer)
 		
+	var baker_rule_library := main_editor.GetArBakerRule()
+	for baker_rule in baker_rule_library:
+		if ! baker_rule is BakerRule:
+			push_error("baker_rule Is Not BakerRule")
+			return
+		baker_rule_ar_libarary.append(baker_rule)
+	
 
 func Export() -> void:
 	if ! scene_manager or ! main_editor or ! export_window or ! export_save:
@@ -410,11 +423,10 @@ func GetGraphDataToStep(
 			graph_node_data.instruction_key
 			)
 		
-		var make_step_rule : MakeStepRule
-		
-		for make_step_rule_f in baker_rule.make_step_ar:
-			if make_step_rule_f.graph_node_type == graph_node_main_instr.type:
-				make_step_rule = make_step_rule_f
+		var make_step_rule := GetMakeStepRuleFromType( 
+			baker_rule,
+			graph_node_main_instr.type
+			)
 		
 		var new_step := DataStep.new()
 		
@@ -453,7 +465,19 @@ func GetGraphDataToStep(
 	
 	return graph_node_data_to_step
 
-
+func GetMakeStepRuleFromType( baker_rule : BakerRule, type : EditorConst.GraphNodeType ) -> MakeStepRule:
+	## Перебор В Стандартном
+	for make_step_rule_f in baker_rule.make_step_ar:
+		if make_step_rule_f.graph_node_type == type:
+			return make_step_rule_f
+	
+	## Перебор В Библиотеке
+	for library_baker_rule in baker_rule_ar_libarary:
+		for make_step_rule_f in library_baker_rule.make_step_ar:
+			if make_step_rule_f.graph_node_type == type:
+				return make_step_rule_f
+	
+	return 
 
 func FromDataKeyToBakerRule( data_key : String ) -> BakerRule:
 	for layer in layer_ar:

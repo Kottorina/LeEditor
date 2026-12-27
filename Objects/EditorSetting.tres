@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_nitep")
 data = {
-"VariableSpaceTabContainercurrent_tab": 0,
+"VariableSpaceTabContainercurrent_tab": 1,
 "curent_layer": 3,
 "import_varsplit_offset": 229,
 "is_auto_export": false,

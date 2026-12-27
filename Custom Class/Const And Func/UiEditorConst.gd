@@ -80,12 +80,17 @@ GraphNodeType.MainControllerReady : "Main Controller Ready",
 
 GraphNodeType.AudioStart : "Audio Start",
 
-GraphNodeType.VariablePlus : "VariablePlus",
-GraphNodeType.VariableMinus : "VariableMinus",
-GraphNodeType.VariableDivision : "VariableDivision",
-GraphNodeType.VariableMultiplication : "VariableMultiplication",
-GraphNodeType.VariableSet : "Variable Set",
-GraphNodeType.VariableSetOrLoad : "Variable Set Or Load",
+GraphNodeType.VariablePlus : "Plus",
+GraphNodeType.VariableMinus : "Minus",
+GraphNodeType.VariableDivision : "Division",
+GraphNodeType.VariableMultiplication : "Multiplication",
+GraphNodeType.VariableSet : "Set",
+GraphNodeType.VariableSetOrLoad : "Set Or Load",
+
+GraphNodeType.VariableGreater : "Greater",
+GraphNodeType.VariableLess : "Less",
+GraphNodeType.VariableEqual : "Equal",
+GraphNodeType.VariableNotEqual : "Not Equal",
 
 }
 
@@ -111,6 +116,10 @@ Division,
 Variable,
 Value,
 Set,
+Greater,
+Less,
+Equal,
+NotEqual,
 }
 const UiGraphNodeLayer : Dictionary = {
 EnumGraphNodeLayer.ToolConnector : "Tool Connector",
@@ -132,6 +141,10 @@ EnumGraphNodeLayer.Set : "Set: ",
 EnumGraphNodeLayer.Variable : "Variable: ",
 EnumGraphNodeLayer.Value : "Value: ",
 
+EnumGraphNodeLayer.Greater : "Greater",
+EnumGraphNodeLayer.Less : "Less",
+EnumGraphNodeLayer.Equal : "Equal",
+EnumGraphNodeLayer.NotEqual : "Not Equal",
 
 }
 

@@ -88,6 +88,10 @@ Variable1,
 Variable2,
 Variable3,
 Variable4,
+VariableGreater,
+VariableLess,
+VariableEqual,
+VariableNotEqual,
 }
 
 enum ConnectorType {

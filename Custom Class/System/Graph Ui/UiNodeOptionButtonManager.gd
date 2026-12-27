@@ -137,7 +137,7 @@ const NotValid := false
 func GetIndexFromData( data : Variant, option_button : OptionButton ) -> int:
 	
 	if IsValidData(data) == NotValid:
-		push_warning("Not Valid: ",data)
+		#push_warning("Not Valid: ",data)
 		return NullIndex
 	
 	if ! option_button_to_array_dict.has(option_button):
@@ -156,7 +156,7 @@ func GetIndexFromData( data : Variant, option_button : OptionButton ) -> int:
 
 func IsValidData( data : Variant ) -> bool:
 	if data == null:
-		push_warning("data is Null: ",data)
+		#push_warning("data is Null: ",data)
 		return false
 	if not data is String:
 		push_warning("data Is Not String: ",data)

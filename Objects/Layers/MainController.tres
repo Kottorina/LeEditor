@@ -13,11 +13,15 @@
 [ext_resource type="Resource" uid="uid://chdtbhf8orobx" path="res://addons/LeEditor/Objects/Ui Node Instr/Match/VariablePlus.tres" id="7_1oi5f"]
 [ext_resource type="Resource" uid="uid://b6p2wac1fg2u6" path="res://addons/LeEditor/Objects/Ui Node Instr/Match/VariableSet.tres" id="8_w7jv8"]
 [ext_resource type="Resource" uid="uid://fmb8l2lypv4b" path="res://addons/LeEditor/Objects/Ui Node Instr/Match/VariableSetOrLoad.tres" id="9_6ux06"]
+[ext_resource type="Resource" uid="uid://bquivydurhay2" path="res://addons/LeEditor/Objects/Ui Node Instr/Logic/VariableGreater.tres" id="10_0lpam"]
+[ext_resource type="Resource" uid="uid://bb8cos0nfgoc" path="res://addons/LeEditor/Objects/Ui Node Instr/Logic/VariableLess.tres" id="11_l4a6b"]
+[ext_resource type="Resource" uid="uid://d3gag7pxg3pmo" path="res://addons/LeEditor/Objects/Ui Node Instr/Logic/VariableEqual.tres" id="12_jlnwn"]
+[ext_resource type="Resource" uid="uid://dm43wpmrellfc" path="res://addons/LeEditor/Objects/Ui Node Instr/Logic/VariableNotEqual.tres" id="13_u6vvu"]
 
 [resource]
 script = ExtResource("2_uqg2n")
 baker_rule = ExtResource("1_k2ku2")
-graph_node_instr_ar = Array[ExtResource("1_1k6ac")]([ExtResource("2_gf26d"), ExtResource("7_1oi5f"), ExtResource("5_w7jv8"), ExtResource("6_6ux06"), ExtResource("4_e540p"), ExtResource("8_w7jv8"), ExtResource("9_6ux06")])
+graph_node_instr_ar = Array[ExtResource("1_1k6ac")]([ExtResource("2_gf26d"), ExtResource("7_1oi5f"), ExtResource("5_w7jv8"), ExtResource("6_6ux06"), ExtResource("4_e540p"), ExtResource("8_w7jv8"), ExtResource("9_6ux06"), ExtResource("10_0lpam"), ExtResource("11_l4a6b"), ExtResource("12_jlnwn"), ExtResource("13_u6vvu")])
 self_import_editor_layer_start_data = true
 import_editor_layer_start_data = Array[ExtResource("2_uqg2n")]([ExtResource("4_k2ku2"), ExtResource("5_686oh"), ExtResource("6_ud86l")])
 metadata/_custom_type_script = "uid://dyh1823n402rk"

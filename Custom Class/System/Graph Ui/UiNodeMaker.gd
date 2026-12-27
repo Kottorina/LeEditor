@@ -22,6 +22,7 @@ func StartBake() -> void:
 		return
 	empty_instruction_key = empty_instr.resource_path.get_file().get_basename()
 
+const NAME_LABEL_IND := 0
 func MakeNewGraphNode(
 	ui_node_main_instr : GraphNodeMainInstr, coord : Vector2 = Vector2.ZERO,
 	graph_node_data : GraphNodeData = null
@@ -33,7 +34,14 @@ func MakeNewGraphNode(
 	
 	var new_graph_node := EditorGraphNode.new()
 	
-	new_graph_node.title = ui_node_main_instr.GetTitle()
+	## Меняем Положение Заголовка
+	var titlebar = new_graph_node.get_titlebar_hbox()
+	var title_label := titlebar.get_child(NAME_LABEL_IND) as Label
+	title_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	
+	var title := ui_node_main_instr.GetTitle()
+
+	new_graph_node.title = title
 	
 	new_graph_node.position_offset = coord
 	

@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="BakerRule" format=3 uid="uid://dmpcjkfwrtfpj"]
+
+[ext_resource type="Script" uid="uid://drl3b8lwuwb1d" path="res://addons/LeEditor/Custom Class/Export/Bakers/MakeStepRule.gd" id="1_mx5be"]
+[ext_resource type="Script" uid="uid://bqes3c4ktelue" path="res://addons/LeEditor/Custom Class/Export/Bakers/BakerRule.gd" id="2_7ch27"]
+
+[sub_resource type="Resource" id="Resource_3uin4"]
+script = ExtResource("1_mx5be")
+graph_node_type = 41
+step_type = 17
+metadata/_custom_type_script = "uid://drl3b8lwuwb1d"
+
+[sub_resource type="Resource" id="Resource_qq1wh"]
+script = ExtResource("1_mx5be")
+graph_node_type = 42
+step_type = 18
+metadata/_custom_type_script = "uid://drl3b8lwuwb1d"
+
+[sub_resource type="Resource" id="Resource_8fuky"]
+script = ExtResource("1_mx5be")
+graph_node_type = 43
+step_type = 19
+metadata/_custom_type_script = "uid://drl3b8lwuwb1d"
+
+[sub_resource type="Resource" id="Resource_xn4jb"]
+script = ExtResource("1_mx5be")
+graph_node_type = 44
+step_type = 20
+metadata/_custom_type_script = "uid://drl3b8lwuwb1d"
+
+[sub_resource type="Resource" id="Resource_8gyjn"]
+script = ExtResource("1_mx5be")
+graph_node_type = 45
+step_type = 21
+metadata/_custom_type_script = "uid://drl3b8lwuwb1d"
+
+[sub_resource type="Resource" id="Resource_hlbw4"]
+script = ExtResource("1_mx5be")
+graph_node_type = 46
+step_type = 22
+metadata/_custom_type_script = "uid://drl3b8lwuwb1d"
+
+[resource]
+resource_name = "AudioBaker"
+script = ExtResource("2_7ch27")
+make_step_ar = Array[ExtResource("1_mx5be")]([SubResource("Resource_3uin4"), SubResource("Resource_qq1wh"), SubResource("Resource_8fuky"), SubResource("Resource_xn4jb"), SubResource("Resource_8gyjn"), SubResource("Resource_hlbw4")])
+save_data = {
+0: ["Empty", "START_DIALOGUE"]
+}
+metadata/_custom_type_script = "uid://bqes3c4ktelue"

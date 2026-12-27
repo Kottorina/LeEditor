@@ -10,6 +10,7 @@ var editor_data : LeFileSystem
 @export var editor_layer_dir_path : String = "res://addons/LeEditor/Objects/Layers"
 @export var graph_node_main_instr_path : String = "res://addons/LeEditor/Objects/Ui Node Instr/"
 @export var link_layer_dir_path : String = "res://addons/LeEditor/Objects/Layers/Link"
+@export var baker_rule_main_library := "res://addons/LeEditor/Objects/Baker Rule/Library/"
 
 @export var main_router : MainRouter
 
@@ -95,6 +96,13 @@ func GetArEditorlayers() -> Array:
 func GetArGraphNodeInstrUiInstr() -> Array:
 	var ar = file_finder_system.GetArrayFromScriptAndDir( graph_node_main_instr_path, GraphNodeMainInstr )
 	return ar
+func GetArBakerRule() -> Array:
+	var ar = file_finder_system.GetArrayFromScriptAndDir( 
+		baker_rule_main_library, 
+		BakerRule 
+		)
+	return ar
+
 
 func LoadEditorData( path : String ) -> void:
 	var load_node : Variant
